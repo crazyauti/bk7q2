@@ -198,11 +198,27 @@ body.dark .b-open{border-color:#5fd07f}
 #ftime{font-size:64px;font-weight:200;margin:6px 0 10px}
 #ftime small{display:block;font-size:16px}
 .focus .btn{display:inline-block}
-/* Resting mode: mostly black, small dim clock that drifts; tap to wake */
-#rest{display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:#000;z-index:30}
-#restIn{position:absolute;color:#5c606a;text-align:center;-webkit-transition:left 2s,top 2s;transition:left 2s,top 2s}
-#restIn b{display:block;font-size:72px;font-weight:200;line-height:1}
-#restIn span{display:block;font-size:18px;margin-top:6px}
+/* Resting mode: calm, dark, readable across the room; tap to wake */
+#rest{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:30;background:#05070c;background:-webkit-radial-gradient(50% 45%,circle,#151a28 0,#070910 60%,#000 100%);background:radial-gradient(circle at 50% 45%,#151a28 0,#070910 60%,#000 100%)}
+#restIn{position:absolute;left:0;right:0;top:50%;text-align:center;color:#c9ccd6;-webkit-transform:translateY(-50%);transform:translateY(-50%);-webkit-transition:margin 3s;transition:margin 3s}
+#rest.night #restIn{opacity:.6}
+.rclock{font-size:24vw;font-weight:100;letter-spacing:-0.04em;line-height:.9}
+.rclock small{font-size:.18em;font-weight:300;letter-spacing:0;margin-left:.15em;color:#7d8290}
+@media (max-width:900px){.rclock{font-size:30vw}}
+.ranalog{width:62vmin;height:62vmin;margin:0 auto;display:block}
+.rdate{font-size:3vw}
+.rdate{font-size:26px;font-weight:500;color:#7d8290;margin-top:6px}
+.rpills{margin-top:26px}
+.rpill{display:inline-block;margin:0 6px 10px;padding:8px 18px;border-radius:22px;font-size:20px;font-weight:600;border:2px solid #2a3042;color:#aeb3c0}
+.rpill.w{border-color:#2f5bd8;color:#9fb6ff}
+.rpill.r{border-color:#8a6d3b;color:#e0c38e}
+.rpill.o{border-color:#1e8a3c;color:#7fd99a}
+.rtasks{margin:18px auto 0;max-width:520px;text-align:left}
+.rtasks div{font-size:19px;color:#8d92a0;padding:7px 0;border-top:1px solid #1b2030}
+.rtasks div:before{content:"";display:inline-block;width:12px;height:12px;border-radius:7px;border:2px solid #4a5163;margin-right:12px;vertical-align:-1px}
+.rtasks div.more:before{display:none}
+.rhint{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:14px;color:#3d4250}
+#rstyle{position:absolute;right:16px;bottom:12px;height:44px;line-height:40px;padding:0 16px;border-radius:22px;border:2px solid #2a3042;color:#5c606a;font-size:15px;font-weight:700;cursor:pointer}
 /* Add sheet */
 #sheet{display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.45);z-index:10;overflow:auto;-webkit-overflow-scrolling:touch}
 .sbox{max-width:620px;margin:40px auto;padding:20px 24px !important}
@@ -319,7 +335,7 @@ body.light .sbox{background:#fff}
   <div id="foot" class="soft"><span id="tWhen"></span> Reloads itself every 30 minutes. Weather by Open-Meteo.com.</div>
 </div>
 <div id="sheet"></div>
-<div id="rest"><div id="restIn"></div></div>
+<div id="rest"><div id="restIn"></div><div class="rhint">Tap anywhere to open the board</div><a id="rstyle" data-act="rstyle">Clock style</a></div>
 <script>
 (function () {
   "use strict";
@@ -861,24 +877,50 @@ body.light .sbox{background:#fff}
 
   // ================= Resting mode =================
   var resting = false;
+  function analogSvg(h, m) {
+    var s = '<svg class="ranalog" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="none" stroke="#2a3042" stroke-width="3"/>';
+    for (var i = 0; i < 60; i++) { var big = i % 5 === 0, a = i * 6 * Math.PI / 180, r1 = big ? 80 : 88, r2 = 92;
+      s += '<line x1="' + (100 + r1 * Math.sin(a)).toFixed(1) + '" y1="' + (100 - r1 * Math.cos(a)).toFixed(1) + '" x2="' + (100 + r2 * Math.sin(a)).toFixed(1) + '" y2="' + (100 - r2 * Math.cos(a)).toFixed(1) + '" stroke="' + (big ? "#8d92a0" : "#3a4052") + '" stroke-width="' + (big ? 3 : 1.2) + '" stroke-linecap="round"/>'; }
+    var ha = ((h % 12) + m / 60) * 30, ma = m * 6;
+    s += '<line x1="100" y1="100" x2="100" y2="50" stroke="#c9ccd6" stroke-width="7" stroke-linecap="round" transform="rotate(' + ha + ' 100 100)"/>';
+    s += '<line x1="100" y1="100" x2="100" y2="24" stroke="#c9ccd6" stroke-width="4" stroke-linecap="round" transform="rotate(' + ma + ' 100 100)"/>';
+    return s + '<circle cx="100" cy="100" r="6" fill="#e8472a"/></svg>';
+  }
   function showRest() {
     if (!resting) { resting = true; $("rest").style.display = "block"; }
-    var now = nyNow(), h = now.getUTCHours(), m = now.getUTCMinutes(), sh = shiftsOn(TODAY), cur = h * 60 + m, line = "", i;
-    for (i = 0; i < sh.length; i++) if (cur < mins(sh[i][1])) { line = (cur < mins(sh[i][0]) ? "Work at " + hm(sh[i][0]) : "Work until " + hm(sh[i][1])); break; }
-    if (!line) for (i = 1; i <= 7 && !line; i++) { var l = shiftsOn(addKey(TODAY, i)); if (l.length) line = "Next work " + (i === 1 ? "tomorrow" : DAYS[fromKey(addKey(TODAY, i)).getUTCDay()]) + " " + hm(l[0][0]); }
+    var now = nyNow(), h = now.getUTCHours(), m = now.getUTCMinutes(), cur = h * 60 + m, i, pills = "";
+    var st = sunTimes(TODAY), tt = nowMs();
+    $("rest").className = (tt < st.rise || tt >= st.set) ? "night" : "";
+    if (WX && WX.current && nowMs() - WX.at < 6 * 3600000) { var w = wmo(WX.current.weather_code); pills += '<span class="rpill">' + w[1] + " " + Math.round(WX.current.temperature_2m) + "\u00b0</span>"; }
+    var sh = shiftsOn(TODAY), next = null;
+    for (i = 0; i < sh.length; i++) if (cur < mins(sh[i][1])) { next = sh[i]; break; }
+    if (next) {
+      pills += '<span class="rpill w">' + (cur < mins(next[0]) ? "Work " + esc(span(next[0], next[1])) : "At work until " + esc(hm(next[1]))) + "</span>";
+      var rb = readyBefore(TODAY); if (rb && cur < mins(rb[1])) pills += '<span class="rpill r">Up by ' + esc(hm(rb[0])) + "</span>";
+    } else {
+      var fa = sh.length ? freeAfter(TODAY) : null;
+      if (fa && cur >= mins(fa)) pills += '<span class="rpill o">Free tonight</span>';
+      for (i = 1; i <= 7; i++) { var l = shiftsOn(addKey(TODAY, i)); if (l.length) { pills += '<span class="rpill w">Next work ' + (i === 1 ? "tomorrow" : DAYS[fromKey(addKey(TODAY, i)).getUTCDay()]) + " " + esc(hm(l[0][0])) + "</span>"; break; } }
+    }
+    var list = tasksOn(TODAY), open = [];
+    for (i = 0; i < list.length; i++) if (!trashed(list[i], TODAY) && !taskDone(list[i], TODAY)) open.push(list[i]);
+    var tl = "";
+    for (i = 0; i < Math.min(3, open.length); i++) tl += "<div>" + esc(open[i].title) + "</div>";
+    if (open.length > 3) tl += "<div class=\"more\">and " + (open.length - 3) + " more</div>";
+    var analog = sget("ipb_reststyle") === "analog";
+    $("restIn").innerHTML = (analog ? analogSvg(h, m) : '<div class="rclock">' + (h % 12 || 12) + ":" + pad(m) + "<small>" + (h >= 12 ? "PM" : "AM") + "</small></div>") + '<div class="rdate">' +
+      esc(DAYS[now.getUTCDay()] + ", " + MONTHS[now.getUTCMonth()] + " " + now.getUTCDate()) + '</div><div class="rpills">' + pills + "</div>" + (tl ? '<div class="rtasks">' + tl + "</div>" : "");
+    // A small drift each minute, so nothing sits in exactly one place
     var el = $("restIn");
-    el.innerHTML = "<b>" + (h % 12 || 12) + ":" + pad(m) + "</b><span>" + esc(line) + "</span>";
-    // Drift to a new spot each minute so nothing sits in one place
-    var W = window.innerWidth || 768, H = window.innerHeight || 1004;
-    el.style.left = Math.round(40 + Math.random() * Math.max(0, W - 340)) + "px";
-    el.style.top = Math.round(40 + Math.random() * Math.max(0, H - 200)) + "px";
+    el.style.marginLeft = Math.round((Math.random() - 0.5) * 80) + "px";
+    el.style.marginTop = Math.round((Math.random() - 0.5) * 60) + "px";
   }
   function wake() { resting = false; $("rest").style.display = "none"; lastTouch = nowMs(); renderAll(); }
 
   // ================= Taps =================
   function attr(el, a) { return el && el.getAttribute ? el.getAttribute(a) : null; }
   function handle(ev) {
-    if (resting) { ev.preventDefault(); wake(); return; }
+    if (resting) { ev.preventDefault(); if (ev.target && ev.target.id === "rstyle") { sset("ipb_reststyle", sget("ipb_reststyle") === "analog" ? "digital" : "analog"); showRest(); } else wake(); return; }
     lastTouch = nowMs();
     var el = ev.target, act = null, id = null, day = null, goto = null, gk = null, habit = null, addk = null, rec = null;
     while (el && el !== document.body) {
@@ -998,7 +1040,7 @@ body.light .sbox{background:#fff}
     // Drift back to Today when nobody has touched it for a while, unless something is being typed
     if ((VIEW !== "today" || $("sheet").style.display === "block") && nowMs() - lastTouch > IDLE_MINUTES * 60000 && !sheetTyped()) { closeSheet(); BACK = null; go("today"); }
   }, 1000);
-  document.addEventListener("touchstart", function (ev) { if (resting) { ev.preventDefault(); wake(); return; } lastTouch = nowMs(); }, false);
+  document.addEventListener("touchstart", function (ev) { if (resting) { if (ev.target && ev.target.id === "rstyle") return; ev.preventDefault(); wake(); return; } lastTouch = nowMs(); }, false);
   document.addEventListener("keydown", function () { lastTouch = nowMs(); }, false);
   setTimeout(reloadSoon, 30 * 60 * 1000);
   function reloadSoon() { if (sheetTyped()) { setTimeout(reloadSoon, 60000); return; } reloadFresh(); }
