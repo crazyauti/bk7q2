@@ -37,7 +37,7 @@ h3{font-size:15px;font-weight:800;color:#5b5f6b;margin:16px 0 4px;text-transform
 .cg{background:#d93a76;color:#fff}
 .cf{background:#f2b705;color:#1a1400}
 .co{color:#5b5f6b}
-#foot{padding:10px 24px 18px;font-size:14px;color:#5b5f6b;border-top:1px solid #e3e5ea}
+#foot{padding:8px 24px;font-size:14px;color:#5b5f6b;background:#f3f4f7;border-bottom:1px solid #e3e5ea}
 #foot span{display:inline-block;margin-right:16px}
 .ok{color:#1e7b34;font-weight:600}
 .bad{color:#b3261e;font-weight:600}
@@ -50,16 +50,6 @@ h3{font-size:15px;font-weight:800;color:#5b5f6b;margin:16px 0 4px;text-transform
   <div id="date">Loading</div>
   <div id="shift">Loading</div>
 </div>
-<div id="main">
-  <div id="todayCol">
-    <h2>Today</h2>
-    <div id="tasks">If this stays, the page's code didn't run on this iPad.</div>
-  </div>
-  <div id="weekCol">
-    <h2>This week</h2>
-    <div id="week"></div>
-  </div>
-</div>
 <div id="foot">
   <span id="sample">Sample data</span>
   <span>Code: <b id="tJs" class="bad">not running</b></span>
@@ -68,6 +58,17 @@ h3{font-size:15px;font-weight:800;color:#5b5f6b;margin:16px 0 4px;text-transform
   <span>Unscrambling: <b id="tAes">checking</b></span>
   <span id="tWhen"></span>
 </div>
+<div id="main">
+  <div id="todayCol">
+    <h2>Today</h2>
+    <div id="tasks">If this stays, the page's code didn't run on this iPad.</div>
+  </div>
+  <div id="weekCol">
+    <h2>Next 7 days</h2>
+    <div id="week"></div>
+  </div>
+</div>
+
 <script>
 /*! MIT License. Copyright 2015-2018 Richard Moore <me@ricmoo.com>. See LICENSE.txt. */
 (function(root) {
@@ -894,11 +895,11 @@ h3{font-size:15px;font-weight:800;color:#5b5f6b;margin:16px 0 4px;text-transform
   var TOGETHER = {0: [[17, 0], [21, 0]], 2: [[18, 0], [22, 0]]};
   var FREE = {2: [[10, 0], [12, 0]]};
   var TASKS = [
-    {id: "a", title: "Take out the trash", note: "Every Tuesday"},
+    {id: "a", title: "Take out the trash", note: "Every Tuesday", days: [2]},
     {id: "b", title: "Pick up dog food", note: ""},
     {id: "c", title: "Edit the next promo short", note: "Top 3"},
     {id: "d", title: "Pick a wall screen", note: "Needs your input", need: true},
-    {id: "e", title: "30 minutes on the game", note: "Habit"}
+    {id: "e", title: "30 minutes on the game", note: "Every day"}
   ];
 
   var store = null;
@@ -923,6 +924,7 @@ h3{font-size:15px;font-weight:800;color:#5b5f6b;margin:16px 0 4px;text-transform
     var need = [], todo = [], done = [], i, t;
     for (i = 0; i < TASKS.length; i++) {
       t = TASKS[i];
+      if (t.days && t.days.indexOf(wd) < 0) continue;
       if (isDone(today, t.id)) done.push(t); else if (t.need) need.push(t); else todo.push(t);
     }
     var h = "";
@@ -939,14 +941,14 @@ h3{font-size:15px;font-weight:800;color:#5b5f6b;margin:16px 0 4px;text-transform
     group("Done", done, "done");
     $("tasks").innerHTML = h;
 
-    var w = "", start = addDays(now, -wd);
+    var w = "", start = now;
     for (i = 0; i < 7; i++) {
       var d = addDays(start, i), dw = d.getDay(), c = "";
       if (SHIFTS[dw]) c += '<span class="chip cs">Work ' + esc(span(SHIFTS[dw][0], SHIFTS[dw][1])) + "</span>";
       if (TOGETHER[dw]) c += '<span class="chip cg">Together ' + esc(span(TOGETHER[dw][0], TOGETHER[dw][1])) + "</span>";
       if (FREE[dw]) c += '<span class="chip cf">Free ' + esc(span(FREE[dw][0], FREE[dw][1])) + "</span>";
       if (!c) c = '<span class="chip co">Open day</span>';
-      w += '<div class="day' + (key(d) === today ? " now" : "") + '"><b>' + DAYS[dw].slice(0, 3) + " " + d.getDate() + "</b>" + c + "</div>";
+      w += '<div class="day' + (key(d) === today ? " now" : "") + '"><b>' + (key(d) === today ? "Today" : DAYS[dw].slice(0, 3) + " " + d.getDate()) + "</b>" + c + "</div>";
     }
     $("week").innerHTML = w;
   }
