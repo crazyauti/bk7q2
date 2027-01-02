@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Wall board">
 <meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="icon-152.png">
 <title>Wall board</title>
 <style>
 /* Colors live here: body.light or body.dark. Switch with THEME in the script. */
@@ -58,6 +59,9 @@ body{font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;font-
 
 #checks{margin-top:10px;font-size:13px}
 #checks span{margin-right:14px;display:inline-block}
+#checks{position:relative;padding-right:150px;min-height:44px;box-sizing:border-box}
+#refresh{position:absolute;right:0;top:0;height:44px;line-height:44px;padding:0 20px;border-radius:22px;font-size:18px;font-weight:700;text-decoration:none;color:#fff;background:#2f5bd8}
+#refresh.busy{opacity:.6}
 .ok{color:#1e8a3c;font-weight:700}
 .bad{color:#d1352b;font-weight:700}
 
@@ -158,6 +162,9 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
     <span>Taps save: <b id="tStore">checking</b></span>
     <span>Updates load: <b id="tXhr">checking</b></span>
     <span>Unscramble: <b id="tAes">checking</b></span>
+    <span>Opened in: <b id="tMode">checking</b></span>
+    <span>Link extra: <b id="tHash">checking</b></span>
+    <a id="refresh" href="#">&#8635; Refresh</a>
   </div>
 
   <div id="cols">
@@ -1176,7 +1183,16 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
 
   var o = nyNow();
   $("tWhen").innerHTML = "Opened " + clock(o.getUTCHours(), o.getUTCMinutes()) + ".";
-  setTimeout(function () { location.replace(location.pathname + "?t=" + new Date().getTime()); }, 30 * 60 * 1000);
+  // Fresh copy: a new ?t= skips the cache; keep the # part (it will carry the private key)
+  function reloadFresh() { location.replace(location.pathname + "?t=" + new Date().getTime() + location.hash); }
+  $("refresh").addEventListener("click", function (ev) {
+    ev.preventDefault();
+    this.className = "busy"; this.innerHTML = "Refreshing";
+    reloadFresh();
+  }, false);
+  setTimeout(reloadFresh, 30 * 60 * 1000);
+  $("tMode").className = "ok"; $("tMode").innerHTML = window.navigator.standalone ? "Home Screen app" : "Safari";
+  $("tHash").innerHTML = location.hash.length > 1 ? "kept" : "none";
 })();
 </script>
 </body>
