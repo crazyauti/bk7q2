@@ -109,6 +109,9 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
 #foot{margin-top:16px;font-size:13px}
 #sample{display:inline-block;background:#e8472a;color:#fff;border-radius:6px;padding:2px 8px;font-weight:700;margin-right:8px}
 
+/* iOS Safari only sends taps to a page-wide listener from elements marked as clickable */
+a,[data-act],[data-go],[data-id],[data-habit],[data-add],[data-rec],.row,.day,.mday,.wcol,.ymonth,.tab,.kind,.bead,.habit{cursor:pointer}
+#rest{cursor:pointer}
 /* Nav row: tabs, Add, Refresh */
 #nav{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:14px}
 #tabs{-webkit-flex:1;flex:1;display:-webkit-flex;display:flex}
