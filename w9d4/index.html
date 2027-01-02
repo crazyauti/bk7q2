@@ -86,6 +86,13 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
 .t small{display:block;font-size:15px;font-weight:500;margin-top:1px}
 .need .t small{color:#b06200;font-weight:700}
 .alldone{font-size:22px;font-weight:600;padding:14px 0}
+.bin{-webkit-flex:none;flex:none;width:44px;height:44px;line-height:42px;text-align:center;font-size:28px;font-weight:300;text-decoration:none;border-radius:22px;margin-left:8px;opacity:.55}
+.btn{-webkit-flex:none;flex:none;height:44px;line-height:44px;padding:0 16px;border-radius:22px;font-size:17px;font-weight:700;text-decoration:none;margin-left:10px;color:#fff}
+.btn.keep{background:#2f5bd8}
+.btn.del{background:#d1352b}
+.confirm .t{font-size:20px}
+.binrow .t{opacity:.6}
+.trashbar{display:block;text-align:center;font-size:15px;font-weight:700;padding:12px 0 4px;text-decoration:none}
 
 /* Next 7 days */
 .day{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:8px 10px;border-bottom:1px solid;border-radius:12px}
@@ -1031,11 +1038,11 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
   var FREE = {2: [[10, 0], [12, 0]], 6: [[9, 30], [11, 0]]};
   // days: the weekdays a repeating task shows on. No days = every day.
   var TASKS = [
-    {id: "a", title: "Take out the trash", note: "Every Tuesday", days: [2]},
+    {id: "a", title: "Take out the trash", note: "Every Tuesday", days: [2], repeat: true},
     {id: "b", title: "Pick up dog food", note: ""},
     {id: "c", title: "Edit the next promo short", note: "Top 3"},
     {id: "d", title: "Pick a wall screen", note: "Needs your input", need: true},
-    {id: "e", title: "30 minutes on the game", note: "Every day"}
+    {id: "e", title: "30 minutes on the game", note: "Every day", repeat: true}
   ];
 
   var store = null, mem = {};
@@ -1045,6 +1052,18 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
     if (!store) { mem[k + id] = v; return; }
     if (v) store.setItem("ipb_" + k + "_" + id, "1"); else store.removeItem("ipb_" + k + "_" + id);
   }
+
+  // Trash, tied to each task's id. A one-off task goes for good (ipbt_<id>);
+  // a repeating task is skipped for that day only (ipbt_<date>_<id>).
+  function trashKey(k, t) { return t.repeat ? "ipbt_" + k + "_" + t.id : "ipbt_" + t.id; }
+  function isTrashed(k, t) { var x = trashKey(k, t); return store ? store.getItem(x) === "1" : !!mem[x]; }
+  function setTrashed(k, t, v) {
+    var x = trashKey(k, t);
+    if (!store) { mem[x] = v; return; }
+    if (v) store.setItem(x, "1"); else store.removeItem(x);
+  }
+  function findTask(id) { for (var i = 0; i < TASKS.length; i++) if (TASKS[i].id === id) return TASKS[i]; return null; }
+  var confirmId = "", confirmTimer = 0, trashOpen = false;
 
   var today = "";
 
@@ -1097,26 +1116,41 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
   }
 
   function renderTasks(now) {
-    var wd = now.getUTCDay(), need = [], todo = [], done = [], i, t;
+    var wd = now.getUTCDay(), need = [], todo = [], done = [], bin = [], i, t;
     for (i = 0; i < TASKS.length; i++) {
       t = TASKS[i];
       if (t.days && t.days.indexOf(wd) < 0) continue;
-      if (isDone(today, t.id)) done.push(t); else if (t.need) need.push(t); else todo.push(t);
+      if (isTrashed(today, t)) bin.push(t);
+      else if (isDone(today, t.id)) done.push(t); else if (t.need) need.push(t); else todo.push(t);
     }
     var left = need.length + todo.length, h = "";
     $("taskCount").innerHTML = left ? left + " to go" : "all done";
+    function row(x, cls) {
+      var id = esc(x.id);
+      if (confirmId === x.id) {
+        return '<div class="row line confirm" data-id="' + id + '"><div class="t">' + esc(x.title) +
+          '<small class="soft">' + (x.repeat ? "Skip it for today only? It comes back next time." : "Move it to the trash? You can bring it back.") + "</small></div>" +
+          '<a class="btn keep" data-act="keep">Keep</a><a class="btn del" data-act="trash">' + (x.repeat ? "Skip today" : "Trash") + "</a></div>";
+      }
+      return '<div class="row line ' + cls + '" data-id="' + id + '"><div class="tick">' + (cls === "done" ? "&#10003;" : "") + '</div><div class="t">' + esc(x.title) +
+        (x.note ? '<small class="soft">' + esc(x.note) + "</small>" : "") + '</div><a class="bin soft" data-act="ask" aria-label="Trash">&#215;</a></div>';
+    }
     function group(name, list, cls) {
       if (!list.length) return;
       h += '<div class="group ' + cls + (cls === "need" ? "" : " soft") + '">' + name + "</div>";
-      for (var j = 0; j < list.length; j++) {
-        var x = list[j];
-        h += '<div class="row line ' + cls + '" data-id="' + esc(x.id) + '"><div class="tick">' + (cls === "done" ? "&#10003;" : "") + '</div><div class="t">' + esc(x.title) + (x.note ? '<small class="soft">' + esc(x.note) + "</small>" : "") + "</div></div>";
-      }
+      for (var j = 0; j < list.length; j++) h += row(list[j], cls);
     }
     group("Needs you", need, "need");
     group("To do", todo, "");
     group("Done", done, "done");
     if (!left) h = '<div class="alldone">Everything for today is done.</div>' + h;
+    if (bin.length) {
+      h += '<a class="trashbar soft" data-act="bin">' + (trashOpen ? "Hide trash" : "Trash (" + bin.length + ")") + "</a>";
+      if (trashOpen) for (i = 0; i < bin.length; i++) {
+        h += '<div class="row line binrow" data-id="' + esc(bin[i].id) + '"><div class="t">' + esc(bin[i].title) +
+          '<small class="soft">' + (bin[i].repeat ? "Skipped today" : "In the trash") + '</small></div><a class="btn keep" data-act="back">Bring back</a></div>';
+      }
+    }
     $("tasks").innerHTML = h;
   }
 
@@ -1147,11 +1181,24 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
   }
 
   $("tasks").addEventListener("click", function (ev) {
-    var el = ev.target;
-    while (el && el !== this && !(el.getAttribute && el.getAttribute("data-id"))) el = el.parentNode;
+    var el = ev.target, act = "";
+    while (el && el !== this) {
+      if (!act && el.getAttribute && el.getAttribute("data-act")) act = el.getAttribute("data-act");
+      if (el.getAttribute && el.getAttribute("data-id")) break;
+      el = el.parentNode;
+    }
+    if (act === "bin") { trashOpen = !trashOpen; renderTasks(nyNow()); return; }
     if (!el || el === this) return;
-    var id = el.getAttribute("data-id");
-    setDone(today, id, !isDone(today, id));
+    var id = el.getAttribute("data-id"), t = findTask(id);
+    if (!t) return;
+    clearTimeout(confirmTimer);
+    if (act === "ask") {
+      confirmId = id;
+      confirmTimer = setTimeout(function () { confirmId = ""; renderTasks(nyNow()); }, 6000);
+    } else if (act === "trash") { setTrashed(today, t, true); confirmId = ""; }
+    else if (act === "back") { setTrashed(today, t, false); }
+    else if (act === "keep" || confirmId === id) { confirmId = ""; }
+    else if (el.className.indexOf("binrow") < 0) { confirmId = ""; setDone(today, id, !isDone(today, id)); }
     renderTasks(nyNow());
   }, false);
 
