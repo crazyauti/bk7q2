@@ -130,6 +130,8 @@ body.v-other #todayView{display:none}
 .wx{-webkit-flex:none;flex:none;font-size:15px;font-weight:600;margin-left:6px}
 .b-open{background:transparent;color:inherit;border:2px dashed #1e8a3c;font-weight:600;opacity:.9}
 .b-plan{background:#7a4fd6}
+.b-ready{background:#8a6d3b}
+.chip.c-ready{background:#8a6d3b}
 .chip.c-off{background:transparent;color:#1e8a3c;border:2px solid #1e8a3c;padding:2px 8px}
 .chip.c-open{background:transparent;color:#1e8a3c;border:2px dashed #1e8a3c;padding:2px 8px;font-weight:700}
 body.dark .chip.c-off,body.dark .chip.c-open{color:#5fd07f;border-color:#5fd07f}
@@ -222,7 +224,8 @@ body.light .sbox{background:#fff}
   #clock{font-size:96px}
   #next{margin-left:0;-webkit-flex:1 1 100%;flex:1 1 100%;margin-top:16px;display:-webkit-flex;display:flex;-webkit-align-items:baseline;align-items:baseline}
   #next small{margin-right:14px}
-  .tab{min-width:0;padding:0 10px;margin-right:2px;font-size:17px}
+  .tab{min-width:0;padding:0 9px;margin-right:2px;font-size:16px}
+  .navbig{padding:0 14px;margin-left:6px;font-size:17px}
   #next strong{margin-right:14px}
 }
 /* Landscape is short: tighten so everything fits with no scrolling */
@@ -275,6 +278,7 @@ body.light .sbox{background:#fff}
   <div id="nav">
     <div id="tabs"></div>
     <a class="navbig add" data-act="add">+ Add</a>
+    <a class="navbig" id="restBtn" data-act="rest">&#9790; Rest</a>
     <a class="navbig" id="refresh" data-act="refresh">&#8635;</a>
   </div>
 
@@ -327,6 +331,7 @@ body.light .sbox{background:#fff}
   var IDLE_MINUTES = 3;          // drift back to Today after this long untouched
   var REST_MINUTES = 5;          // then go to resting mode (dim clock) after this long
   var FREE_AFTER_LATEST = 23 * 60; // show "Free from ..." only if work ends before 11 PM
+  var READY_MINUTES = 90;          // up this long before a shift to get ready
 
   var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -406,7 +411,7 @@ body.light .sbox{background:#fff}
   // ================= Sample data (until real data is switched on) =================
   var S_SHIFTS = {1: [[8, 0], [16, 0]], 3: [[14, 0], [24, 0]], 4: [[12, 0], [22, 0]], 5: [[14, 0], [24, 0]], 6: [[12, 0], [22, 0]]};
   var S_TOGETHER = {0: [[17, 0], [21, 0]], 2: [[18, 0], [22, 0]]};
-  var S_FREE = {2: [[10, 0], [12, 0]], 6: [[9, 30], [11, 0]]};
+  var S_FREE = {2: [[10, 0], [12, 0]]};
   function nyLocalToMs(k, m) { var base = fromKey(k).getTime() + m * 60000; return base - nyOffset(base + 5 * 3600000); }
   function sampleShifts(today) {
     var out = [];
@@ -551,18 +556,31 @@ body.light .sbox{background:#fff}
     out.sort(function (a, c) { return mins(a[0]) - mins(c[0]); });
     return out;
   }
+  function readyBefore(k) {
+    var sh = shiftsOn(k); if (!sh.length) return null;
+    var s = mins(sh[0][0]), r = Math.max(0, s - READY_MINUTES);
+    return [[Math.floor(r / 60), r % 60], sh[0][0]];
+  }
   function freeAfter(k) {
     var sh = shiftsOn(k); if (!sh.length) return null;
     var end = sh[sh.length - 1][1];
     return mins(end) < FREE_AFTER_LATEST ? end : null;
   }
+  // Same rules as the phone planner: a task without a day shows today (or on the day it was done),
+  // a dated one-off that was missed carries over to today, repeating ones follow their rule.
+  function anyDone(t) { for (var d in t.doneOn) if (t.doneOn.hasOwnProperty(d) && on(t.doneOn, d)) return d; return ""; }
+  function taskDone(t, k) { return isRepeat(t) ? on(t.doneOn, k) : !!anyDone(t); }
   function tasksOn(k) {
     var out = [], t = allRecs("task"), wd = fromKey(k).getUTCDay();
     for (var i = 0; i < t.length; i++) {
-      var r = t[i].repeat || "none", tw = t[i].date ? fromKey(t[i].date).getUTCDay() : -1;
-      var show = r === "daily" || (r === "weekdays" && wd > 0 && wd < 6) || (r === "weekly" && tw === wd && (!t[i].date || t[i].date <= k)) ||
-        (r === "none" && (t[i].date === k || (!t[i].date && k === TODAY)));
-      if (show) out.push(t[i]);
+      var x = t[i], r = x.repeat || "none", show = false;
+      if (r === "daily") show = !x.date || k >= x.date;
+      else if (r === "weekdays") show = (!x.date || k >= x.date) && wd > 0 && wd < 6;
+      else if (r === "weekly") show = !!x.date && k >= x.date && fromKey(x.date).getUTCDay() === wd;
+      else if (!x.date) { var dk = anyDone(x); show = dk ? dk === k : k === TODAY; }
+      else if (x.date === k) show = true;
+      else if (k === TODAY && x.date < TODAY && !anyDone(x)) show = true;
+      if (show) out.push(x);
     }
     return out;
   }
@@ -642,6 +660,7 @@ body.light .sbox{background:#fff}
     var h = "", i, L;
     function blk(t, cls, label) { var a = pct(mins(t[0])), b = pct(mins(t[1])); if (b <= a) return; h += '<div class="blk ' + cls + '" style="left:' + a + "%;width:" + (b - a) + '%">' + esc(b - a >= 22 ? label + " " + span(t[0], t[1]) : label) + "</div>"; }
     var fa = freeAfter(TODAY); if (fa) blk([fa, [26, 0]], "b-open", "Free from " + hm(fa));
+    var rb = readyBefore(TODAY); if (rb) blk(rb, "b-ready", "Get ready");
     L = shiftsOn(TODAY); for (i = 0; i < L.length; i++) blk(L[i], "b-work", "Work");
     L = blocksOn(TODAY, "together"); for (i = 0; i < L.length; i++) blk(L[i], "b-together", "Together");
     L = blocksOn(TODAY, "free"); for (i = 0; i < L.length; i++) blk(L[i], "b-free", "Free");
@@ -658,6 +677,7 @@ body.light .sbox{background:#fff}
     var c = "", L, j, sh = shiftsOn(k);
     for (j = 0; j < sh.length; j++) c += '<span class="chip c-work">' + (compact ? "" : "Work ") + esc(shortSpan(sh[j][0], sh[j][1])) + "</span>";
     if (!sh.length) c += '<span class="chip c-off">Day off</span>';
+    var rb = readyBefore(k); if (rb && !compact) c += '<span class="chip c-ready">Up by ' + esc(hm(rb[0])) + "</span>";
     var fa = freeAfter(k); if (fa) c += '<span class="chip c-open">Free from ' + esc(hm(fa)) + "</span>";
     L = blocksOn(k, "together"); for (j = 0; j < L.length; j++) c += '<span class="chip c-together">' + (compact ? "Us " : "Together ") + esc(shortSpan(L[j][0], L[j][1])) + "</span>";
     L = blocksOn(k, "free"); for (j = 0; j < L.length; j++) c += '<span class="chip c-free">Free ' + esc(shortSpan(L[j][0], L[j][1])) + "</span>";
@@ -670,7 +690,7 @@ body.light .sbox{background:#fff}
     var list = tasksOn(k), need = [], todo = [], done = [], bin = [], i, t, h = "";
     for (i = 0; i < list.length; i++) {
       t = list[i];
-      if (trashed(t, k)) bin.push(t); else if (on(t.doneOn, k)) done.push(t); else if (t.status === "input") need.push(t); else todo.push(t);
+      if (trashed(t, k)) bin.push(t); else if (taskDone(t, k)) done.push(t); else if (t.status === "input") need.push(t); else todo.push(t);
     }
     function row(x, cls) {
       var id = esc(x.id);
@@ -739,7 +759,7 @@ body.light .sbox{background:#fff}
       for (i = 0; i < 7; i++) {
         k = addKey(ws, i); d = fromKey(k);
         var tl = tasksOn(k), tt = "";
-        for (var j = 0; j < tl.length && j < 5; j++) if (!trashed(tl[j], k)) tt += '<div class="wtask' + (on(tl[j].doneOn, k) ? " done" : "") + '">' + (on(tl[j].doneOn, k) ? "&#10003; " : "") + esc(tl[j].title) + "</div>";
+        for (var j = 0; j < tl.length && j < 5; j++) if (!trashed(tl[j], k)) tt += '<div class="wtask' + (taskDone(tl[j], k) ? " done" : "") + '">' + (taskDone(tl[j], k) ? "&#10003; " : "") + esc(tl[j].title) + "</div>";
         var wxw = wxDay(k);
         h += '<div class="wcol panel' + (k === TODAY ? " today" : "") + '" data-go="day" data-k="' + k + '"><div class="whead"><b>' + DAYS[d.getUTCDay()].slice(0, 3) + "</b> " + d.getUTCDate() + (wxw ? ' <span class="soft">' + wmo(wxw.code)[1] + wxw.hi + "\u00b0</span>" : "") + '</div><div class="chips">' + dayChips(k, true) + "</div>" + tt + "</div>";
       }
@@ -872,6 +892,7 @@ body.light .sbox{background:#fff}
     }
     if (act || goto || habit || addk !== null || id || rec) ev.preventDefault();
     if (act === "refresh") { reloadFresh(); return; }
+    if (act === "rest") { closeSheet(); showRest(); return; }
     if (act === "add" || addk !== null) { openSheet(addk || (VIEW === "today" ? TODAY : FOCUS)); return; }
     if (act && act.indexOf("s-") === 0) { sheetAct(act); return; }
     if (act === "fstart") { focusToggle(); return; }
@@ -886,7 +907,7 @@ body.light .sbox{background:#fff}
       else if (act === "trash") { change(t, "trash", day); confirmId = ""; }
       else if (act === "back") change(t, "restore", day);
       else if (act === "keep" || confirmId === id) confirmId = "";
-      else if (attr(ev.target, "class") !== "t" || true) { if (ev.target && (" " + (ev.target.parentNode && ev.target.parentNode.className) + " " + ev.target.className).indexOf("binrow") < 0) { confirmId = ""; change(t, on(t.doneOn, day) ? "undone" : "done", day); } }
+      else if (attr(ev.target, "class") !== "t" || true) { if (ev.target && (" " + (ev.target.parentNode && ev.target.parentNode.className) + " " + ev.target.className).indexOf("binrow") < 0) { confirmId = ""; if (taskDone(t, day)) { if (isRepeat(t)) change(t, "undone", day); else { for (var dd in t.doneOn) if (t.doneOn.hasOwnProperty(dd) && on(t.doneOn, dd)) change(t, "undone", dd); } } else change(t, "done", day); } }
       renderAll(); return;
     }
     if (goto) {
