@@ -171,6 +171,8 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
     <span>Unscramble: <b id="tAes">checking</b></span>
     <span>Opened in: <b id="tMode">checking</b></span>
     <span>Link extra: <b id="tHash">checking</b></span>
+    <span>Google: <b id="tGoog">checking</b></span>
+    <span>Sync: <b id="tSync">off (sample data)</b></span>
     <a id="refresh" href="#">&#8635; Refresh</a>
   </div>
 
@@ -1062,7 +1064,124 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
     if (!store) { mem[x] = v; return; }
     if (v) store.setItem(x, "1"); else store.removeItem(x);
   }
-  function findTask(id) { for (var i = 0; i < TASKS.length; i++) if (TASKS[i].id === id) return TASKS[i]; return null; }
+  function isRepeat(t) { return t.repeat === true || (typeof t.repeat === "string" && t.repeat !== "none"); }
+
+  // ---- Sync with the phone planner (only when the link's # part has s= and k=) ----
+  // The # part never reaches GitHub. Saved in this app's own storage in case a
+  // Home Screen icon drops it.
+  function readCfg() {
+    var h = location.hash.replace(/^#/, ""), o = {}, parts = h.split("&");
+    for (var i = 0; i < parts.length; i++) { var kv = parts[i].split("="); if (kv.length === 2) o[kv[0]] = decodeURIComponent(kv[1]); }
+    if (o.s && o.k && /^[A-Za-z0-9_-]{10,120}$/.test(o.s) && /^[A-Za-z0-9]{20,80}$/.test(o.k)) {
+      if (store) store.setItem("ipb_cfg", JSON.stringify({s: o.s, k: o.k}));
+      return {s: o.s, k: o.k, from: "link"};
+    }
+    try { var c = store && JSON.parse(store.getItem("ipb_cfg") || "null"); if (c && c.s && c.k) { c.from = "saved"; return c; } } catch (e) {}
+    return null;
+  }
+  var CFG = null, DATA = null, QUEUE = [], lastSync = 0, syncErr = "", busy = false, cbn = 0;
+  function loadLocal() {
+    try { DATA = JSON.parse(store.getItem("ipb_data") || "null"); QUEUE = JSON.parse(store.getItem("ipb_q") || "[]"); } catch (e) { DATA = null; QUEUE = []; }
+  }
+  function saveLocal() { if (!store) return; try { store.setItem("ipb_data", JSON.stringify(DATA)); store.setItem("ipb_q", JSON.stringify(QUEUE)); } catch (e) {} }
+  // Same merge rule as the script: each change has a time, newest wins, nothing is deleted.
+  function put(map, slot, v, t) { var cur = map[slot]; if (!cur || cur[1] <= t) map[slot] = [v, t]; }
+  function applyOp(d, op, date, t) {
+    d.doneOn = d.doneOn || {}; d.trash = d.trash || {};
+    if (op === "done" || op === "undone") put(d.doneOn, date, op === "done" ? 1 : 0, t);
+    else put(d.trash, isRepeat(d) ? date : "all", op === "trash" ? 1 : 0, t);
+    d.upd = Math.max(d.upd || 0, t);
+  }
+  function jsonp(params, done) {
+    var name = "ipbcb" + (++cbn) + "_" + new Date().getTime(), el = document.createElement("script"), fin = false;
+    function end(res) { if (fin) return; fin = true; try { delete window[name]; } catch (e) { window[name] = undefined; } if (el.parentNode) el.parentNode.removeChild(el); done(res); }
+    window[name] = function (res) { end(res || {ok: false, error: "empty"}); };
+    var q = "cb=" + name + "&k=" + encodeURIComponent(CFG.k) + "&t0=" + new Date().getTime();
+    for (var p in params) if (params.hasOwnProperty(p)) q += "&" + p + "=" + encodeURIComponent(params[p]);
+    el.src = "https://script.google.com/macros/s/" + CFG.s + "/exec?" + q;
+    el.onerror = function () { end({ok: false, error: "no connection"}); };
+    setTimeout(function () { end({ok: false, error: "timed out"}); }, 20000);
+    document.body.appendChild(el);
+  }
+  function findIn(list, id) { for (var i = 0; list && i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+  function flush() {
+    if (!CFG || busy || !QUEUE.length) { showSync(); return; }
+    busy = true;
+    var op = QUEUE[0];
+    jsonp({a: "set", id: op.id, op: op.op, date: op.date, t: op.t}, function (res) {
+      busy = false;
+      if (res.ok) {
+        QUEUE.shift(); syncErr = ""; lastSync = new Date().getTime();
+        var cur = DATA && findIn(DATA.tasks, op.id);
+        if (cur && res.task) { for (var k in res.task) if (res.task.hasOwnProperty(k)) cur[k] = res.task[k]; for (var i = 0; i < QUEUE.length; i++) if (QUEUE[i].id === op.id) applyOp(cur, QUEUE[i].op, QUEUE[i].date, QUEUE[i].t); }
+        saveLocal(); render(); flush();
+      } else {
+        if (res.error === "no such task") QUEUE.shift();   // removed on the phone: drop the change
+        syncErr = res.error || "failed"; saveLocal(); showSync();
+      }
+    });
+  }
+  function pull() {
+    if (!CFG || busy) return;
+    busy = true;
+    jsonp({a: "list", days: 8}, function (res) {
+      busy = false;
+      if (res.ok) {
+        DATA = {tasks: res.tasks || [], blocks: res.blocks || [], shifts: res.shifts || []};
+        for (var i = 0; i < QUEUE.length; i++) { var t = findIn(DATA.tasks, QUEUE[i].id); if (t) applyOp(t, QUEUE[i].op, QUEUE[i].date, QUEUE[i].t); }
+        lastSync = new Date().getTime(); syncErr = ""; saveLocal(); render(); flush();
+      } else { syncErr = res.error || "failed"; showSync(); }
+    });
+  }
+  function showSync() {
+    var el = $("tSync"); if (!el) return;
+    if (!CFG) { el.className = ""; el.innerHTML = "off (sample data)"; return; }
+    if (syncErr) { el.className = "bad"; el.innerHTML = esc(syncErr) + (QUEUE.length ? ", " + QUEUE.length + " waiting" : ""); return; }
+    if (QUEUE.length) { el.className = ""; el.innerHTML = QUEUE.length + " waiting"; return; }
+    var o = new Date(lastSync + (nyNow().getTime() - new Date().getTime()));
+    el.className = lastSync ? "ok" : ""; el.innerHTML = lastSync ? "up to date " + clock(o.getUTCHours(), o.getUTCMinutes()) : "connecting";
+  }
+
+  // ---- What shows on a given day: sample data, or the synced data ----
+  function nyParts(ms) { var off = nyNow().getTime() - new Date().getTime(); return new Date(ms + off); }
+  function hmStr(x) { var a = String(x || "0:0").split(":"); return [Number(a[0]) || 0, Number(a[1]) || 0]; }
+  function shiftsOn(k, wd) {
+    if (!DATA) return SHIFTS[wd] ? [SHIFTS[wd]] : [];
+    var out = [];
+    for (var i = 0; i < DATA.shifts.length; i++) {
+      var sh = DATA.shifts[i], d = nyParts(sh.s);
+      if (key(d) !== k) continue;
+      var sm = d.getUTCHours() * 60 + d.getUTCMinutes(), em = sm + Math.round((sh.e - sh.s) / 60000);
+      out.push([[Math.floor(sm / 60), sm % 60], [Math.floor(em / 60), em % 60]]);
+    }
+    return out;
+  }
+  function blocksOn(k, wd, kind) {
+    if (!DATA) { var m = kind === "together" ? TOGETHER : FREE; return m[wd] ? [m[wd]] : []; }
+    var out = [];
+    for (var i = 0; i < DATA.blocks.length; i++) { var b = DATA.blocks[i]; if (b.date === k && b.kind === kind) out.push([hmStr(b.start), hmStr(b.end)]); }
+    return out;
+  }
+  function tasksOn(k, wd) {
+    var out = [], i, t;
+    if (!DATA) { for (i = 0; i < TASKS.length; i++) { t = TASKS[i]; if (!t.days || t.days.indexOf(wd) >= 0) out.push(t); } return out; }
+    for (i = 0; i < DATA.tasks.length; i++) {
+      t = DATA.tasks[i];
+      var r = t.repeat || "none", tw = t.date ? new Date(t.date + "T12:00:00Z").getUTCDay() : -1;
+      if (r === "daily" || (r === "weekdays" && wd > 0 && wd < 6) || (r === "weekly" && tw === wd) || (r === "none" && (!t.date || t.date === k))) out.push(t);
+    }
+    return out;
+  }
+  function doneT(t, k) { if (!DATA) return isDone(k, t.id); var x = t.doneOn && t.doneOn[k]; return !!(x && x[0] === 1); }
+  function trashT(t, k) { if (!DATA) return isTrashed(k, t); var x = t.trash && t.trash[isRepeat(t) ? k : "all"]; return !!(x && x[0] === 1); }
+  function needT(t) { return DATA ? t.status === "input" : !!t.need; }
+  function change(t, k, op) {
+    if (!DATA) { if (op === "done" || op === "undone") setDone(k, t.id, op === "done"); else setTrashed(k, t, op === "trash"); return; }
+    var c = {id: t.id, op: op, date: k, t: new Date().getTime()};
+    applyOp(t, op, k, c.t); QUEUE.push(c); saveLocal(); flush();
+  }
+  var shown = [];
+  function findTask(id) { return findIn(shown, id); }
   var confirmId = "", confirmTimer = 0, trashOpen = false;
 
   var today = "";
@@ -1091,7 +1210,8 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
     $("clock").innerHTML = "<b>" + hh + ":" + pad(m) + '</b><span id="ampm">' + (h >= 12 ? "PM" : "AM") + "</span>";
     var st = sunTimes(now), t = new Date().getTime(), sun = t < st.set && t >= st.rise ? "Sunset " + nyClock(st.set) : (t < st.rise ? "Sunrise " + nyClock(st.rise) : "Sunrise " + nyClock(sunTimes(addDays(now, 1)).rise));
     $("date").innerHTML = esc(DAYS[now.getUTCDay()]) + '<span class="soft">' + esc(MONTHS[now.getUTCMonth()] + " " + now.getUTCDate() + " \u00b7 " + sun) + "</span>";
-    var sh = SHIFTS[now.getUTCDay()], cur = h * 60 + m, nx = $("next");
+    var all = shiftsOn(today, now.getUTCDay()), cur = h * 60 + m, nx = $("next"), sh = all[0];
+    for (var si = 0; si < all.length; si++) if (cur < mins(all[si][1])) { sh = all[si]; break; }
     if (!sh) { nx.className = "off"; nx.innerHTML = "<small>Today</small><strong>Day off</strong><span>No shift on the schedule</span>"; }
     else if (cur < mins(sh[0])) { nx.className = ""; nx.innerHTML = "<small>Work starts in</small><strong>" + esc(dur(mins(sh[0]) - cur)) + "</strong><span>" + esc(span(sh[0], sh[1])) + "</span>"; }
     else if (cur < mins(sh[1])) { nx.className = ""; nx.innerHTML = "<small>At work until</small><strong>" + esc(hm(sh[1])) + "</strong><span>" + esc(dur(mins(sh[1]) - cur)) + " to go</span>"; }
@@ -1104,9 +1224,9 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
   function renderBar(now) {
     var wd = now.getUTCDay(), h = "";
     function blk(t, cls, label) { if (!t) return; var a = pct(mins(t[0])), b = pct(mins(t[1])); h += '<div class="blk ' + cls + '" style="left:' + a + "%;width:" + (b - a) + '%">' + esc(b - a >= 22 ? label + " " + span(t[0], t[1]) : label) + "</div>"; }
-    blk(SHIFTS[wd], "b-work", "Work");
-    blk(TOGETHER[wd], "b-together", "Together");
-    blk(FREE[wd], "b-free", "Free");
+    var i, L = shiftsOn(today, wd); for (i = 0; i < L.length; i++) blk(L[i], "b-work", "Work");
+    L = blocksOn(today, wd, "together"); for (i = 0; i < L.length; i++) blk(L[i], "b-together", "Together");
+    L = blocksOn(today, wd, "free"); for (i = 0; i < L.length; i++) blk(L[i], "b-free", "Free");
     var cur = now.getUTCHours() * 60 + now.getUTCMinutes(); if (cur < B0) cur += 1440;
     if (cur >= B0 && cur <= B1) h += '<div id="nowline" style="left:' + pct(cur) + '%"></div>';
     $("track").innerHTML = h;
@@ -1117,11 +1237,11 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
 
   function renderTasks(now) {
     var wd = now.getUTCDay(), need = [], todo = [], done = [], bin = [], i, t;
-    for (i = 0; i < TASKS.length; i++) {
-      t = TASKS[i];
-      if (t.days && t.days.indexOf(wd) < 0) continue;
-      if (isTrashed(today, t)) bin.push(t);
-      else if (isDone(today, t.id)) done.push(t); else if (t.need) need.push(t); else todo.push(t);
+    shown = tasksOn(today, wd);
+    for (i = 0; i < shown.length; i++) {
+      t = shown[i];
+      if (trashT(t, today)) bin.push(t);
+      else if (doneT(t, today)) done.push(t); else if (needT(t)) need.push(t); else todo.push(t);
     }
     var left = need.length + todo.length, h = "";
     $("taskCount").innerHTML = left ? left + " to go" : "all done";
@@ -1129,8 +1249,8 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
       var id = esc(x.id);
       if (confirmId === x.id) {
         return '<div class="row line confirm" data-id="' + id + '"><div class="t">' + esc(x.title) +
-          '<small class="soft">' + (x.repeat ? "Skip it for today only? It comes back next time." : "Move it to the trash? You can bring it back.") + "</small></div>" +
-          '<a class="btn keep" data-act="keep">Keep</a><a class="btn del" data-act="trash">' + (x.repeat ? "Skip today" : "Trash") + "</a></div>";
+          '<small class="soft">' + (isRepeat(x) ? "Skip it for today only? It comes back next time." : "Move it to the trash? You can bring it back.") + "</small></div>" +
+          '<a class="btn keep" data-act="keep">Keep</a><a class="btn del" data-act="trash">' + (isRepeat(x) ? "Skip today" : "Trash") + "</a></div>";
       }
       return '<div class="row line ' + cls + '" data-id="' + id + '"><div class="tick">' + (cls === "done" ? "&#10003;" : "") + '</div><div class="t">' + esc(x.title) +
         (x.note ? '<small class="soft">' + esc(x.note) + "</small>" : "") + '</div><a class="bin soft" data-act="ask" aria-label="Trash">&#215;</a></div>';
@@ -1148,7 +1268,7 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
       h += '<a class="trashbar soft" data-act="bin">' + (trashOpen ? "Hide trash" : "Trash (" + bin.length + ")") + "</a>";
       if (trashOpen) for (i = 0; i < bin.length; i++) {
         h += '<div class="row line binrow" data-id="' + esc(bin[i].id) + '"><div class="t">' + esc(bin[i].title) +
-          '<small class="soft">' + (bin[i].repeat ? "Skipped today" : "In the trash") + '</small></div><a class="btn keep" data-act="back">Bring back</a></div>';
+          '<small class="soft">' + (isRepeat(bin[i]) ? "Skipped today" : "In the trash") + '</small></div><a class="btn keep" data-act="back">Bring back</a></div>';
       }
     }
     $("tasks").innerHTML = h;
@@ -1158,9 +1278,10 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
     var w = "";
     for (var i = 0; i < 7; i++) {
       var d = addDays(now, i), dw = d.getUTCDay(), c = "";
-      if (SHIFTS[dw]) c += '<span class="chip c-work">Work ' + esc(shortSpan(SHIFTS[dw][0], SHIFTS[dw][1])) + "</span>";
-      if (TOGETHER[dw]) c += '<span class="chip c-together">Together ' + esc(shortSpan(TOGETHER[dw][0], TOGETHER[dw][1])) + "</span>";
-      if (FREE[dw]) c += '<span class="chip c-free">Free ' + esc(shortSpan(FREE[dw][0], FREE[dw][1])) + "</span>";
+      var dk = key(d), L, j;
+      L = shiftsOn(dk, dw); for (j = 0; j < L.length; j++) c += '<span class="chip c-work">Work ' + esc(shortSpan(L[j][0], L[j][1])) + "</span>";
+      L = blocksOn(dk, dw, "together"); for (j = 0; j < L.length; j++) c += '<span class="chip c-together">Together ' + esc(shortSpan(L[j][0], L[j][1])) + "</span>";
+      L = blocksOn(dk, dw, "free"); for (j = 0; j < L.length; j++) c += '<span class="chip c-free">Free ' + esc(shortSpan(L[j][0], L[j][1])) + "</span>";
       if (!c) c = '<span class="chip c-open soft">Open day</span>';
       w += '<div class="day line' + (i === 0 ? " today" : "") + '"><div class="dname"><b>' + (i === 0 ? "Today" : DAYS[dw].slice(0, 3)) + '</b><span class="soft">' + MONTHS[d.getUTCMonth()].slice(0, 3) + " " + d.getUTCDate() + '</span></div><div class="chips">' + c + "</div></div>";
     }
@@ -1195,14 +1316,17 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
     if (act === "ask") {
       confirmId = id;
       confirmTimer = setTimeout(function () { confirmId = ""; renderTasks(nyNow()); }, 6000);
-    } else if (act === "trash") { setTrashed(today, t, true); confirmId = ""; }
-    else if (act === "back") { setTrashed(today, t, false); }
+    } else if (act === "trash") { change(t, today, "trash"); confirmId = ""; }
+    else if (act === "back") { change(t, today, "restore"); }
     else if (act === "keep" || confirmId === id) { confirmId = ""; }
-    else if (el.className.indexOf("binrow") < 0) { confirmId = ""; setDone(today, id, !isDone(today, id)); }
+    else if (el.className.indexOf("binrow") < 0) { confirmId = ""; change(t, today, doneT(t, today) ? "undone" : "done"); }
     renderTasks(nyNow());
   }, false);
 
-  render(); tick();
+  CFG = readCfg();
+  if (CFG) { loadLocal(); }
+  render(); tick(); showSync();
+  if (CFG) { pull(); setInterval(pull, 3 * 60 * 1000); }
   setInterval(tick, 10000);
 
   // ---- Checks ----
@@ -1240,6 +1364,14 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
   setTimeout(reloadFresh, 30 * 60 * 1000);
   $("tMode").className = "ok"; $("tMode").innerHTML = window.navigator.standalone ? "Home Screen app" : "Safari";
   $("tHash").innerHTML = location.hash.length > 1 ? "kept" : "none";
+  // Can this iPad reach Google over https? (needed for the sync script)
+  (function () {
+    var img = new Image(), fin = false;
+    function set(ok) { if (fin) return; fin = true; $("tGoog").className = ok ? "ok" : "bad"; $("tGoog").innerHTML = ok ? "yes" : "no"; }
+    img.onload = function () { set(true); }; img.onerror = function () { set(false); };
+    setTimeout(function () { set(false); }, 15000);
+    img.src = "https://script.google.com/favicon.ico?t=" + new Date().getTime();
+  })();
 })();
 </script>
 </body>
