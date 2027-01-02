@@ -59,9 +59,6 @@ body{font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;font-
 
 #checks{margin-top:10px;font-size:13px}
 #checks span{margin-right:14px;display:inline-block}
-#checks{position:relative;padding-right:150px;min-height:44px;box-sizing:border-box}
-#refresh{position:absolute;right:0;top:0;height:44px;line-height:44px;padding:0 20px;border-radius:22px;font-size:18px;font-weight:700;text-decoration:none;color:#fff;background:#2f5bd8}
-#refresh.busy{opacity:.6}
 .ok{color:#1e8a3c;font-weight:700}
 .bad{color:#d1352b;font-weight:700}
 
@@ -81,7 +78,7 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
 .tick{-webkit-flex:none;flex:none;width:52px;height:52px;border-radius:26px;border:3px solid;box-sizing:border-box;margin-right:14px;text-align:center;line-height:46px;font-size:26px;font-weight:800;color:#fff}
 .need .tick{border-color:#e8a800 !important}
 .done .tick{background:#e8472a;border-color:#e8472a !important}
-.t{-webkit-flex:1;flex:1;font-size:23px;font-weight:600}
+.t{-webkit-flex:1;flex:1;min-width:0;font-size:23px;font-weight:600}
 .done .t{text-decoration:line-through;opacity:.45}
 .t small{display:block;font-size:15px;font-weight:500;margin-top:1px}
 .need .t small{color:#b06200;font-weight:700}
@@ -102,7 +99,7 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
 .dname b{display:block;font-size:20px;font-weight:700;line-height:1.1}
 .dname span{font-size:14px;font-weight:600}
 .day.today .dname b{color:#e8472a}
-.chips{-webkit-flex:1;flex:1}
+.chips{-webkit-flex:1;flex:1;min-width:0}
 .chip{display:inline-block;white-space:nowrap;font-size:16px;font-weight:700;border-radius:8px;padding:4px 10px;margin:3px 6px 3px 0;color:#fff}
 .c-work{background:#2f5bd8}
 .c-together{background:#d93a76}
@@ -111,11 +108,118 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
 
 #foot{margin-top:16px;font-size:13px}
 #sample{display:inline-block;background:#e8472a;color:#fff;border-radius:6px;padding:2px 8px;font-weight:700;margin-right:8px}
+
+/* Nav row: tabs, Add, Refresh */
+#nav{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:14px}
+#tabs{-webkit-flex:1;flex:1;display:-webkit-flex;display:flex}
+.tab{display:block;min-width:56px;white-space:nowrap;text-align:center;height:46px;line-height:46px;padding:0 12px;margin-right:6px;border-radius:23px;font-size:18px;font-weight:700;text-decoration:none;color:inherit}
+.tab.on{background:#121418;color:#fff}
+body.dark .tab.on{background:#f3f4f7;color:#121418}
+.navbig{display:block;white-space:nowrap;height:46px;line-height:46px;padding:0 20px;margin-left:8px;border-radius:23px;font-size:19px;font-weight:800;text-decoration:none;color:#fff;background:#4a5163}
+.navbig.add{background:#2f5bd8}
+#refresh{font-size:24px;padding:0 16px}
+body.v-today #otherView{display:none}
+body.v-other #todayView{display:none}
+#checks{margin-top:12px;font-size:12px}
+#checks span{margin-right:12px;display:inline-block}
+.wxnow{display:block;font-size:17px;font-weight:600;margin-top:2px}
+.wxnow em{font-style:normal;font-weight:500}
+.wx{-webkit-flex:none;flex:none;font-size:15px;font-weight:600;margin-left:6px}
+.b-open{background:transparent;color:inherit;border:2px dashed #1e8a3c;font-weight:600;opacity:.9}
+.b-plan{background:#7a4fd6}
+.chip.c-off{background:transparent;color:#1e8a3c;border:2px solid #1e8a3c;padding:2px 8px}
+.chip.c-open{background:transparent;color:#1e8a3c;border:2px dashed #1e8a3c;padding:2px 8px;font-weight:700}
+body.dark .chip.c-off,body.dark .chip.c-open{color:#5fd07f;border-color:#5fd07f}
+body.dark .b-open{border-color:#5fd07f}
+.chip.c-plan{background:#7a4fd6}
+.chip.c-cd{background:#e8472a}
+.day{cursor:pointer}
+.extras{margin-top:14px}
+.chiprow{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.cd{display:inline-block;margin:0 8px 8px 0;padding:6px 12px;border-radius:10px;background:#e8472a;color:#fff;font-size:16px;font-weight:600}
+.cd b{font-size:20px}
+.habit{display:inline-block;margin:0 8px 8px 0;padding:0 16px;height:44px;line-height:40px;border-radius:22px;border:2px solid;font-size:17px;font-weight:700;text-decoration:none;color:inherit;box-sizing:border-box}
+.habit.on{background:#1e8a3c;border-color:#1e8a3c;color:#fff}
+/* Other views */
+#viewTitle{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:16px 0 12px}
+.vt{-webkit-flex:1;flex:1;font-size:28px;font-weight:800;margin-left:6px}
+.navbtn{display:block;height:46px;line-height:46px;padding:0 18px;margin-right:8px;border-radius:23px;font-size:18px;font-weight:700;text-decoration:none;color:inherit;border:2px solid;box-sizing:border-box;line-height:42px}
+.navbtn.arrow{font-size:30px;padding:0 20px;margin:0 0 0 8px}
+.daycols{display:-webkit-flex;display:flex}
+.dcol{-webkit-flex:1;flex:1;min-width:0;margin-right:18px}
+.dcol:last-child{margin-right:0}
+.chips.big .chip{font-size:19px;padding:6px 12px}
+.wxday{margin:10px 0;font-size:17px}
+.btn.wide{display:block;text-align:center;margin:12px 0 0}
+.btn.soft2{background:#8a8f9c}
+.weekgrid{display:-webkit-flex;display:flex}
+.wcol{-webkit-flex:1;flex:1;margin-right:6px;padding:8px;min-height:360px;border-radius:14px;cursor:pointer}
+.wcol:last-child{margin-right:0}
+.wcol.today{box-shadow:inset 0 0 0 3px #e8472a}
+.whead{font-size:17px;margin-bottom:6px}
+.wcol .chip{display:block;font-size:13px;padding:2px 5px;margin:2px 0;white-space:normal}
+.wtask{font-size:14px;font-weight:600;padding:4px 0;border-top:1px solid rgba(128,128,128,.25)}
+.wtask.done{opacity:.45;text-decoration:line-through}
+.month .mrow{display:-webkit-flex;display:flex}
+.mhead span{-webkit-flex:1;flex:1;text-align:center;font-size:14px;font-weight:700;padding-bottom:4px}
+.month .wk{-webkit-flex:none !important;flex:none !important;width:56px;font-size:13px;font-weight:700;text-align:center;text-decoration:none;color:inherit;-webkit-align-self:center;align-self:center;padding:14px 0}
+.mday{-webkit-flex:1;flex:1;display:block;height:92px;border:1px solid;margin:0 -1px -1px 0;padding:4px 6px;text-decoration:none;color:inherit;overflow:hidden;box-sizing:border-box}
+.mday b{display:block;font-size:18px}
+.mday.out{opacity:.35}
+.mday.today b{color:#e8472a}
+.mday.today{box-shadow:inset 0 0 0 3px #e8472a}
+.mb{display:inline-block;font-style:normal;font-size:12px;font-weight:700;color:#fff;border-radius:4px;padding:0 4px;margin:1px 2px 1px 0}
+.mday em{display:block;font-style:normal;font-size:12px}
+.year{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.ymonth{display:block;width:23.5%;margin:0 2% 14px 0;padding:8px 10px;box-sizing:border-box;text-decoration:none;color:inherit;border-radius:14px}
+.ymonth:nth-child(4n){margin-right:0}
+.ymonth b{display:block;font-size:16px;margin-bottom:4px}
+.ygrid{display:block;font-size:0}
+.ygrid i{display:inline-block;width:14.28%;font-style:normal;font-size:12px;text-align:center;line-height:20px;border-radius:10px}
+.ygrid i.o{visibility:hidden}
+.ygrid i.w{font-weight:800;color:#2f5bd8}
+.ygrid i.c{background:#e8472a;color:#fff}
+.ygrid i.t{box-shadow:inset 0 0 0 2px #e8472a}
+.goals{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.gcol{width:49%;margin:0 2% 16px 0}
+.gcol:nth-child(2n){margin-right:0}
+.grow{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:8px 0;border-bottom:1px solid}
+.grow:last-child{border-bottom:0}
+.grow .big{font-size:34px;font-weight:800;margin-right:12px;min-width:50px;text-align:center}
+.grow .t{font-size:19px}
+.bead{display:block;width:34px;height:34px;line-height:30px;text-align:center;border-radius:17px;border:2px solid;margin-left:4px;font-size:13px;font-weight:700;text-decoration:none;color:inherit;box-sizing:border-box}
+.bead.on{background:#1e8a3c;border-color:#1e8a3c;color:#fff}
+.focus{text-align:center}
+#ftime{font-size:64px;font-weight:200;margin:6px 0 10px}
+#ftime small{display:block;font-size:16px}
+.focus .btn{display:inline-block}
+/* Resting mode: mostly black, small dim clock that drifts; tap to wake */
+#rest{display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:#000;z-index:30}
+#restIn{position:absolute;color:#5c606a;text-align:center;-webkit-transition:left 2s,top 2s;transition:left 2s,top 2s}
+#restIn b{display:block;font-size:72px;font-weight:200;line-height:1}
+#restIn span{display:block;font-size:18px;margin-top:6px}
+/* Add sheet */
+#sheet{display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.45);z-index:10;overflow:auto;-webkit-overflow-scrolling:touch}
+.sbox{max-width:620px;margin:40px auto;padding:20px 24px !important}
+body.light .sbox{background:#fff}
+.shead{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:12px}
+.shead b{font-size:26px;margin-right:12px}
+.shead span{-webkit-flex:1;flex:1;font-size:17px}
+.kinds{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-bottom:10px}
+.kind{display:block;height:44px;line-height:40px;padding:0 16px;margin:0 8px 8px 0;border-radius:22px;border:2px solid;font-size:17px;font-weight:700;text-decoration:none;color:inherit;box-sizing:border-box}
+.kind.on{background:#2f5bd8;border-color:#2f5bd8;color:#fff}
+#sheet label{display:block;font-size:15px;font-weight:700;margin:10px 0 0}
+#sheet input,#sheet select{display:block;width:100%;box-sizing:border-box;height:48px;font-size:20px;padding:0 12px;margin-top:4px;border-radius:10px;border:2px solid #c5ccda;background:#fff;color:#121418;-webkit-appearance:none}
+#sheet .two{display:-webkit-flex;display:flex}
+#sheet .two label{-webkit-flex:1;flex:1;margin-right:10px}
+#sheet .two label:last-child{margin-right:0}
+#sErr{margin-top:8px;font-size:16px}
 /* Portrait: the "what's next" card gets its own full-width line under the time */
 @media (max-width:900px){
   #clock{font-size:96px}
   #next{margin-left:0;-webkit-flex:1 1 100%;flex:1 1 100%;margin-top:16px;display:-webkit-flex;display:flex;-webkit-align-items:baseline;align-items:baseline}
   #next small{margin-right:14px}
+  .tab{min-width:0;padding:0 10px;margin-right:2px;font-size:17px}
   #next strong{margin-right:14px}
 }
 /* Landscape is short: tighten so everything fits with no scrolling */
@@ -129,7 +233,8 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
   #next strong{font-size:24px}
   #next small,#next span{font-size:14px}
   #bar{margin-top:12px}
-  .track,.blk{height:36px;line-height:36px}
+  .track{height:36px}
+  .blk{line-height:36px}
   .hours{height:18px}
   #checks{margin-top:4px}
   #cols{margin-top:14px}
@@ -144,13 +249,19 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
   .dname{width:96px}
   .dname b{display:inline;font-size:17px;margin-right:6px}
   .dname span{font-size:13px}
-  .chips{white-space:nowrap;overflow:hidden}
   .chip{font-size:15px;padding:2px 8px;margin:2px 4px 2px 0}
   #foot{display:none}
+  #nav{margin-top:8px}
+  .tab,.navbig,.navbtn{height:42px;line-height:42px}
+  .navbtn{line-height:38px}
+  .mday{height:74px}
+  .wcol{min-height:300px}
+  #viewTitle{margin:8px 0 8px}
+  .wxnow{font-size:15px}
 }
 </style>
 </head>
-<body class="light">
+<body class="light v-today">
 <div class="wrap">
   <div id="head">
     <div id="clock">--:--</div>
@@ -158,978 +269,249 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
     <div id="next"><small>Loading</small><strong>&nbsp;</strong><span>&nbsp;</span></div>
   </div>
 
-  <div id="bar">
-    <div class="track" id="track"></div>
-    <div class="hours" id="hours"></div>
+  <div id="nav">
+    <div id="tabs"></div>
+    <a class="navbig add" data-act="add">+ Add</a>
+    <a class="navbig" id="refresh" data-act="refresh">&#8635;</a>
+  </div>
+
+  <div id="todayView">
+    <div id="bar">
+      <div class="track" id="track"></div>
+      <div class="hours" id="hours"></div>
+    </div>
+    <div id="cols">
+      <div id="tasksCol">
+        <h2>Today <em class="soft" id="taskCount"></em></h2>
+        <div class="panel" id="tasks">If this stays, the page's code didn't run on this iPad.</div>
+        <div id="extras"></div>
+      </div>
+      <div id="daysCol">
+        <h2>Next shifts</h2>
+        <div class="panel" id="week"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="otherView">
+    <div id="viewTitle"></div>
+    <div id="view"></div>
   </div>
 
   <div id="checks" class="soft">
     <span id="sample">Sample data</span>
     <span>Code: <b id="tJs" class="bad">not running</b></span>
     <span>Taps save: <b id="tStore">checking</b></span>
-    <span>Updates load: <b id="tXhr">checking</b></span>
-    <span>Unscramble: <b id="tAes">checking</b></span>
+    <span>Updates: <b id="tXhr">checking</b></span>
+    <span>Weather: <b id="tWx">checking</b></span>
+    <span>Google: <b id="tGoog">checking</b></span>
+    <span>Sync: <b id="tSync">off</b></span>
     <span>Opened in: <b id="tMode">checking</b></span>
     <span>Link extra: <b id="tHash">checking</b></span>
-    <span>Google: <b id="tGoog">checking</b></span>
-    <span>Sync: <b id="tSync">off (sample data)</b></span>
-    <a id="refresh" href="#">&#8635; Refresh</a>
   </div>
-
-  <div id="cols">
-    <div id="tasksCol">
-      <h2>Today <em class="soft" id="taskCount"></em></h2>
-      <div class="panel" id="tasks">If this stays, the page's code didn't run on this iPad.</div>
-    </div>
-    <div id="daysCol">
-      <h2>Next 7 days</h2>
-      <div class="panel" id="week"></div>
-    </div>
-  </div>
-
-  <div id="foot" class="soft"><span id="tWhen"></span> Reloads itself every 30 minutes.</div>
+  <div id="foot" class="soft"><span id="tWhen"></span> Reloads itself every 30 minutes. Weather by Open-Meteo.com.</div>
 </div>
-<script>
-/*! MIT License. Copyright 2015-2018 Richard Moore <me@ricmoo.com>. See LICENSE.txt. */
-(function(root) {
-    "use strict";
-
-    function checkInt(value) {
-        return (parseInt(value) === value);
-    }
-
-    function checkInts(arrayish) {
-        if (!checkInt(arrayish.length)) { return false; }
-
-        for (var i = 0; i < arrayish.length; i++) {
-            if (!checkInt(arrayish[i]) || arrayish[i] < 0 || arrayish[i] > 255) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    function coerceArray(arg, copy) {
-
-        // ArrayBuffer view
-        if (arg.buffer && arg.name === 'Uint8Array') {
-
-            if (copy) {
-                if (arg.slice) {
-                    arg = arg.slice();
-                } else {
-                    arg = Array.prototype.slice.call(arg);
-                }
-            }
-
-            return arg;
-        }
-
-        // It's an array; check it is a valid representation of a byte
-        if (Array.isArray(arg)) {
-            if (!checkInts(arg)) {
-                throw new Error('Array contains invalid value: ' + arg);
-            }
-
-            return new Uint8Array(arg);
-        }
-
-        // Something else, but behaves like an array (maybe a Buffer? Arguments?)
-        if (checkInt(arg.length) && checkInts(arg)) {
-            return new Uint8Array(arg);
-        }
-
-        throw new Error('unsupported array-like object');
-    }
-
-    function createArray(length) {
-        return new Uint8Array(length);
-    }
-
-    function copyArray(sourceArray, targetArray, targetStart, sourceStart, sourceEnd) {
-        if (sourceStart != null || sourceEnd != null) {
-            if (sourceArray.slice) {
-                sourceArray = sourceArray.slice(sourceStart, sourceEnd);
-            } else {
-                sourceArray = Array.prototype.slice.call(sourceArray, sourceStart, sourceEnd);
-            }
-        }
-        targetArray.set(sourceArray, targetStart);
-    }
-
-
-
-    var convertUtf8 = (function() {
-        function toBytes(text) {
-            var result = [], i = 0;
-            text = encodeURI(text);
-            while (i < text.length) {
-                var c = text.charCodeAt(i++);
-
-                // if it is a % sign, encode the following 2 bytes as a hex value
-                if (c === 37) {
-                    result.push(parseInt(text.substr(i, 2), 16))
-                    i += 2;
-
-                // otherwise, just the actual byte
-                } else {
-                    result.push(c)
-                }
-            }
-
-            return coerceArray(result);
-        }
-
-        function fromBytes(bytes) {
-            var result = [], i = 0;
-
-            while (i < bytes.length) {
-                var c = bytes[i];
-
-                if (c < 128) {
-                    result.push(String.fromCharCode(c));
-                    i++;
-                } else if (c > 191 && c < 224) {
-                    result.push(String.fromCharCode(((c & 0x1f) << 6) | (bytes[i + 1] & 0x3f)));
-                    i += 2;
-                } else {
-                    result.push(String.fromCharCode(((c & 0x0f) << 12) | ((bytes[i + 1] & 0x3f) << 6) | (bytes[i + 2] & 0x3f)));
-                    i += 3;
-                }
-            }
-
-            return result.join('');
-        }
-
-        return {
-            toBytes: toBytes,
-            fromBytes: fromBytes,
-        }
-    })();
-
-    var convertHex = (function() {
-        function toBytes(text) {
-            var result = [];
-            for (var i = 0; i < text.length; i += 2) {
-                result.push(parseInt(text.substr(i, 2), 16));
-            }
-
-            return result;
-        }
-
-        // http://ixti.net/development/javascript/2011/11/11/base64-encodedecode-of-utf8-in-browser-with-js.html
-        var Hex = '0123456789abcdef';
-
-        function fromBytes(bytes) {
-                var result = [];
-                for (var i = 0; i < bytes.length; i++) {
-                    var v = bytes[i];
-                    result.push(Hex[(v & 0xf0) >> 4] + Hex[v & 0x0f]);
-                }
-                return result.join('');
-        }
-
-        return {
-            toBytes: toBytes,
-            fromBytes: fromBytes,
-        }
-    })();
-
-
-    // Number of rounds by keysize
-    var numberOfRounds = {16: 10, 24: 12, 32: 14}
-
-    // Round constant words
-    var rcon = [0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80, 0x1b, 0x36, 0x6c, 0xd8, 0xab, 0x4d, 0x9a, 0x2f, 0x5e, 0xbc, 0x63, 0xc6, 0x97, 0x35, 0x6a, 0xd4, 0xb3, 0x7d, 0xfa, 0xef, 0xc5, 0x91];
-
-    // S-box and Inverse S-box (S is for Substitution)
-    var S = [0x63, 0x7c, 0x77, 0x7b, 0xf2, 0x6b, 0x6f, 0xc5, 0x30, 0x01, 0x67, 0x2b, 0xfe, 0xd7, 0xab, 0x76, 0xca, 0x82, 0xc9, 0x7d, 0xfa, 0x59, 0x47, 0xf0, 0xad, 0xd4, 0xa2, 0xaf, 0x9c, 0xa4, 0x72, 0xc0, 0xb7, 0xfd, 0x93, 0x26, 0x36, 0x3f, 0xf7, 0xcc, 0x34, 0xa5, 0xe5, 0xf1, 0x71, 0xd8, 0x31, 0x15, 0x04, 0xc7, 0x23, 0xc3, 0x18, 0x96, 0x05, 0x9a, 0x07, 0x12, 0x80, 0xe2, 0xeb, 0x27, 0xb2, 0x75, 0x09, 0x83, 0x2c, 0x1a, 0x1b, 0x6e, 0x5a, 0xa0, 0x52, 0x3b, 0xd6, 0xb3, 0x29, 0xe3, 0x2f, 0x84, 0x53, 0xd1, 0x00, 0xed, 0x20, 0xfc, 0xb1, 0x5b, 0x6a, 0xcb, 0xbe, 0x39, 0x4a, 0x4c, 0x58, 0xcf, 0xd0, 0xef, 0xaa, 0xfb, 0x43, 0x4d, 0x33, 0x85, 0x45, 0xf9, 0x02, 0x7f, 0x50, 0x3c, 0x9f, 0xa8, 0x51, 0xa3, 0x40, 0x8f, 0x92, 0x9d, 0x38, 0xf5, 0xbc, 0xb6, 0xda, 0x21, 0x10, 0xff, 0xf3, 0xd2, 0xcd, 0x0c, 0x13, 0xec, 0x5f, 0x97, 0x44, 0x17, 0xc4, 0xa7, 0x7e, 0x3d, 0x64, 0x5d, 0x19, 0x73, 0x60, 0x81, 0x4f, 0xdc, 0x22, 0x2a, 0x90, 0x88, 0x46, 0xee, 0xb8, 0x14, 0xde, 0x5e, 0x0b, 0xdb, 0xe0, 0x32, 0x3a, 0x0a, 0x49, 0x06, 0x24, 0x5c, 0xc2, 0xd3, 0xac, 0x62, 0x91, 0x95, 0xe4, 0x79, 0xe7, 0xc8, 0x37, 0x6d, 0x8d, 0xd5, 0x4e, 0xa9, 0x6c, 0x56, 0xf4, 0xea, 0x65, 0x7a, 0xae, 0x08, 0xba, 0x78, 0x25, 0x2e, 0x1c, 0xa6, 0xb4, 0xc6, 0xe8, 0xdd, 0x74, 0x1f, 0x4b, 0xbd, 0x8b, 0x8a, 0x70, 0x3e, 0xb5, 0x66, 0x48, 0x03, 0xf6, 0x0e, 0x61, 0x35, 0x57, 0xb9, 0x86, 0xc1, 0x1d, 0x9e, 0xe1, 0xf8, 0x98, 0x11, 0x69, 0xd9, 0x8e, 0x94, 0x9b, 0x1e, 0x87, 0xe9, 0xce, 0x55, 0x28, 0xdf, 0x8c, 0xa1, 0x89, 0x0d, 0xbf, 0xe6, 0x42, 0x68, 0x41, 0x99, 0x2d, 0x0f, 0xb0, 0x54, 0xbb, 0x16];
-    var Si =[0x52, 0x09, 0x6a, 0xd5, 0x30, 0x36, 0xa5, 0x38, 0xbf, 0x40, 0xa3, 0x9e, 0x81, 0xf3, 0xd7, 0xfb, 0x7c, 0xe3, 0x39, 0x82, 0x9b, 0x2f, 0xff, 0x87, 0x34, 0x8e, 0x43, 0x44, 0xc4, 0xde, 0xe9, 0xcb, 0x54, 0x7b, 0x94, 0x32, 0xa6, 0xc2, 0x23, 0x3d, 0xee, 0x4c, 0x95, 0x0b, 0x42, 0xfa, 0xc3, 0x4e, 0x08, 0x2e, 0xa1, 0x66, 0x28, 0xd9, 0x24, 0xb2, 0x76, 0x5b, 0xa2, 0x49, 0x6d, 0x8b, 0xd1, 0x25, 0x72, 0xf8, 0xf6, 0x64, 0x86, 0x68, 0x98, 0x16, 0xd4, 0xa4, 0x5c, 0xcc, 0x5d, 0x65, 0xb6, 0x92, 0x6c, 0x70, 0x48, 0x50, 0xfd, 0xed, 0xb9, 0xda, 0x5e, 0x15, 0x46, 0x57, 0xa7, 0x8d, 0x9d, 0x84, 0x90, 0xd8, 0xab, 0x00, 0x8c, 0xbc, 0xd3, 0x0a, 0xf7, 0xe4, 0x58, 0x05, 0xb8, 0xb3, 0x45, 0x06, 0xd0, 0x2c, 0x1e, 0x8f, 0xca, 0x3f, 0x0f, 0x02, 0xc1, 0xaf, 0xbd, 0x03, 0x01, 0x13, 0x8a, 0x6b, 0x3a, 0x91, 0x11, 0x41, 0x4f, 0x67, 0xdc, 0xea, 0x97, 0xf2, 0xcf, 0xce, 0xf0, 0xb4, 0xe6, 0x73, 0x96, 0xac, 0x74, 0x22, 0xe7, 0xad, 0x35, 0x85, 0xe2, 0xf9, 0x37, 0xe8, 0x1c, 0x75, 0xdf, 0x6e, 0x47, 0xf1, 0x1a, 0x71, 0x1d, 0x29, 0xc5, 0x89, 0x6f, 0xb7, 0x62, 0x0e, 0xaa, 0x18, 0xbe, 0x1b, 0xfc, 0x56, 0x3e, 0x4b, 0xc6, 0xd2, 0x79, 0x20, 0x9a, 0xdb, 0xc0, 0xfe, 0x78, 0xcd, 0x5a, 0xf4, 0x1f, 0xdd, 0xa8, 0x33, 0x88, 0x07, 0xc7, 0x31, 0xb1, 0x12, 0x10, 0x59, 0x27, 0x80, 0xec, 0x5f, 0x60, 0x51, 0x7f, 0xa9, 0x19, 0xb5, 0x4a, 0x0d, 0x2d, 0xe5, 0x7a, 0x9f, 0x93, 0xc9, 0x9c, 0xef, 0xa0, 0xe0, 0x3b, 0x4d, 0xae, 0x2a, 0xf5, 0xb0, 0xc8, 0xeb, 0xbb, 0x3c, 0x83, 0x53, 0x99, 0x61, 0x17, 0x2b, 0x04, 0x7e, 0xba, 0x77, 0xd6, 0x26, 0xe1, 0x69, 0x14, 0x63, 0x55, 0x21, 0x0c, 0x7d];
-
-    // Transformations for encryption
-    var T1 = [0xc66363a5, 0xf87c7c84, 0xee777799, 0xf67b7b8d, 0xfff2f20d, 0xd66b6bbd, 0xde6f6fb1, 0x91c5c554, 0x60303050, 0x02010103, 0xce6767a9, 0x562b2b7d, 0xe7fefe19, 0xb5d7d762, 0x4dababe6, 0xec76769a, 0x8fcaca45, 0x1f82829d, 0x89c9c940, 0xfa7d7d87, 0xeffafa15, 0xb25959eb, 0x8e4747c9, 0xfbf0f00b, 0x41adadec, 0xb3d4d467, 0x5fa2a2fd, 0x45afafea, 0x239c9cbf, 0x53a4a4f7, 0xe4727296, 0x9bc0c05b, 0x75b7b7c2, 0xe1fdfd1c, 0x3d9393ae, 0x4c26266a, 0x6c36365a, 0x7e3f3f41, 0xf5f7f702, 0x83cccc4f, 0x6834345c, 0x51a5a5f4, 0xd1e5e534, 0xf9f1f108, 0xe2717193, 0xabd8d873, 0x62313153, 0x2a15153f, 0x0804040c, 0x95c7c752, 0x46232365, 0x9dc3c35e, 0x30181828, 0x379696a1, 0x0a05050f, 0x2f9a9ab5, 0x0e070709, 0x24121236, 0x1b80809b, 0xdfe2e23d, 0xcdebeb26, 0x4e272769, 0x7fb2b2cd, 0xea75759f, 0x1209091b, 0x1d83839e, 0x582c2c74, 0x341a1a2e, 0x361b1b2d, 0xdc6e6eb2, 0xb45a5aee, 0x5ba0a0fb, 0xa45252f6, 0x763b3b4d, 0xb7d6d661, 0x7db3b3ce, 0x5229297b, 0xdde3e33e, 0x5e2f2f71, 0x13848497, 0xa65353f5, 0xb9d1d168, 0x00000000, 0xc1eded2c, 0x40202060, 0xe3fcfc1f, 0x79b1b1c8, 0xb65b5bed, 0xd46a6abe, 0x8dcbcb46, 0x67bebed9, 0x7239394b, 0x944a4ade, 0x984c4cd4, 0xb05858e8, 0x85cfcf4a, 0xbbd0d06b, 0xc5efef2a, 0x4faaaae5, 0xedfbfb16, 0x864343c5, 0x9a4d4dd7, 0x66333355, 0x11858594, 0x8a4545cf, 0xe9f9f910, 0x04020206, 0xfe7f7f81, 0xa05050f0, 0x783c3c44, 0x259f9fba, 0x4ba8a8e3, 0xa25151f3, 0x5da3a3fe, 0x804040c0, 0x058f8f8a, 0x3f9292ad, 0x219d9dbc, 0x70383848, 0xf1f5f504, 0x63bcbcdf, 0x77b6b6c1, 0xafdada75, 0x42212163, 0x20101030, 0xe5ffff1a, 0xfdf3f30e, 0xbfd2d26d, 0x81cdcd4c, 0x180c0c14, 0x26131335, 0xc3ecec2f, 0xbe5f5fe1, 0x359797a2, 0x884444cc, 0x2e171739, 0x93c4c457, 0x55a7a7f2, 0xfc7e7e82, 0x7a3d3d47, 0xc86464ac, 0xba5d5de7, 0x3219192b, 0xe6737395, 0xc06060a0, 0x19818198, 0x9e4f4fd1, 0xa3dcdc7f, 0x44222266, 0x542a2a7e, 0x3b9090ab, 0x0b888883, 0x8c4646ca, 0xc7eeee29, 0x6bb8b8d3, 0x2814143c, 0xa7dede79, 0xbc5e5ee2, 0x160b0b1d, 0xaddbdb76, 0xdbe0e03b, 0x64323256, 0x743a3a4e, 0x140a0a1e, 0x924949db, 0x0c06060a, 0x4824246c, 0xb85c5ce4, 0x9fc2c25d, 0xbdd3d36e, 0x43acacef, 0xc46262a6, 0x399191a8, 0x319595a4, 0xd3e4e437, 0xf279798b, 0xd5e7e732, 0x8bc8c843, 0x6e373759, 0xda6d6db7, 0x018d8d8c, 0xb1d5d564, 0x9c4e4ed2, 0x49a9a9e0, 0xd86c6cb4, 0xac5656fa, 0xf3f4f407, 0xcfeaea25, 0xca6565af, 0xf47a7a8e, 0x47aeaee9, 0x10080818, 0x6fbabad5, 0xf0787888, 0x4a25256f, 0x5c2e2e72, 0x381c1c24, 0x57a6a6f1, 0x73b4b4c7, 0x97c6c651, 0xcbe8e823, 0xa1dddd7c, 0xe874749c, 0x3e1f1f21, 0x964b4bdd, 0x61bdbddc, 0x0d8b8b86, 0x0f8a8a85, 0xe0707090, 0x7c3e3e42, 0x71b5b5c4, 0xcc6666aa, 0x904848d8, 0x06030305, 0xf7f6f601, 0x1c0e0e12, 0xc26161a3, 0x6a35355f, 0xae5757f9, 0x69b9b9d0, 0x17868691, 0x99c1c158, 0x3a1d1d27, 0x279e9eb9, 0xd9e1e138, 0xebf8f813, 0x2b9898b3, 0x22111133, 0xd26969bb, 0xa9d9d970, 0x078e8e89, 0x339494a7, 0x2d9b9bb6, 0x3c1e1e22, 0x15878792, 0xc9e9e920, 0x87cece49, 0xaa5555ff, 0x50282878, 0xa5dfdf7a, 0x038c8c8f, 0x59a1a1f8, 0x09898980, 0x1a0d0d17, 0x65bfbfda, 0xd7e6e631, 0x844242c6, 0xd06868b8, 0x824141c3, 0x299999b0, 0x5a2d2d77, 0x1e0f0f11, 0x7bb0b0cb, 0xa85454fc, 0x6dbbbbd6, 0x2c16163a];
-    var T2 = [0xa5c66363, 0x84f87c7c, 0x99ee7777, 0x8df67b7b, 0x0dfff2f2, 0xbdd66b6b, 0xb1de6f6f, 0x5491c5c5, 0x50603030, 0x03020101, 0xa9ce6767, 0x7d562b2b, 0x19e7fefe, 0x62b5d7d7, 0xe64dabab, 0x9aec7676, 0x458fcaca, 0x9d1f8282, 0x4089c9c9, 0x87fa7d7d, 0x15effafa, 0xebb25959, 0xc98e4747, 0x0bfbf0f0, 0xec41adad, 0x67b3d4d4, 0xfd5fa2a2, 0xea45afaf, 0xbf239c9c, 0xf753a4a4, 0x96e47272, 0x5b9bc0c0, 0xc275b7b7, 0x1ce1fdfd, 0xae3d9393, 0x6a4c2626, 0x5a6c3636, 0x417e3f3f, 0x02f5f7f7, 0x4f83cccc, 0x5c683434, 0xf451a5a5, 0x34d1e5e5, 0x08f9f1f1, 0x93e27171, 0x73abd8d8, 0x53623131, 0x3f2a1515, 0x0c080404, 0x5295c7c7, 0x65462323, 0x5e9dc3c3, 0x28301818, 0xa1379696, 0x0f0a0505, 0xb52f9a9a, 0x090e0707, 0x36241212, 0x9b1b8080, 0x3ddfe2e2, 0x26cdebeb, 0x694e2727, 0xcd7fb2b2, 0x9fea7575, 0x1b120909, 0x9e1d8383, 0x74582c2c, 0x2e341a1a, 0x2d361b1b, 0xb2dc6e6e, 0xeeb45a5a, 0xfb5ba0a0, 0xf6a45252, 0x4d763b3b, 0x61b7d6d6, 0xce7db3b3, 0x7b522929, 0x3edde3e3, 0x715e2f2f, 0x97138484, 0xf5a65353, 0x68b9d1d1, 0x00000000, 0x2cc1eded, 0x60402020, 0x1fe3fcfc, 0xc879b1b1, 0xedb65b5b, 0xbed46a6a, 0x468dcbcb, 0xd967bebe, 0x4b723939, 0xde944a4a, 0xd4984c4c, 0xe8b05858, 0x4a85cfcf, 0x6bbbd0d0, 0x2ac5efef, 0xe54faaaa, 0x16edfbfb, 0xc5864343, 0xd79a4d4d, 0x55663333, 0x94118585, 0xcf8a4545, 0x10e9f9f9, 0x06040202, 0x81fe7f7f, 0xf0a05050, 0x44783c3c, 0xba259f9f, 0xe34ba8a8, 0xf3a25151, 0xfe5da3a3, 0xc0804040, 0x8a058f8f, 0xad3f9292, 0xbc219d9d, 0x48703838, 0x04f1f5f5, 0xdf63bcbc, 0xc177b6b6, 0x75afdada, 0x63422121, 0x30201010, 0x1ae5ffff, 0x0efdf3f3, 0x6dbfd2d2, 0x4c81cdcd, 0x14180c0c, 0x35261313, 0x2fc3ecec, 0xe1be5f5f, 0xa2359797, 0xcc884444, 0x392e1717, 0x5793c4c4, 0xf255a7a7, 0x82fc7e7e, 0x477a3d3d, 0xacc86464, 0xe7ba5d5d, 0x2b321919, 0x95e67373, 0xa0c06060, 0x98198181, 0xd19e4f4f, 0x7fa3dcdc, 0x66442222, 0x7e542a2a, 0xab3b9090, 0x830b8888, 0xca8c4646, 0x29c7eeee, 0xd36bb8b8, 0x3c281414, 0x79a7dede, 0xe2bc5e5e, 0x1d160b0b, 0x76addbdb, 0x3bdbe0e0, 0x56643232, 0x4e743a3a, 0x1e140a0a, 0xdb924949, 0x0a0c0606, 0x6c482424, 0xe4b85c5c, 0x5d9fc2c2, 0x6ebdd3d3, 0xef43acac, 0xa6c46262, 0xa8399191, 0xa4319595, 0x37d3e4e4, 0x8bf27979, 0x32d5e7e7, 0x438bc8c8, 0x596e3737, 0xb7da6d6d, 0x8c018d8d, 0x64b1d5d5, 0xd29c4e4e, 0xe049a9a9, 0xb4d86c6c, 0xfaac5656, 0x07f3f4f4, 0x25cfeaea, 0xafca6565, 0x8ef47a7a, 0xe947aeae, 0x18100808, 0xd56fbaba, 0x88f07878, 0x6f4a2525, 0x725c2e2e, 0x24381c1c, 0xf157a6a6, 0xc773b4b4, 0x5197c6c6, 0x23cbe8e8, 0x7ca1dddd, 0x9ce87474, 0x213e1f1f, 0xdd964b4b, 0xdc61bdbd, 0x860d8b8b, 0x850f8a8a, 0x90e07070, 0x427c3e3e, 0xc471b5b5, 0xaacc6666, 0xd8904848, 0x05060303, 0x01f7f6f6, 0x121c0e0e, 0xa3c26161, 0x5f6a3535, 0xf9ae5757, 0xd069b9b9, 0x91178686, 0x5899c1c1, 0x273a1d1d, 0xb9279e9e, 0x38d9e1e1, 0x13ebf8f8, 0xb32b9898, 0x33221111, 0xbbd26969, 0x70a9d9d9, 0x89078e8e, 0xa7339494, 0xb62d9b9b, 0x223c1e1e, 0x92158787, 0x20c9e9e9, 0x4987cece, 0xffaa5555, 0x78502828, 0x7aa5dfdf, 0x8f038c8c, 0xf859a1a1, 0x80098989, 0x171a0d0d, 0xda65bfbf, 0x31d7e6e6, 0xc6844242, 0xb8d06868, 0xc3824141, 0xb0299999, 0x775a2d2d, 0x111e0f0f, 0xcb7bb0b0, 0xfca85454, 0xd66dbbbb, 0x3a2c1616];
-    var T3 = [0x63a5c663, 0x7c84f87c, 0x7799ee77, 0x7b8df67b, 0xf20dfff2, 0x6bbdd66b, 0x6fb1de6f, 0xc55491c5, 0x30506030, 0x01030201, 0x67a9ce67, 0x2b7d562b, 0xfe19e7fe, 0xd762b5d7, 0xabe64dab, 0x769aec76, 0xca458fca, 0x829d1f82, 0xc94089c9, 0x7d87fa7d, 0xfa15effa, 0x59ebb259, 0x47c98e47, 0xf00bfbf0, 0xadec41ad, 0xd467b3d4, 0xa2fd5fa2, 0xafea45af, 0x9cbf239c, 0xa4f753a4, 0x7296e472, 0xc05b9bc0, 0xb7c275b7, 0xfd1ce1fd, 0x93ae3d93, 0x266a4c26, 0x365a6c36, 0x3f417e3f, 0xf702f5f7, 0xcc4f83cc, 0x345c6834, 0xa5f451a5, 0xe534d1e5, 0xf108f9f1, 0x7193e271, 0xd873abd8, 0x31536231, 0x153f2a15, 0x040c0804, 0xc75295c7, 0x23654623, 0xc35e9dc3, 0x18283018, 0x96a13796, 0x050f0a05, 0x9ab52f9a, 0x07090e07, 0x12362412, 0x809b1b80, 0xe23ddfe2, 0xeb26cdeb, 0x27694e27, 0xb2cd7fb2, 0x759fea75, 0x091b1209, 0x839e1d83, 0x2c74582c, 0x1a2e341a, 0x1b2d361b, 0x6eb2dc6e, 0x5aeeb45a, 0xa0fb5ba0, 0x52f6a452, 0x3b4d763b, 0xd661b7d6, 0xb3ce7db3, 0x297b5229, 0xe33edde3, 0x2f715e2f, 0x84971384, 0x53f5a653, 0xd168b9d1, 0x00000000, 0xed2cc1ed, 0x20604020, 0xfc1fe3fc, 0xb1c879b1, 0x5bedb65b, 0x6abed46a, 0xcb468dcb, 0xbed967be, 0x394b7239, 0x4ade944a, 0x4cd4984c, 0x58e8b058, 0xcf4a85cf, 0xd06bbbd0, 0xef2ac5ef, 0xaae54faa, 0xfb16edfb, 0x43c58643, 0x4dd79a4d, 0x33556633, 0x85941185, 0x45cf8a45, 0xf910e9f9, 0x02060402, 0x7f81fe7f, 0x50f0a050, 0x3c44783c, 0x9fba259f, 0xa8e34ba8, 0x51f3a251, 0xa3fe5da3, 0x40c08040, 0x8f8a058f, 0x92ad3f92, 0x9dbc219d, 0x38487038, 0xf504f1f5, 0xbcdf63bc, 0xb6c177b6, 0xda75afda, 0x21634221, 0x10302010, 0xff1ae5ff, 0xf30efdf3, 0xd26dbfd2, 0xcd4c81cd, 0x0c14180c, 0x13352613, 0xec2fc3ec, 0x5fe1be5f, 0x97a23597, 0x44cc8844, 0x17392e17, 0xc45793c4, 0xa7f255a7, 0x7e82fc7e, 0x3d477a3d, 0x64acc864, 0x5de7ba5d, 0x192b3219, 0x7395e673, 0x60a0c060, 0x81981981, 0x4fd19e4f, 0xdc7fa3dc, 0x22664422, 0x2a7e542a, 0x90ab3b90, 0x88830b88, 0x46ca8c46, 0xee29c7ee, 0xb8d36bb8, 0x143c2814, 0xde79a7de, 0x5ee2bc5e, 0x0b1d160b, 0xdb76addb, 0xe03bdbe0, 0x32566432, 0x3a4e743a, 0x0a1e140a, 0x49db9249, 0x060a0c06, 0x246c4824, 0x5ce4b85c, 0xc25d9fc2, 0xd36ebdd3, 0xacef43ac, 0x62a6c462, 0x91a83991, 0x95a43195, 0xe437d3e4, 0x798bf279, 0xe732d5e7, 0xc8438bc8, 0x37596e37, 0x6db7da6d, 0x8d8c018d, 0xd564b1d5, 0x4ed29c4e, 0xa9e049a9, 0x6cb4d86c, 0x56faac56, 0xf407f3f4, 0xea25cfea, 0x65afca65, 0x7a8ef47a, 0xaee947ae, 0x08181008, 0xbad56fba, 0x7888f078, 0x256f4a25, 0x2e725c2e, 0x1c24381c, 0xa6f157a6, 0xb4c773b4, 0xc65197c6, 0xe823cbe8, 0xdd7ca1dd, 0x749ce874, 0x1f213e1f, 0x4bdd964b, 0xbddc61bd, 0x8b860d8b, 0x8a850f8a, 0x7090e070, 0x3e427c3e, 0xb5c471b5, 0x66aacc66, 0x48d89048, 0x03050603, 0xf601f7f6, 0x0e121c0e, 0x61a3c261, 0x355f6a35, 0x57f9ae57, 0xb9d069b9, 0x86911786, 0xc15899c1, 0x1d273a1d, 0x9eb9279e, 0xe138d9e1, 0xf813ebf8, 0x98b32b98, 0x11332211, 0x69bbd269, 0xd970a9d9, 0x8e89078e, 0x94a73394, 0x9bb62d9b, 0x1e223c1e, 0x87921587, 0xe920c9e9, 0xce4987ce, 0x55ffaa55, 0x28785028, 0xdf7aa5df, 0x8c8f038c, 0xa1f859a1, 0x89800989, 0x0d171a0d, 0xbfda65bf, 0xe631d7e6, 0x42c68442, 0x68b8d068, 0x41c38241, 0x99b02999, 0x2d775a2d, 0x0f111e0f, 0xb0cb7bb0, 0x54fca854, 0xbbd66dbb, 0x163a2c16];
-    var T4 = [0x6363a5c6, 0x7c7c84f8, 0x777799ee, 0x7b7b8df6, 0xf2f20dff, 0x6b6bbdd6, 0x6f6fb1de, 0xc5c55491, 0x30305060, 0x01010302, 0x6767a9ce, 0x2b2b7d56, 0xfefe19e7, 0xd7d762b5, 0xababe64d, 0x76769aec, 0xcaca458f, 0x82829d1f, 0xc9c94089, 0x7d7d87fa, 0xfafa15ef, 0x5959ebb2, 0x4747c98e, 0xf0f00bfb, 0xadadec41, 0xd4d467b3, 0xa2a2fd5f, 0xafafea45, 0x9c9cbf23, 0xa4a4f753, 0x727296e4, 0xc0c05b9b, 0xb7b7c275, 0xfdfd1ce1, 0x9393ae3d, 0x26266a4c, 0x36365a6c, 0x3f3f417e, 0xf7f702f5, 0xcccc4f83, 0x34345c68, 0xa5a5f451, 0xe5e534d1, 0xf1f108f9, 0x717193e2, 0xd8d873ab, 0x31315362, 0x15153f2a, 0x04040c08, 0xc7c75295, 0x23236546, 0xc3c35e9d, 0x18182830, 0x9696a137, 0x05050f0a, 0x9a9ab52f, 0x0707090e, 0x12123624, 0x80809b1b, 0xe2e23ddf, 0xebeb26cd, 0x2727694e, 0xb2b2cd7f, 0x75759fea, 0x09091b12, 0x83839e1d, 0x2c2c7458, 0x1a1a2e34, 0x1b1b2d36, 0x6e6eb2dc, 0x5a5aeeb4, 0xa0a0fb5b, 0x5252f6a4, 0x3b3b4d76, 0xd6d661b7, 0xb3b3ce7d, 0x29297b52, 0xe3e33edd, 0x2f2f715e, 0x84849713, 0x5353f5a6, 0xd1d168b9, 0x00000000, 0xeded2cc1, 0x20206040, 0xfcfc1fe3, 0xb1b1c879, 0x5b5bedb6, 0x6a6abed4, 0xcbcb468d, 0xbebed967, 0x39394b72, 0x4a4ade94, 0x4c4cd498, 0x5858e8b0, 0xcfcf4a85, 0xd0d06bbb, 0xefef2ac5, 0xaaaae54f, 0xfbfb16ed, 0x4343c586, 0x4d4dd79a, 0x33335566, 0x85859411, 0x4545cf8a, 0xf9f910e9, 0x02020604, 0x7f7f81fe, 0x5050f0a0, 0x3c3c4478, 0x9f9fba25, 0xa8a8e34b, 0x5151f3a2, 0xa3a3fe5d, 0x4040c080, 0x8f8f8a05, 0x9292ad3f, 0x9d9dbc21, 0x38384870, 0xf5f504f1, 0xbcbcdf63, 0xb6b6c177, 0xdada75af, 0x21216342, 0x10103020, 0xffff1ae5, 0xf3f30efd, 0xd2d26dbf, 0xcdcd4c81, 0x0c0c1418, 0x13133526, 0xecec2fc3, 0x5f5fe1be, 0x9797a235, 0x4444cc88, 0x1717392e, 0xc4c45793, 0xa7a7f255, 0x7e7e82fc, 0x3d3d477a, 0x6464acc8, 0x5d5de7ba, 0x19192b32, 0x737395e6, 0x6060a0c0, 0x81819819, 0x4f4fd19e, 0xdcdc7fa3, 0x22226644, 0x2a2a7e54, 0x9090ab3b, 0x8888830b, 0x4646ca8c, 0xeeee29c7, 0xb8b8d36b, 0x14143c28, 0xdede79a7, 0x5e5ee2bc, 0x0b0b1d16, 0xdbdb76ad, 0xe0e03bdb, 0x32325664, 0x3a3a4e74, 0x0a0a1e14, 0x4949db92, 0x06060a0c, 0x24246c48, 0x5c5ce4b8, 0xc2c25d9f, 0xd3d36ebd, 0xacacef43, 0x6262a6c4, 0x9191a839, 0x9595a431, 0xe4e437d3, 0x79798bf2, 0xe7e732d5, 0xc8c8438b, 0x3737596e, 0x6d6db7da, 0x8d8d8c01, 0xd5d564b1, 0x4e4ed29c, 0xa9a9e049, 0x6c6cb4d8, 0x5656faac, 0xf4f407f3, 0xeaea25cf, 0x6565afca, 0x7a7a8ef4, 0xaeaee947, 0x08081810, 0xbabad56f, 0x787888f0, 0x25256f4a, 0x2e2e725c, 0x1c1c2438, 0xa6a6f157, 0xb4b4c773, 0xc6c65197, 0xe8e823cb, 0xdddd7ca1, 0x74749ce8, 0x1f1f213e, 0x4b4bdd96, 0xbdbddc61, 0x8b8b860d, 0x8a8a850f, 0x707090e0, 0x3e3e427c, 0xb5b5c471, 0x6666aacc, 0x4848d890, 0x03030506, 0xf6f601f7, 0x0e0e121c, 0x6161a3c2, 0x35355f6a, 0x5757f9ae, 0xb9b9d069, 0x86869117, 0xc1c15899, 0x1d1d273a, 0x9e9eb927, 0xe1e138d9, 0xf8f813eb, 0x9898b32b, 0x11113322, 0x6969bbd2, 0xd9d970a9, 0x8e8e8907, 0x9494a733, 0x9b9bb62d, 0x1e1e223c, 0x87879215, 0xe9e920c9, 0xcece4987, 0x5555ffaa, 0x28287850, 0xdfdf7aa5, 0x8c8c8f03, 0xa1a1f859, 0x89898009, 0x0d0d171a, 0xbfbfda65, 0xe6e631d7, 0x4242c684, 0x6868b8d0, 0x4141c382, 0x9999b029, 0x2d2d775a, 0x0f0f111e, 0xb0b0cb7b, 0x5454fca8, 0xbbbbd66d, 0x16163a2c];
-
-    // Transformations for decryption
-    var T5 = [0x51f4a750, 0x7e416553, 0x1a17a4c3, 0x3a275e96, 0x3bab6bcb, 0x1f9d45f1, 0xacfa58ab, 0x4be30393, 0x2030fa55, 0xad766df6, 0x88cc7691, 0xf5024c25, 0x4fe5d7fc, 0xc52acbd7, 0x26354480, 0xb562a38f, 0xdeb15a49, 0x25ba1b67, 0x45ea0e98, 0x5dfec0e1, 0xc32f7502, 0x814cf012, 0x8d4697a3, 0x6bd3f9c6, 0x038f5fe7, 0x15929c95, 0xbf6d7aeb, 0x955259da, 0xd4be832d, 0x587421d3, 0x49e06929, 0x8ec9c844, 0x75c2896a, 0xf48e7978, 0x99583e6b, 0x27b971dd, 0xbee14fb6, 0xf088ad17, 0xc920ac66, 0x7dce3ab4, 0x63df4a18, 0xe51a3182, 0x97513360, 0x62537f45, 0xb16477e0, 0xbb6bae84, 0xfe81a01c, 0xf9082b94, 0x70486858, 0x8f45fd19, 0x94de6c87, 0x527bf8b7, 0xab73d323, 0x724b02e2, 0xe31f8f57, 0x6655ab2a, 0xb2eb2807, 0x2fb5c203, 0x86c57b9a, 0xd33708a5, 0x302887f2, 0x23bfa5b2, 0x02036aba, 0xed16825c, 0x8acf1c2b, 0xa779b492, 0xf307f2f0, 0x4e69e2a1, 0x65daf4cd, 0x0605bed5, 0xd134621f, 0xc4a6fe8a, 0x342e539d, 0xa2f355a0, 0x058ae132, 0xa4f6eb75, 0x0b83ec39, 0x4060efaa, 0x5e719f06, 0xbd6e1051, 0x3e218af9, 0x96dd063d, 0xdd3e05ae, 0x4de6bd46, 0x91548db5, 0x71c45d05, 0x0406d46f, 0x605015ff, 0x1998fb24, 0xd6bde997, 0x894043cc, 0x67d99e77, 0xb0e842bd, 0x07898b88, 0xe7195b38, 0x79c8eedb, 0xa17c0a47, 0x7c420fe9, 0xf8841ec9, 0x00000000, 0x09808683, 0x322bed48, 0x1e1170ac, 0x6c5a724e, 0xfd0efffb, 0x0f853856, 0x3daed51e, 0x362d3927, 0x0a0fd964, 0x685ca621, 0x9b5b54d1, 0x24362e3a, 0x0c0a67b1, 0x9357e70f, 0xb4ee96d2, 0x1b9b919e, 0x80c0c54f, 0x61dc20a2, 0x5a774b69, 0x1c121a16, 0xe293ba0a, 0xc0a02ae5, 0x3c22e043, 0x121b171d, 0x0e090d0b, 0xf28bc7ad, 0x2db6a8b9, 0x141ea9c8, 0x57f11985, 0xaf75074c, 0xee99ddbb, 0xa37f60fd, 0xf701269f, 0x5c72f5bc, 0x44663bc5, 0x5bfb7e34, 0x8b432976, 0xcb23c6dc, 0xb6edfc68, 0xb8e4f163, 0xd731dcca, 0x42638510, 0x13972240, 0x84c61120, 0x854a247d, 0xd2bb3df8, 0xaef93211, 0xc729a16d, 0x1d9e2f4b, 0xdcb230f3, 0x0d8652ec, 0x77c1e3d0, 0x2bb3166c, 0xa970b999, 0x119448fa, 0x47e96422, 0xa8fc8cc4, 0xa0f03f1a, 0x567d2cd8, 0x223390ef, 0x87494ec7, 0xd938d1c1, 0x8ccaa2fe, 0x98d40b36, 0xa6f581cf, 0xa57ade28, 0xdab78e26, 0x3fadbfa4, 0x2c3a9de4, 0x5078920d, 0x6a5fcc9b, 0x547e4662, 0xf68d13c2, 0x90d8b8e8, 0x2e39f75e, 0x82c3aff5, 0x9f5d80be, 0x69d0937c, 0x6fd52da9, 0xcf2512b3, 0xc8ac993b, 0x10187da7, 0xe89c636e, 0xdb3bbb7b, 0xcd267809, 0x6e5918f4, 0xec9ab701, 0x834f9aa8, 0xe6956e65, 0xaaffe67e, 0x21bccf08, 0xef15e8e6, 0xbae79bd9, 0x4a6f36ce, 0xea9f09d4, 0x29b07cd6, 0x31a4b2af, 0x2a3f2331, 0xc6a59430, 0x35a266c0, 0x744ebc37, 0xfc82caa6, 0xe090d0b0, 0x33a7d815, 0xf104984a, 0x41ecdaf7, 0x7fcd500e, 0x1791f62f, 0x764dd68d, 0x43efb04d, 0xccaa4d54, 0xe49604df, 0x9ed1b5e3, 0x4c6a881b, 0xc12c1fb8, 0x4665517f, 0x9d5eea04, 0x018c355d, 0xfa877473, 0xfb0b412e, 0xb3671d5a, 0x92dbd252, 0xe9105633, 0x6dd64713, 0x9ad7618c, 0x37a10c7a, 0x59f8148e, 0xeb133c89, 0xcea927ee, 0xb761c935, 0xe11ce5ed, 0x7a47b13c, 0x9cd2df59, 0x55f2733f, 0x1814ce79, 0x73c737bf, 0x53f7cdea, 0x5ffdaa5b, 0xdf3d6f14, 0x7844db86, 0xcaaff381, 0xb968c43e, 0x3824342c, 0xc2a3405f, 0x161dc372, 0xbce2250c, 0x283c498b, 0xff0d9541, 0x39a80171, 0x080cb3de, 0xd8b4e49c, 0x6456c190, 0x7bcb8461, 0xd532b670, 0x486c5c74, 0xd0b85742];
-    var T6 = [0x5051f4a7, 0x537e4165, 0xc31a17a4, 0x963a275e, 0xcb3bab6b, 0xf11f9d45, 0xabacfa58, 0x934be303, 0x552030fa, 0xf6ad766d, 0x9188cc76, 0x25f5024c, 0xfc4fe5d7, 0xd7c52acb, 0x80263544, 0x8fb562a3, 0x49deb15a, 0x6725ba1b, 0x9845ea0e, 0xe15dfec0, 0x02c32f75, 0x12814cf0, 0xa38d4697, 0xc66bd3f9, 0xe7038f5f, 0x9515929c, 0xebbf6d7a, 0xda955259, 0x2dd4be83, 0xd3587421, 0x2949e069, 0x448ec9c8, 0x6a75c289, 0x78f48e79, 0x6b99583e, 0xdd27b971, 0xb6bee14f, 0x17f088ad, 0x66c920ac, 0xb47dce3a, 0x1863df4a, 0x82e51a31, 0x60975133, 0x4562537f, 0xe0b16477, 0x84bb6bae, 0x1cfe81a0, 0x94f9082b, 0x58704868, 0x198f45fd, 0x8794de6c, 0xb7527bf8, 0x23ab73d3, 0xe2724b02, 0x57e31f8f, 0x2a6655ab, 0x07b2eb28, 0x032fb5c2, 0x9a86c57b, 0xa5d33708, 0xf2302887, 0xb223bfa5, 0xba02036a, 0x5ced1682, 0x2b8acf1c, 0x92a779b4, 0xf0f307f2, 0xa14e69e2, 0xcd65daf4, 0xd50605be, 0x1fd13462, 0x8ac4a6fe, 0x9d342e53, 0xa0a2f355, 0x32058ae1, 0x75a4f6eb, 0x390b83ec, 0xaa4060ef, 0x065e719f, 0x51bd6e10, 0xf93e218a, 0x3d96dd06, 0xaedd3e05, 0x464de6bd, 0xb591548d, 0x0571c45d, 0x6f0406d4, 0xff605015, 0x241998fb, 0x97d6bde9, 0xcc894043, 0x7767d99e, 0xbdb0e842, 0x8807898b, 0x38e7195b, 0xdb79c8ee, 0x47a17c0a, 0xe97c420f, 0xc9f8841e, 0x00000000, 0x83098086, 0x48322bed, 0xac1e1170, 0x4e6c5a72, 0xfbfd0eff, 0x560f8538, 0x1e3daed5, 0x27362d39, 0x640a0fd9, 0x21685ca6, 0xd19b5b54, 0x3a24362e, 0xb10c0a67, 0x0f9357e7, 0xd2b4ee96, 0x9e1b9b91, 0x4f80c0c5, 0xa261dc20, 0x695a774b, 0x161c121a, 0x0ae293ba, 0xe5c0a02a, 0x433c22e0, 0x1d121b17, 0x0b0e090d, 0xadf28bc7, 0xb92db6a8, 0xc8141ea9, 0x8557f119, 0x4caf7507, 0xbbee99dd, 0xfda37f60, 0x9ff70126, 0xbc5c72f5, 0xc544663b, 0x345bfb7e, 0x768b4329, 0xdccb23c6, 0x68b6edfc, 0x63b8e4f1, 0xcad731dc, 0x10426385, 0x40139722, 0x2084c611, 0x7d854a24, 0xf8d2bb3d, 0x11aef932, 0x6dc729a1, 0x4b1d9e2f, 0xf3dcb230, 0xec0d8652, 0xd077c1e3, 0x6c2bb316, 0x99a970b9, 0xfa119448, 0x2247e964, 0xc4a8fc8c, 0x1aa0f03f, 0xd8567d2c, 0xef223390, 0xc787494e, 0xc1d938d1, 0xfe8ccaa2, 0x3698d40b, 0xcfa6f581, 0x28a57ade, 0x26dab78e, 0xa43fadbf, 0xe42c3a9d, 0x0d507892, 0x9b6a5fcc, 0x62547e46, 0xc2f68d13, 0xe890d8b8, 0x5e2e39f7, 0xf582c3af, 0xbe9f5d80, 0x7c69d093, 0xa96fd52d, 0xb3cf2512, 0x3bc8ac99, 0xa710187d, 0x6ee89c63, 0x7bdb3bbb, 0x09cd2678, 0xf46e5918, 0x01ec9ab7, 0xa8834f9a, 0x65e6956e, 0x7eaaffe6, 0x0821bccf, 0xe6ef15e8, 0xd9bae79b, 0xce4a6f36, 0xd4ea9f09, 0xd629b07c, 0xaf31a4b2, 0x312a3f23, 0x30c6a594, 0xc035a266, 0x37744ebc, 0xa6fc82ca, 0xb0e090d0, 0x1533a7d8, 0x4af10498, 0xf741ecda, 0x0e7fcd50, 0x2f1791f6, 0x8d764dd6, 0x4d43efb0, 0x54ccaa4d, 0xdfe49604, 0xe39ed1b5, 0x1b4c6a88, 0xb8c12c1f, 0x7f466551, 0x049d5eea, 0x5d018c35, 0x73fa8774, 0x2efb0b41, 0x5ab3671d, 0x5292dbd2, 0x33e91056, 0x136dd647, 0x8c9ad761, 0x7a37a10c, 0x8e59f814, 0x89eb133c, 0xeecea927, 0x35b761c9, 0xede11ce5, 0x3c7a47b1, 0x599cd2df, 0x3f55f273, 0x791814ce, 0xbf73c737, 0xea53f7cd, 0x5b5ffdaa, 0x14df3d6f, 0x867844db, 0x81caaff3, 0x3eb968c4, 0x2c382434, 0x5fc2a340, 0x72161dc3, 0x0cbce225, 0x8b283c49, 0x41ff0d95, 0x7139a801, 0xde080cb3, 0x9cd8b4e4, 0x906456c1, 0x617bcb84, 0x70d532b6, 0x74486c5c, 0x42d0b857];
-    var T7 = [0xa75051f4, 0x65537e41, 0xa4c31a17, 0x5e963a27, 0x6bcb3bab, 0x45f11f9d, 0x58abacfa, 0x03934be3, 0xfa552030, 0x6df6ad76, 0x769188cc, 0x4c25f502, 0xd7fc4fe5, 0xcbd7c52a, 0x44802635, 0xa38fb562, 0x5a49deb1, 0x1b6725ba, 0x0e9845ea, 0xc0e15dfe, 0x7502c32f, 0xf012814c, 0x97a38d46, 0xf9c66bd3, 0x5fe7038f, 0x9c951592, 0x7aebbf6d, 0x59da9552, 0x832dd4be, 0x21d35874, 0x692949e0, 0xc8448ec9, 0x896a75c2, 0x7978f48e, 0x3e6b9958, 0x71dd27b9, 0x4fb6bee1, 0xad17f088, 0xac66c920, 0x3ab47dce, 0x4a1863df, 0x3182e51a, 0x33609751, 0x7f456253, 0x77e0b164, 0xae84bb6b, 0xa01cfe81, 0x2b94f908, 0x68587048, 0xfd198f45, 0x6c8794de, 0xf8b7527b, 0xd323ab73, 0x02e2724b, 0x8f57e31f, 0xab2a6655, 0x2807b2eb, 0xc2032fb5, 0x7b9a86c5, 0x08a5d337, 0x87f23028, 0xa5b223bf, 0x6aba0203, 0x825ced16, 0x1c2b8acf, 0xb492a779, 0xf2f0f307, 0xe2a14e69, 0xf4cd65da, 0xbed50605, 0x621fd134, 0xfe8ac4a6, 0x539d342e, 0x55a0a2f3, 0xe132058a, 0xeb75a4f6, 0xec390b83, 0xefaa4060, 0x9f065e71, 0x1051bd6e, 0x8af93e21, 0x063d96dd, 0x05aedd3e, 0xbd464de6, 0x8db59154, 0x5d0571c4, 0xd46f0406, 0x15ff6050, 0xfb241998, 0xe997d6bd, 0x43cc8940, 0x9e7767d9, 0x42bdb0e8, 0x8b880789, 0x5b38e719, 0xeedb79c8, 0x0a47a17c, 0x0fe97c42, 0x1ec9f884, 0x00000000, 0x86830980, 0xed48322b, 0x70ac1e11, 0x724e6c5a, 0xfffbfd0e, 0x38560f85, 0xd51e3dae, 0x3927362d, 0xd9640a0f, 0xa621685c, 0x54d19b5b, 0x2e3a2436, 0x67b10c0a, 0xe70f9357, 0x96d2b4ee, 0x919e1b9b, 0xc54f80c0, 0x20a261dc, 0x4b695a77, 0x1a161c12, 0xba0ae293, 0x2ae5c0a0, 0xe0433c22, 0x171d121b, 0x0d0b0e09, 0xc7adf28b, 0xa8b92db6, 0xa9c8141e, 0x198557f1, 0x074caf75, 0xddbbee99, 0x60fda37f, 0x269ff701, 0xf5bc5c72, 0x3bc54466, 0x7e345bfb, 0x29768b43, 0xc6dccb23, 0xfc68b6ed, 0xf163b8e4, 0xdccad731, 0x85104263, 0x22401397, 0x112084c6, 0x247d854a, 0x3df8d2bb, 0x3211aef9, 0xa16dc729, 0x2f4b1d9e, 0x30f3dcb2, 0x52ec0d86, 0xe3d077c1, 0x166c2bb3, 0xb999a970, 0x48fa1194, 0x642247e9, 0x8cc4a8fc, 0x3f1aa0f0, 0x2cd8567d, 0x90ef2233, 0x4ec78749, 0xd1c1d938, 0xa2fe8cca, 0x0b3698d4, 0x81cfa6f5, 0xde28a57a, 0x8e26dab7, 0xbfa43fad, 0x9de42c3a, 0x920d5078, 0xcc9b6a5f, 0x4662547e, 0x13c2f68d, 0xb8e890d8, 0xf75e2e39, 0xaff582c3, 0x80be9f5d, 0x937c69d0, 0x2da96fd5, 0x12b3cf25, 0x993bc8ac, 0x7da71018, 0x636ee89c, 0xbb7bdb3b, 0x7809cd26, 0x18f46e59, 0xb701ec9a, 0x9aa8834f, 0x6e65e695, 0xe67eaaff, 0xcf0821bc, 0xe8e6ef15, 0x9bd9bae7, 0x36ce4a6f, 0x09d4ea9f, 0x7cd629b0, 0xb2af31a4, 0x23312a3f, 0x9430c6a5, 0x66c035a2, 0xbc37744e, 0xcaa6fc82, 0xd0b0e090, 0xd81533a7, 0x984af104, 0xdaf741ec, 0x500e7fcd, 0xf62f1791, 0xd68d764d, 0xb04d43ef, 0x4d54ccaa, 0x04dfe496, 0xb5e39ed1, 0x881b4c6a, 0x1fb8c12c, 0x517f4665, 0xea049d5e, 0x355d018c, 0x7473fa87, 0x412efb0b, 0x1d5ab367, 0xd25292db, 0x5633e910, 0x47136dd6, 0x618c9ad7, 0x0c7a37a1, 0x148e59f8, 0x3c89eb13, 0x27eecea9, 0xc935b761, 0xe5ede11c, 0xb13c7a47, 0xdf599cd2, 0x733f55f2, 0xce791814, 0x37bf73c7, 0xcdea53f7, 0xaa5b5ffd, 0x6f14df3d, 0xdb867844, 0xf381caaf, 0xc43eb968, 0x342c3824, 0x405fc2a3, 0xc372161d, 0x250cbce2, 0x498b283c, 0x9541ff0d, 0x017139a8, 0xb3de080c, 0xe49cd8b4, 0xc1906456, 0x84617bcb, 0xb670d532, 0x5c74486c, 0x5742d0b8];
-    var T8 = [0xf4a75051, 0x4165537e, 0x17a4c31a, 0x275e963a, 0xab6bcb3b, 0x9d45f11f, 0xfa58abac, 0xe303934b, 0x30fa5520, 0x766df6ad, 0xcc769188, 0x024c25f5, 0xe5d7fc4f, 0x2acbd7c5, 0x35448026, 0x62a38fb5, 0xb15a49de, 0xba1b6725, 0xea0e9845, 0xfec0e15d, 0x2f7502c3, 0x4cf01281, 0x4697a38d, 0xd3f9c66b, 0x8f5fe703, 0x929c9515, 0x6d7aebbf, 0x5259da95, 0xbe832dd4, 0x7421d358, 0xe0692949, 0xc9c8448e, 0xc2896a75, 0x8e7978f4, 0x583e6b99, 0xb971dd27, 0xe14fb6be, 0x88ad17f0, 0x20ac66c9, 0xce3ab47d, 0xdf4a1863, 0x1a3182e5, 0x51336097, 0x537f4562, 0x6477e0b1, 0x6bae84bb, 0x81a01cfe, 0x082b94f9, 0x48685870, 0x45fd198f, 0xde6c8794, 0x7bf8b752, 0x73d323ab, 0x4b02e272, 0x1f8f57e3, 0x55ab2a66, 0xeb2807b2, 0xb5c2032f, 0xc57b9a86, 0x3708a5d3, 0x2887f230, 0xbfa5b223, 0x036aba02, 0x16825ced, 0xcf1c2b8a, 0x79b492a7, 0x07f2f0f3, 0x69e2a14e, 0xdaf4cd65, 0x05bed506, 0x34621fd1, 0xa6fe8ac4, 0x2e539d34, 0xf355a0a2, 0x8ae13205, 0xf6eb75a4, 0x83ec390b, 0x60efaa40, 0x719f065e, 0x6e1051bd, 0x218af93e, 0xdd063d96, 0x3e05aedd, 0xe6bd464d, 0x548db591, 0xc45d0571, 0x06d46f04, 0x5015ff60, 0x98fb2419, 0xbde997d6, 0x4043cc89, 0xd99e7767, 0xe842bdb0, 0x898b8807, 0x195b38e7, 0xc8eedb79, 0x7c0a47a1, 0x420fe97c, 0x841ec9f8, 0x00000000, 0x80868309, 0x2bed4832, 0x1170ac1e, 0x5a724e6c, 0x0efffbfd, 0x8538560f, 0xaed51e3d, 0x2d392736, 0x0fd9640a, 0x5ca62168, 0x5b54d19b, 0x362e3a24, 0x0a67b10c, 0x57e70f93, 0xee96d2b4, 0x9b919e1b, 0xc0c54f80, 0xdc20a261, 0x774b695a, 0x121a161c, 0x93ba0ae2, 0xa02ae5c0, 0x22e0433c, 0x1b171d12, 0x090d0b0e, 0x8bc7adf2, 0xb6a8b92d, 0x1ea9c814, 0xf1198557, 0x75074caf, 0x99ddbbee, 0x7f60fda3, 0x01269ff7, 0x72f5bc5c, 0x663bc544, 0xfb7e345b, 0x4329768b, 0x23c6dccb, 0xedfc68b6, 0xe4f163b8, 0x31dccad7, 0x63851042, 0x97224013, 0xc6112084, 0x4a247d85, 0xbb3df8d2, 0xf93211ae, 0x29a16dc7, 0x9e2f4b1d, 0xb230f3dc, 0x8652ec0d, 0xc1e3d077, 0xb3166c2b, 0x70b999a9, 0x9448fa11, 0xe9642247, 0xfc8cc4a8, 0xf03f1aa0, 0x7d2cd856, 0x3390ef22, 0x494ec787, 0x38d1c1d9, 0xcaa2fe8c, 0xd40b3698, 0xf581cfa6, 0x7ade28a5, 0xb78e26da, 0xadbfa43f, 0x3a9de42c, 0x78920d50, 0x5fcc9b6a, 0x7e466254, 0x8d13c2f6, 0xd8b8e890, 0x39f75e2e, 0xc3aff582, 0x5d80be9f, 0xd0937c69, 0xd52da96f, 0x2512b3cf, 0xac993bc8, 0x187da710, 0x9c636ee8, 0x3bbb7bdb, 0x267809cd, 0x5918f46e, 0x9ab701ec, 0x4f9aa883, 0x956e65e6, 0xffe67eaa, 0xbccf0821, 0x15e8e6ef, 0xe79bd9ba, 0x6f36ce4a, 0x9f09d4ea, 0xb07cd629, 0xa4b2af31, 0x3f23312a, 0xa59430c6, 0xa266c035, 0x4ebc3774, 0x82caa6fc, 0x90d0b0e0, 0xa7d81533, 0x04984af1, 0xecdaf741, 0xcd500e7f, 0x91f62f17, 0x4dd68d76, 0xefb04d43, 0xaa4d54cc, 0x9604dfe4, 0xd1b5e39e, 0x6a881b4c, 0x2c1fb8c1, 0x65517f46, 0x5eea049d, 0x8c355d01, 0x877473fa, 0x0b412efb, 0x671d5ab3, 0xdbd25292, 0x105633e9, 0xd647136d, 0xd7618c9a, 0xa10c7a37, 0xf8148e59, 0x133c89eb, 0xa927eece, 0x61c935b7, 0x1ce5ede1, 0x47b13c7a, 0xd2df599c, 0xf2733f55, 0x14ce7918, 0xc737bf73, 0xf7cdea53, 0xfdaa5b5f, 0x3d6f14df, 0x44db8678, 0xaff381ca, 0x68c43eb9, 0x24342c38, 0xa3405fc2, 0x1dc37216, 0xe2250cbc, 0x3c498b28, 0x0d9541ff, 0xa8017139, 0x0cb3de08, 0xb4e49cd8, 0x56c19064, 0xcb84617b, 0x32b670d5, 0x6c5c7448, 0xb85742d0];
-
-    // Transformations for decryption key expansion
-    var U1 = [0x00000000, 0x0e090d0b, 0x1c121a16, 0x121b171d, 0x3824342c, 0x362d3927, 0x24362e3a, 0x2a3f2331, 0x70486858, 0x7e416553, 0x6c5a724e, 0x62537f45, 0x486c5c74, 0x4665517f, 0x547e4662, 0x5a774b69, 0xe090d0b0, 0xee99ddbb, 0xfc82caa6, 0xf28bc7ad, 0xd8b4e49c, 0xd6bde997, 0xc4a6fe8a, 0xcaaff381, 0x90d8b8e8, 0x9ed1b5e3, 0x8ccaa2fe, 0x82c3aff5, 0xa8fc8cc4, 0xa6f581cf, 0xb4ee96d2, 0xbae79bd9, 0xdb3bbb7b, 0xd532b670, 0xc729a16d, 0xc920ac66, 0xe31f8f57, 0xed16825c, 0xff0d9541, 0xf104984a, 0xab73d323, 0xa57ade28, 0xb761c935, 0xb968c43e, 0x9357e70f, 0x9d5eea04, 0x8f45fd19, 0x814cf012, 0x3bab6bcb, 0x35a266c0, 0x27b971dd, 0x29b07cd6, 0x038f5fe7, 0x0d8652ec, 0x1f9d45f1, 0x119448fa, 0x4be30393, 0x45ea0e98, 0x57f11985, 0x59f8148e, 0x73c737bf, 0x7dce3ab4, 0x6fd52da9, 0x61dc20a2, 0xad766df6, 0xa37f60fd, 0xb16477e0, 0xbf6d7aeb, 0x955259da, 0x9b5b54d1, 0x894043cc, 0x87494ec7, 0xdd3e05ae, 0xd33708a5, 0xc12c1fb8, 0xcf2512b3, 0xe51a3182, 0xeb133c89, 0xf9082b94, 0xf701269f, 0x4de6bd46, 0x43efb04d, 0x51f4a750, 0x5ffdaa5b, 0x75c2896a, 0x7bcb8461, 0x69d0937c, 0x67d99e77, 0x3daed51e, 0x33a7d815, 0x21bccf08, 0x2fb5c203, 0x058ae132, 0x0b83ec39, 0x1998fb24, 0x1791f62f, 0x764dd68d, 0x7844db86, 0x6a5fcc9b, 0x6456c190, 0x4e69e2a1, 0x4060efaa, 0x527bf8b7, 0x5c72f5bc, 0x0605bed5, 0x080cb3de, 0x1a17a4c3, 0x141ea9c8, 0x3e218af9, 0x302887f2, 0x223390ef, 0x2c3a9de4, 0x96dd063d, 0x98d40b36, 0x8acf1c2b, 0x84c61120, 0xaef93211, 0xa0f03f1a, 0xb2eb2807, 0xbce2250c, 0xe6956e65, 0xe89c636e, 0xfa877473, 0xf48e7978, 0xdeb15a49, 0xd0b85742, 0xc2a3405f, 0xccaa4d54, 0x41ecdaf7, 0x4fe5d7fc, 0x5dfec0e1, 0x53f7cdea, 0x79c8eedb, 0x77c1e3d0, 0x65daf4cd, 0x6bd3f9c6, 0x31a4b2af, 0x3fadbfa4, 0x2db6a8b9, 0x23bfa5b2, 0x09808683, 0x07898b88, 0x15929c95, 0x1b9b919e, 0xa17c0a47, 0xaf75074c, 0xbd6e1051, 0xb3671d5a, 0x99583e6b, 0x97513360, 0x854a247d, 0x8b432976, 0xd134621f, 0xdf3d6f14, 0xcd267809, 0xc32f7502, 0xe9105633, 0xe7195b38, 0xf5024c25, 0xfb0b412e, 0x9ad7618c, 0x94de6c87, 0x86c57b9a, 0x88cc7691, 0xa2f355a0, 0xacfa58ab, 0xbee14fb6, 0xb0e842bd, 0xea9f09d4, 0xe49604df, 0xf68d13c2, 0xf8841ec9, 0xd2bb3df8, 0xdcb230f3, 0xcea927ee, 0xc0a02ae5, 0x7a47b13c, 0x744ebc37, 0x6655ab2a, 0x685ca621, 0x42638510, 0x4c6a881b, 0x5e719f06, 0x5078920d, 0x0a0fd964, 0x0406d46f, 0x161dc372, 0x1814ce79, 0x322bed48, 0x3c22e043, 0x2e39f75e, 0x2030fa55, 0xec9ab701, 0xe293ba0a, 0xf088ad17, 0xfe81a01c, 0xd4be832d, 0xdab78e26, 0xc8ac993b, 0xc6a59430, 0x9cd2df59, 0x92dbd252, 0x80c0c54f, 0x8ec9c844, 0xa4f6eb75, 0xaaffe67e, 0xb8e4f163, 0xb6edfc68, 0x0c0a67b1, 0x02036aba, 0x10187da7, 0x1e1170ac, 0x342e539d, 0x3a275e96, 0x283c498b, 0x26354480, 0x7c420fe9, 0x724b02e2, 0x605015ff, 0x6e5918f4, 0x44663bc5, 0x4a6f36ce, 0x587421d3, 0x567d2cd8, 0x37a10c7a, 0x39a80171, 0x2bb3166c, 0x25ba1b67, 0x0f853856, 0x018c355d, 0x13972240, 0x1d9e2f4b, 0x47e96422, 0x49e06929, 0x5bfb7e34, 0x55f2733f, 0x7fcd500e, 0x71c45d05, 0x63df4a18, 0x6dd64713, 0xd731dcca, 0xd938d1c1, 0xcb23c6dc, 0xc52acbd7, 0xef15e8e6, 0xe11ce5ed, 0xf307f2f0, 0xfd0efffb, 0xa779b492, 0xa970b999, 0xbb6bae84, 0xb562a38f, 0x9f5d80be, 0x91548db5, 0x834f9aa8, 0x8d4697a3];
-    var U2 = [0x00000000, 0x0b0e090d, 0x161c121a, 0x1d121b17, 0x2c382434, 0x27362d39, 0x3a24362e, 0x312a3f23, 0x58704868, 0x537e4165, 0x4e6c5a72, 0x4562537f, 0x74486c5c, 0x7f466551, 0x62547e46, 0x695a774b, 0xb0e090d0, 0xbbee99dd, 0xa6fc82ca, 0xadf28bc7, 0x9cd8b4e4, 0x97d6bde9, 0x8ac4a6fe, 0x81caaff3, 0xe890d8b8, 0xe39ed1b5, 0xfe8ccaa2, 0xf582c3af, 0xc4a8fc8c, 0xcfa6f581, 0xd2b4ee96, 0xd9bae79b, 0x7bdb3bbb, 0x70d532b6, 0x6dc729a1, 0x66c920ac, 0x57e31f8f, 0x5ced1682, 0x41ff0d95, 0x4af10498, 0x23ab73d3, 0x28a57ade, 0x35b761c9, 0x3eb968c4, 0x0f9357e7, 0x049d5eea, 0x198f45fd, 0x12814cf0, 0xcb3bab6b, 0xc035a266, 0xdd27b971, 0xd629b07c, 0xe7038f5f, 0xec0d8652, 0xf11f9d45, 0xfa119448, 0x934be303, 0x9845ea0e, 0x8557f119, 0x8e59f814, 0xbf73c737, 0xb47dce3a, 0xa96fd52d, 0xa261dc20, 0xf6ad766d, 0xfda37f60, 0xe0b16477, 0xebbf6d7a, 0xda955259, 0xd19b5b54, 0xcc894043, 0xc787494e, 0xaedd3e05, 0xa5d33708, 0xb8c12c1f, 0xb3cf2512, 0x82e51a31, 0x89eb133c, 0x94f9082b, 0x9ff70126, 0x464de6bd, 0x4d43efb0, 0x5051f4a7, 0x5b5ffdaa, 0x6a75c289, 0x617bcb84, 0x7c69d093, 0x7767d99e, 0x1e3daed5, 0x1533a7d8, 0x0821bccf, 0x032fb5c2, 0x32058ae1, 0x390b83ec, 0x241998fb, 0x2f1791f6, 0x8d764dd6, 0x867844db, 0x9b6a5fcc, 0x906456c1, 0xa14e69e2, 0xaa4060ef, 0xb7527bf8, 0xbc5c72f5, 0xd50605be, 0xde080cb3, 0xc31a17a4, 0xc8141ea9, 0xf93e218a, 0xf2302887, 0xef223390, 0xe42c3a9d, 0x3d96dd06, 0x3698d40b, 0x2b8acf1c, 0x2084c611, 0x11aef932, 0x1aa0f03f, 0x07b2eb28, 0x0cbce225, 0x65e6956e, 0x6ee89c63, 0x73fa8774, 0x78f48e79, 0x49deb15a, 0x42d0b857, 0x5fc2a340, 0x54ccaa4d, 0xf741ecda, 0xfc4fe5d7, 0xe15dfec0, 0xea53f7cd, 0xdb79c8ee, 0xd077c1e3, 0xcd65daf4, 0xc66bd3f9, 0xaf31a4b2, 0xa43fadbf, 0xb92db6a8, 0xb223bfa5, 0x83098086, 0x8807898b, 0x9515929c, 0x9e1b9b91, 0x47a17c0a, 0x4caf7507, 0x51bd6e10, 0x5ab3671d, 0x6b99583e, 0x60975133, 0x7d854a24, 0x768b4329, 0x1fd13462, 0x14df3d6f, 0x09cd2678, 0x02c32f75, 0x33e91056, 0x38e7195b, 0x25f5024c, 0x2efb0b41, 0x8c9ad761, 0x8794de6c, 0x9a86c57b, 0x9188cc76, 0xa0a2f355, 0xabacfa58, 0xb6bee14f, 0xbdb0e842, 0xd4ea9f09, 0xdfe49604, 0xc2f68d13, 0xc9f8841e, 0xf8d2bb3d, 0xf3dcb230, 0xeecea927, 0xe5c0a02a, 0x3c7a47b1, 0x37744ebc, 0x2a6655ab, 0x21685ca6, 0x10426385, 0x1b4c6a88, 0x065e719f, 0x0d507892, 0x640a0fd9, 0x6f0406d4, 0x72161dc3, 0x791814ce, 0x48322bed, 0x433c22e0, 0x5e2e39f7, 0x552030fa, 0x01ec9ab7, 0x0ae293ba, 0x17f088ad, 0x1cfe81a0, 0x2dd4be83, 0x26dab78e, 0x3bc8ac99, 0x30c6a594, 0x599cd2df, 0x5292dbd2, 0x4f80c0c5, 0x448ec9c8, 0x75a4f6eb, 0x7eaaffe6, 0x63b8e4f1, 0x68b6edfc, 0xb10c0a67, 0xba02036a, 0xa710187d, 0xac1e1170, 0x9d342e53, 0x963a275e, 0x8b283c49, 0x80263544, 0xe97c420f, 0xe2724b02, 0xff605015, 0xf46e5918, 0xc544663b, 0xce4a6f36, 0xd3587421, 0xd8567d2c, 0x7a37a10c, 0x7139a801, 0x6c2bb316, 0x6725ba1b, 0x560f8538, 0x5d018c35, 0x40139722, 0x4b1d9e2f, 0x2247e964, 0x2949e069, 0x345bfb7e, 0x3f55f273, 0x0e7fcd50, 0x0571c45d, 0x1863df4a, 0x136dd647, 0xcad731dc, 0xc1d938d1, 0xdccb23c6, 0xd7c52acb, 0xe6ef15e8, 0xede11ce5, 0xf0f307f2, 0xfbfd0eff, 0x92a779b4, 0x99a970b9, 0x84bb6bae, 0x8fb562a3, 0xbe9f5d80, 0xb591548d, 0xa8834f9a, 0xa38d4697];
-    var U3 = [0x00000000, 0x0d0b0e09, 0x1a161c12, 0x171d121b, 0x342c3824, 0x3927362d, 0x2e3a2436, 0x23312a3f, 0x68587048, 0x65537e41, 0x724e6c5a, 0x7f456253, 0x5c74486c, 0x517f4665, 0x4662547e, 0x4b695a77, 0xd0b0e090, 0xddbbee99, 0xcaa6fc82, 0xc7adf28b, 0xe49cd8b4, 0xe997d6bd, 0xfe8ac4a6, 0xf381caaf, 0xb8e890d8, 0xb5e39ed1, 0xa2fe8cca, 0xaff582c3, 0x8cc4a8fc, 0x81cfa6f5, 0x96d2b4ee, 0x9bd9bae7, 0xbb7bdb3b, 0xb670d532, 0xa16dc729, 0xac66c920, 0x8f57e31f, 0x825ced16, 0x9541ff0d, 0x984af104, 0xd323ab73, 0xde28a57a, 0xc935b761, 0xc43eb968, 0xe70f9357, 0xea049d5e, 0xfd198f45, 0xf012814c, 0x6bcb3bab, 0x66c035a2, 0x71dd27b9, 0x7cd629b0, 0x5fe7038f, 0x52ec0d86, 0x45f11f9d, 0x48fa1194, 0x03934be3, 0x0e9845ea, 0x198557f1, 0x148e59f8, 0x37bf73c7, 0x3ab47dce, 0x2da96fd5, 0x20a261dc, 0x6df6ad76, 0x60fda37f, 0x77e0b164, 0x7aebbf6d, 0x59da9552, 0x54d19b5b, 0x43cc8940, 0x4ec78749, 0x05aedd3e, 0x08a5d337, 0x1fb8c12c, 0x12b3cf25, 0x3182e51a, 0x3c89eb13, 0x2b94f908, 0x269ff701, 0xbd464de6, 0xb04d43ef, 0xa75051f4, 0xaa5b5ffd, 0x896a75c2, 0x84617bcb, 0x937c69d0, 0x9e7767d9, 0xd51e3dae, 0xd81533a7, 0xcf0821bc, 0xc2032fb5, 0xe132058a, 0xec390b83, 0xfb241998, 0xf62f1791, 0xd68d764d, 0xdb867844, 0xcc9b6a5f, 0xc1906456, 0xe2a14e69, 0xefaa4060, 0xf8b7527b, 0xf5bc5c72, 0xbed50605, 0xb3de080c, 0xa4c31a17, 0xa9c8141e, 0x8af93e21, 0x87f23028, 0x90ef2233, 0x9de42c3a, 0x063d96dd, 0x0b3698d4, 0x1c2b8acf, 0x112084c6, 0x3211aef9, 0x3f1aa0f0, 0x2807b2eb, 0x250cbce2, 0x6e65e695, 0x636ee89c, 0x7473fa87, 0x7978f48e, 0x5a49deb1, 0x5742d0b8, 0x405fc2a3, 0x4d54ccaa, 0xdaf741ec, 0xd7fc4fe5, 0xc0e15dfe, 0xcdea53f7, 0xeedb79c8, 0xe3d077c1, 0xf4cd65da, 0xf9c66bd3, 0xb2af31a4, 0xbfa43fad, 0xa8b92db6, 0xa5b223bf, 0x86830980, 0x8b880789, 0x9c951592, 0x919e1b9b, 0x0a47a17c, 0x074caf75, 0x1051bd6e, 0x1d5ab367, 0x3e6b9958, 0x33609751, 0x247d854a, 0x29768b43, 0x621fd134, 0x6f14df3d, 0x7809cd26, 0x7502c32f, 0x5633e910, 0x5b38e719, 0x4c25f502, 0x412efb0b, 0x618c9ad7, 0x6c8794de, 0x7b9a86c5, 0x769188cc, 0x55a0a2f3, 0x58abacfa, 0x4fb6bee1, 0x42bdb0e8, 0x09d4ea9f, 0x04dfe496, 0x13c2f68d, 0x1ec9f884, 0x3df8d2bb, 0x30f3dcb2, 0x27eecea9, 0x2ae5c0a0, 0xb13c7a47, 0xbc37744e, 0xab2a6655, 0xa621685c, 0x85104263, 0x881b4c6a, 0x9f065e71, 0x920d5078, 0xd9640a0f, 0xd46f0406, 0xc372161d, 0xce791814, 0xed48322b, 0xe0433c22, 0xf75e2e39, 0xfa552030, 0xb701ec9a, 0xba0ae293, 0xad17f088, 0xa01cfe81, 0x832dd4be, 0x8e26dab7, 0x993bc8ac, 0x9430c6a5, 0xdf599cd2, 0xd25292db, 0xc54f80c0, 0xc8448ec9, 0xeb75a4f6, 0xe67eaaff, 0xf163b8e4, 0xfc68b6ed, 0x67b10c0a, 0x6aba0203, 0x7da71018, 0x70ac1e11, 0x539d342e, 0x5e963a27, 0x498b283c, 0x44802635, 0x0fe97c42, 0x02e2724b, 0x15ff6050, 0x18f46e59, 0x3bc54466, 0x36ce4a6f, 0x21d35874, 0x2cd8567d, 0x0c7a37a1, 0x017139a8, 0x166c2bb3, 0x1b6725ba, 0x38560f85, 0x355d018c, 0x22401397, 0x2f4b1d9e, 0x642247e9, 0x692949e0, 0x7e345bfb, 0x733f55f2, 0x500e7fcd, 0x5d0571c4, 0x4a1863df, 0x47136dd6, 0xdccad731, 0xd1c1d938, 0xc6dccb23, 0xcbd7c52a, 0xe8e6ef15, 0xe5ede11c, 0xf2f0f307, 0xfffbfd0e, 0xb492a779, 0xb999a970, 0xae84bb6b, 0xa38fb562, 0x80be9f5d, 0x8db59154, 0x9aa8834f, 0x97a38d46];
-    var U4 = [0x00000000, 0x090d0b0e, 0x121a161c, 0x1b171d12, 0x24342c38, 0x2d392736, 0x362e3a24, 0x3f23312a, 0x48685870, 0x4165537e, 0x5a724e6c, 0x537f4562, 0x6c5c7448, 0x65517f46, 0x7e466254, 0x774b695a, 0x90d0b0e0, 0x99ddbbee, 0x82caa6fc, 0x8bc7adf2, 0xb4e49cd8, 0xbde997d6, 0xa6fe8ac4, 0xaff381ca, 0xd8b8e890, 0xd1b5e39e, 0xcaa2fe8c, 0xc3aff582, 0xfc8cc4a8, 0xf581cfa6, 0xee96d2b4, 0xe79bd9ba, 0x3bbb7bdb, 0x32b670d5, 0x29a16dc7, 0x20ac66c9, 0x1f8f57e3, 0x16825ced, 0x0d9541ff, 0x04984af1, 0x73d323ab, 0x7ade28a5, 0x61c935b7, 0x68c43eb9, 0x57e70f93, 0x5eea049d, 0x45fd198f, 0x4cf01281, 0xab6bcb3b, 0xa266c035, 0xb971dd27, 0xb07cd629, 0x8f5fe703, 0x8652ec0d, 0x9d45f11f, 0x9448fa11, 0xe303934b, 0xea0e9845, 0xf1198557, 0xf8148e59, 0xc737bf73, 0xce3ab47d, 0xd52da96f, 0xdc20a261, 0x766df6ad, 0x7f60fda3, 0x6477e0b1, 0x6d7aebbf, 0x5259da95, 0x5b54d19b, 0x4043cc89, 0x494ec787, 0x3e05aedd, 0x3708a5d3, 0x2c1fb8c1, 0x2512b3cf, 0x1a3182e5, 0x133c89eb, 0x082b94f9, 0x01269ff7, 0xe6bd464d, 0xefb04d43, 0xf4a75051, 0xfdaa5b5f, 0xc2896a75, 0xcb84617b, 0xd0937c69, 0xd99e7767, 0xaed51e3d, 0xa7d81533, 0xbccf0821, 0xb5c2032f, 0x8ae13205, 0x83ec390b, 0x98fb2419, 0x91f62f17, 0x4dd68d76, 0x44db8678, 0x5fcc9b6a, 0x56c19064, 0x69e2a14e, 0x60efaa40, 0x7bf8b752, 0x72f5bc5c, 0x05bed506, 0x0cb3de08, 0x17a4c31a, 0x1ea9c814, 0x218af93e, 0x2887f230, 0x3390ef22, 0x3a9de42c, 0xdd063d96, 0xd40b3698, 0xcf1c2b8a, 0xc6112084, 0xf93211ae, 0xf03f1aa0, 0xeb2807b2, 0xe2250cbc, 0x956e65e6, 0x9c636ee8, 0x877473fa, 0x8e7978f4, 0xb15a49de, 0xb85742d0, 0xa3405fc2, 0xaa4d54cc, 0xecdaf741, 0xe5d7fc4f, 0xfec0e15d, 0xf7cdea53, 0xc8eedb79, 0xc1e3d077, 0xdaf4cd65, 0xd3f9c66b, 0xa4b2af31, 0xadbfa43f, 0xb6a8b92d, 0xbfa5b223, 0x80868309, 0x898b8807, 0x929c9515, 0x9b919e1b, 0x7c0a47a1, 0x75074caf, 0x6e1051bd, 0x671d5ab3, 0x583e6b99, 0x51336097, 0x4a247d85, 0x4329768b, 0x34621fd1, 0x3d6f14df, 0x267809cd, 0x2f7502c3, 0x105633e9, 0x195b38e7, 0x024c25f5, 0x0b412efb, 0xd7618c9a, 0xde6c8794, 0xc57b9a86, 0xcc769188, 0xf355a0a2, 0xfa58abac, 0xe14fb6be, 0xe842bdb0, 0x9f09d4ea, 0x9604dfe4, 0x8d13c2f6, 0x841ec9f8, 0xbb3df8d2, 0xb230f3dc, 0xa927eece, 0xa02ae5c0, 0x47b13c7a, 0x4ebc3774, 0x55ab2a66, 0x5ca62168, 0x63851042, 0x6a881b4c, 0x719f065e, 0x78920d50, 0x0fd9640a, 0x06d46f04, 0x1dc37216, 0x14ce7918, 0x2bed4832, 0x22e0433c, 0x39f75e2e, 0x30fa5520, 0x9ab701ec, 0x93ba0ae2, 0x88ad17f0, 0x81a01cfe, 0xbe832dd4, 0xb78e26da, 0xac993bc8, 0xa59430c6, 0xd2df599c, 0xdbd25292, 0xc0c54f80, 0xc9c8448e, 0xf6eb75a4, 0xffe67eaa, 0xe4f163b8, 0xedfc68b6, 0x0a67b10c, 0x036aba02, 0x187da710, 0x1170ac1e, 0x2e539d34, 0x275e963a, 0x3c498b28, 0x35448026, 0x420fe97c, 0x4b02e272, 0x5015ff60, 0x5918f46e, 0x663bc544, 0x6f36ce4a, 0x7421d358, 0x7d2cd856, 0xa10c7a37, 0xa8017139, 0xb3166c2b, 0xba1b6725, 0x8538560f, 0x8c355d01, 0x97224013, 0x9e2f4b1d, 0xe9642247, 0xe0692949, 0xfb7e345b, 0xf2733f55, 0xcd500e7f, 0xc45d0571, 0xdf4a1863, 0xd647136d, 0x31dccad7, 0x38d1c1d9, 0x23c6dccb, 0x2acbd7c5, 0x15e8e6ef, 0x1ce5ede1, 0x07f2f0f3, 0x0efffbfd, 0x79b492a7, 0x70b999a9, 0x6bae84bb, 0x62a38fb5, 0x5d80be9f, 0x548db591, 0x4f9aa883, 0x4697a38d];
-
-    function convertToInt32(bytes) {
-        var result = [];
-        for (var i = 0; i < bytes.length; i += 4) {
-            result.push(
-                (bytes[i    ] << 24) |
-                (bytes[i + 1] << 16) |
-                (bytes[i + 2] <<  8) |
-                 bytes[i + 3]
-            );
-        }
-        return result;
-    }
-
-    var AES = function(key) {
-        if (!(this instanceof AES)) {
-            throw Error('AES must be instanitated with `new`');
-        }
-
-        Object.defineProperty(this, 'key', {
-            value: coerceArray(key, true)
-        });
-
-        this._prepare();
-    }
-
-
-    AES.prototype._prepare = function() {
-
-        var rounds = numberOfRounds[this.key.length];
-        if (rounds == null) {
-            throw new Error('invalid key size (must be 16, 24 or 32 bytes)');
-        }
-
-        // encryption round keys
-        this._Ke = [];
-
-        // decryption round keys
-        this._Kd = [];
-
-        for (var i = 0; i <= rounds; i++) {
-            this._Ke.push([0, 0, 0, 0]);
-            this._Kd.push([0, 0, 0, 0]);
-        }
-
-        var roundKeyCount = (rounds + 1) * 4;
-        var KC = this.key.length / 4;
-
-        // convert the key into ints
-        var tk = convertToInt32(this.key);
-
-        // copy values into round key arrays
-        var index;
-        for (var i = 0; i < KC; i++) {
-            index = i >> 2;
-            this._Ke[index][i % 4] = tk[i];
-            this._Kd[rounds - index][i % 4] = tk[i];
-        }
-
-        // key expansion (fips-197 section 5.2)
-        var rconpointer = 0;
-        var t = KC, tt;
-        while (t < roundKeyCount) {
-            tt = tk[KC - 1];
-            tk[0] ^= ((S[(tt >> 16) & 0xFF] << 24) ^
-                      (S[(tt >>  8) & 0xFF] << 16) ^
-                      (S[ tt        & 0xFF] <<  8) ^
-                       S[(tt >> 24) & 0xFF]        ^
-                      (rcon[rconpointer] << 24));
-            rconpointer += 1;
-
-            // key expansion (for non-256 bit)
-            if (KC != 8) {
-                for (var i = 1; i < KC; i++) {
-                    tk[i] ^= tk[i - 1];
-                }
-
-            // key expansion for 256-bit keys is "slightly different" (fips-197)
-            } else {
-                for (var i = 1; i < (KC / 2); i++) {
-                    tk[i] ^= tk[i - 1];
-                }
-                tt = tk[(KC / 2) - 1];
-
-                tk[KC / 2] ^= (S[ tt        & 0xFF]        ^
-                              (S[(tt >>  8) & 0xFF] <<  8) ^
-                              (S[(tt >> 16) & 0xFF] << 16) ^
-                              (S[(tt >> 24) & 0xFF] << 24));
-
-                for (var i = (KC / 2) + 1; i < KC; i++) {
-                    tk[i] ^= tk[i - 1];
-                }
-            }
-
-            // copy values into round key arrays
-            var i = 0, r, c;
-            while (i < KC && t < roundKeyCount) {
-                r = t >> 2;
-                c = t % 4;
-                this._Ke[r][c] = tk[i];
-                this._Kd[rounds - r][c] = tk[i++];
-                t++;
-            }
-        }
-
-        // inverse-cipher-ify the decryption round key (fips-197 section 5.3)
-        for (var r = 1; r < rounds; r++) {
-            for (var c = 0; c < 4; c++) {
-                tt = this._Kd[r][c];
-                this._Kd[r][c] = (U1[(tt >> 24) & 0xFF] ^
-                                  U2[(tt >> 16) & 0xFF] ^
-                                  U3[(tt >>  8) & 0xFF] ^
-                                  U4[ tt        & 0xFF]);
-            }
-        }
-    }
-
-    AES.prototype.encrypt = function(plaintext) {
-        if (plaintext.length != 16) {
-            throw new Error('invalid plaintext size (must be 16 bytes)');
-        }
-
-        var rounds = this._Ke.length - 1;
-        var a = [0, 0, 0, 0];
-
-        // convert plaintext to (ints ^ key)
-        var t = convertToInt32(plaintext);
-        for (var i = 0; i < 4; i++) {
-            t[i] ^= this._Ke[0][i];
-        }
-
-        // apply round transforms
-        for (var r = 1; r < rounds; r++) {
-            for (var i = 0; i < 4; i++) {
-                a[i] = (T1[(t[ i         ] >> 24) & 0xff] ^
-                        T2[(t[(i + 1) % 4] >> 16) & 0xff] ^
-                        T3[(t[(i + 2) % 4] >>  8) & 0xff] ^
-                        T4[ t[(i + 3) % 4]        & 0xff] ^
-                        this._Ke[r][i]);
-            }
-            t = a.slice();
-        }
-
-        // the last round is special
-        var result = createArray(16), tt;
-        for (var i = 0; i < 4; i++) {
-            tt = this._Ke[rounds][i];
-            result[4 * i    ] = (S[(t[ i         ] >> 24) & 0xff] ^ (tt >> 24)) & 0xff;
-            result[4 * i + 1] = (S[(t[(i + 1) % 4] >> 16) & 0xff] ^ (tt >> 16)) & 0xff;
-            result[4 * i + 2] = (S[(t[(i + 2) % 4] >>  8) & 0xff] ^ (tt >>  8)) & 0xff;
-            result[4 * i + 3] = (S[ t[(i + 3) % 4]        & 0xff] ^  tt       ) & 0xff;
-        }
-
-        return result;
-    }
-
-    AES.prototype.decrypt = function(ciphertext) {
-        if (ciphertext.length != 16) {
-            throw new Error('invalid ciphertext size (must be 16 bytes)');
-        }
-
-        var rounds = this._Kd.length - 1;
-        var a = [0, 0, 0, 0];
-
-        // convert plaintext to (ints ^ key)
-        var t = convertToInt32(ciphertext);
-        for (var i = 0; i < 4; i++) {
-            t[i] ^= this._Kd[0][i];
-        }
-
-        // apply round transforms
-        for (var r = 1; r < rounds; r++) {
-            for (var i = 0; i < 4; i++) {
-                a[i] = (T5[(t[ i          ] >> 24) & 0xff] ^
-                        T6[(t[(i + 3) % 4] >> 16) & 0xff] ^
-                        T7[(t[(i + 2) % 4] >>  8) & 0xff] ^
-                        T8[ t[(i + 1) % 4]        & 0xff] ^
-                        this._Kd[r][i]);
-            }
-            t = a.slice();
-        }
-
-        // the last round is special
-        var result = createArray(16), tt;
-        for (var i = 0; i < 4; i++) {
-            tt = this._Kd[rounds][i];
-            result[4 * i    ] = (Si[(t[ i         ] >> 24) & 0xff] ^ (tt >> 24)) & 0xff;
-            result[4 * i + 1] = (Si[(t[(i + 3) % 4] >> 16) & 0xff] ^ (tt >> 16)) & 0xff;
-            result[4 * i + 2] = (Si[(t[(i + 2) % 4] >>  8) & 0xff] ^ (tt >>  8)) & 0xff;
-            result[4 * i + 3] = (Si[ t[(i + 1) % 4]        & 0xff] ^  tt       ) & 0xff;
-        }
-
-        return result;
-    }
-
-
-    /**
-     *  Mode Of Operation - Electonic Codebook (ECB)
-     */
-    var ModeOfOperationECB = function(key) {
-        if (!(this instanceof ModeOfOperationECB)) {
-            throw Error('AES must be instanitated with `new`');
-        }
-
-        this.description = "Electronic Code Block";
-        this.name = "ecb";
-
-        this._aes = new AES(key);
-    }
-
-    ModeOfOperationECB.prototype.encrypt = function(plaintext) {
-        plaintext = coerceArray(plaintext);
-
-        if ((plaintext.length % 16) !== 0) {
-            throw new Error('invalid plaintext size (must be multiple of 16 bytes)');
-        }
-
-        var ciphertext = createArray(plaintext.length);
-        var block = createArray(16);
-
-        for (var i = 0; i < plaintext.length; i += 16) {
-            copyArray(plaintext, block, 0, i, i + 16);
-            block = this._aes.encrypt(block);
-            copyArray(block, ciphertext, i);
-        }
-
-        return ciphertext;
-    }
-
-    ModeOfOperationECB.prototype.decrypt = function(ciphertext) {
-        ciphertext = coerceArray(ciphertext);
-
-        if ((ciphertext.length % 16) !== 0) {
-            throw new Error('invalid ciphertext size (must be multiple of 16 bytes)');
-        }
-
-        var plaintext = createArray(ciphertext.length);
-        var block = createArray(16);
-
-        for (var i = 0; i < ciphertext.length; i += 16) {
-            copyArray(ciphertext, block, 0, i, i + 16);
-            block = this._aes.decrypt(block);
-            copyArray(block, plaintext, i);
-        }
-
-        return plaintext;
-    }
-
-
-    /**
-     *  Mode Of Operation - Cipher Block Chaining (CBC)
-     */
-    var ModeOfOperationCBC = function(key, iv) {
-        if (!(this instanceof ModeOfOperationCBC)) {
-            throw Error('AES must be instanitated with `new`');
-        }
-
-        this.description = "Cipher Block Chaining";
-        this.name = "cbc";
-
-        if (!iv) {
-            iv = createArray(16);
-
-        } else if (iv.length != 16) {
-            throw new Error('invalid initialation vector size (must be 16 bytes)');
-        }
-
-        this._lastCipherblock = coerceArray(iv, true);
-
-        this._aes = new AES(key);
-    }
-
-    ModeOfOperationCBC.prototype.encrypt = function(plaintext) {
-        plaintext = coerceArray(plaintext);
-
-        if ((plaintext.length % 16) !== 0) {
-            throw new Error('invalid plaintext size (must be multiple of 16 bytes)');
-        }
-
-        var ciphertext = createArray(plaintext.length);
-        var block = createArray(16);
-
-        for (var i = 0; i < plaintext.length; i += 16) {
-            copyArray(plaintext, block, 0, i, i + 16);
-
-            for (var j = 0; j < 16; j++) {
-                block[j] ^= this._lastCipherblock[j];
-            }
-
-            this._lastCipherblock = this._aes.encrypt(block);
-            copyArray(this._lastCipherblock, ciphertext, i);
-        }
-
-        return ciphertext;
-    }
-
-    ModeOfOperationCBC.prototype.decrypt = function(ciphertext) {
-        ciphertext = coerceArray(ciphertext);
-
-        if ((ciphertext.length % 16) !== 0) {
-            throw new Error('invalid ciphertext size (must be multiple of 16 bytes)');
-        }
-
-        var plaintext = createArray(ciphertext.length);
-        var block = createArray(16);
-
-        for (var i = 0; i < ciphertext.length; i += 16) {
-            copyArray(ciphertext, block, 0, i, i + 16);
-            block = this._aes.decrypt(block);
-
-            for (var j = 0; j < 16; j++) {
-                plaintext[i + j] = block[j] ^ this._lastCipherblock[j];
-            }
-
-            copyArray(ciphertext, this._lastCipherblock, 0, i, i + 16);
-        }
-
-        return plaintext;
-    }
-
-
-    /**
-     *  Mode Of Operation - Cipher Feedback (CFB)
-     */
-    var ModeOfOperationCFB = function(key, iv, segmentSize) {
-        if (!(this instanceof ModeOfOperationCFB)) {
-            throw Error('AES must be instanitated with `new`');
-        }
-
-        this.description = "Cipher Feedback";
-        this.name = "cfb";
-
-        if (!iv) {
-            iv = createArray(16);
-
-        } else if (iv.length != 16) {
-            throw new Error('invalid initialation vector size (must be 16 size)');
-        }
-
-        if (!segmentSize) { segmentSize = 1; }
-
-        this.segmentSize = segmentSize;
-
-        this._shiftRegister = coerceArray(iv, true);
-
-        this._aes = new AES(key);
-    }
-
-    ModeOfOperationCFB.prototype.encrypt = function(plaintext) {
-        if ((plaintext.length % this.segmentSize) != 0) {
-            throw new Error('invalid plaintext size (must be segmentSize bytes)');
-        }
-
-        var encrypted = coerceArray(plaintext, true);
-
-        var xorSegment;
-        for (var i = 0; i < encrypted.length; i += this.segmentSize) {
-            xorSegment = this._aes.encrypt(this._shiftRegister);
-            for (var j = 0; j < this.segmentSize; j++) {
-                encrypted[i + j] ^= xorSegment[j];
-            }
-
-            // Shift the register
-            copyArray(this._shiftRegister, this._shiftRegister, 0, this.segmentSize);
-            copyArray(encrypted, this._shiftRegister, 16 - this.segmentSize, i, i + this.segmentSize);
-        }
-
-        return encrypted;
-    }
-
-    ModeOfOperationCFB.prototype.decrypt = function(ciphertext) {
-        if ((ciphertext.length % this.segmentSize) != 0) {
-            throw new Error('invalid ciphertext size (must be segmentSize bytes)');
-        }
-
-        var plaintext = coerceArray(ciphertext, true);
-
-        var xorSegment;
-        for (var i = 0; i < plaintext.length; i += this.segmentSize) {
-            xorSegment = this._aes.encrypt(this._shiftRegister);
-
-            for (var j = 0; j < this.segmentSize; j++) {
-                plaintext[i + j] ^= xorSegment[j];
-            }
-
-            // Shift the register
-            copyArray(this._shiftRegister, this._shiftRegister, 0, this.segmentSize);
-            copyArray(ciphertext, this._shiftRegister, 16 - this.segmentSize, i, i + this.segmentSize);
-        }
-
-        return plaintext;
-    }
-
-    /**
-     *  Mode Of Operation - Output Feedback (OFB)
-     */
-    var ModeOfOperationOFB = function(key, iv) {
-        if (!(this instanceof ModeOfOperationOFB)) {
-            throw Error('AES must be instanitated with `new`');
-        }
-
-        this.description = "Output Feedback";
-        this.name = "ofb";
-
-        if (!iv) {
-            iv = createArray(16);
-
-        } else if (iv.length != 16) {
-            throw new Error('invalid initialation vector size (must be 16 bytes)');
-        }
-
-        this._lastPrecipher = coerceArray(iv, true);
-        this._lastPrecipherIndex = 16;
-
-        this._aes = new AES(key);
-    }
-
-    ModeOfOperationOFB.prototype.encrypt = function(plaintext) {
-        var encrypted = coerceArray(plaintext, true);
-
-        for (var i = 0; i < encrypted.length; i++) {
-            if (this._lastPrecipherIndex === 16) {
-                this._lastPrecipher = this._aes.encrypt(this._lastPrecipher);
-                this._lastPrecipherIndex = 0;
-            }
-            encrypted[i] ^= this._lastPrecipher[this._lastPrecipherIndex++];
-        }
-
-        return encrypted;
-    }
-
-    // Decryption is symetric
-    ModeOfOperationOFB.prototype.decrypt = ModeOfOperationOFB.prototype.encrypt;
-
-
-    /**
-     *  Counter object for CTR common mode of operation
-     */
-    var Counter = function(initialValue) {
-        if (!(this instanceof Counter)) {
-            throw Error('Counter must be instanitated with `new`');
-        }
-
-        // We allow 0, but anything false-ish uses the default 1
-        if (initialValue !== 0 && !initialValue) { initialValue = 1; }
-
-        if (typeof(initialValue) === 'number') {
-            this._counter = createArray(16);
-            this.setValue(initialValue);
-
-        } else {
-            this.setBytes(initialValue);
-        }
-    }
-
-    Counter.prototype.setValue = function(value) {
-        if (typeof(value) !== 'number' || parseInt(value) != value) {
-            throw new Error('invalid counter value (must be an integer)');
-        }
-
-        // We cannot safely handle numbers beyond the safe range for integers
-        if (value > Number.MAX_SAFE_INTEGER) {
-            throw new Error('integer value out of safe range');
-        }
-
-        for (var index = 15; index >= 0; --index) {
-            this._counter[index] = value % 256;
-            value = parseInt(value / 256);
-        }
-    }
-
-    Counter.prototype.setBytes = function(bytes) {
-        bytes = coerceArray(bytes, true);
-
-        if (bytes.length != 16) {
-            throw new Error('invalid counter bytes size (must be 16 bytes)');
-        }
-
-        this._counter = bytes;
-    };
-
-    Counter.prototype.increment = function() {
-        for (var i = 15; i >= 0; i--) {
-            if (this._counter[i] === 255) {
-                this._counter[i] = 0;
-            } else {
-                this._counter[i]++;
-                break;
-            }
-        }
-    }
-
-
-    /**
-     *  Mode Of Operation - Counter (CTR)
-     */
-    var ModeOfOperationCTR = function(key, counter) {
-        if (!(this instanceof ModeOfOperationCTR)) {
-            throw Error('AES must be instanitated with `new`');
-        }
-
-        this.description = "Counter";
-        this.name = "ctr";
-
-        if (!(counter instanceof Counter)) {
-            counter = new Counter(counter)
-        }
-
-        this._counter = counter;
-
-        this._remainingCounter = null;
-        this._remainingCounterIndex = 16;
-
-        this._aes = new AES(key);
-    }
-
-    ModeOfOperationCTR.prototype.encrypt = function(plaintext) {
-        var encrypted = coerceArray(plaintext, true);
-
-        for (var i = 0; i < encrypted.length; i++) {
-            if (this._remainingCounterIndex === 16) {
-                this._remainingCounter = this._aes.encrypt(this._counter._counter);
-                this._remainingCounterIndex = 0;
-                this._counter.increment();
-            }
-            encrypted[i] ^= this._remainingCounter[this._remainingCounterIndex++];
-        }
-
-        return encrypted;
-    }
-
-    // Decryption is symetric
-    ModeOfOperationCTR.prototype.decrypt = ModeOfOperationCTR.prototype.encrypt;
-
-
-    ///////////////////////
-    // Padding
-
-    // See:https://tools.ietf.org/html/rfc2315
-    function pkcs7pad(data) {
-        data = coerceArray(data, true);
-        var padder = 16 - (data.length % 16);
-        var result = createArray(data.length + padder);
-        copyArray(data, result);
-        for (var i = data.length; i < result.length; i++) {
-            result[i] = padder;
-        }
-        return result;
-    }
-
-    function pkcs7strip(data) {
-        data = coerceArray(data, true);
-        if (data.length < 16) { throw new Error('PKCS#7 invalid length'); }
-
-        var padder = data[data.length - 1];
-        if (padder > 16) { throw new Error('PKCS#7 padding byte out of range'); }
-
-        var length = data.length - padder;
-        for (var i = 0; i < padder; i++) {
-            if (data[length + i] !== padder) {
-                throw new Error('PKCS#7 invalid padding byte');
-            }
-        }
-
-        var result = createArray(length);
-        copyArray(data, result, 0, 0, length);
-        return result;
-    }
-
-    ///////////////////////
-    // Exporting
-
-
-    // The block cipher
-    var aesjs = {
-        AES: AES,
-        Counter: Counter,
-
-        ModeOfOperation: {
-            ecb: ModeOfOperationECB,
-            cbc: ModeOfOperationCBC,
-            cfb: ModeOfOperationCFB,
-            ofb: ModeOfOperationOFB,
-            ctr: ModeOfOperationCTR
-        },
-
-        utils: {
-            hex: convertHex,
-            utf8: convertUtf8
-        },
-
-        padding: {
-            pkcs7: {
-                pad: pkcs7pad,
-                strip: pkcs7strip
-            }
-        },
-
-        _arrayTest: {
-            coerceArray: coerceArray,
-            createArray: createArray,
-            copyArray: copyArray,
-        }
-    };
-
-
-    // node.js
-    if (typeof exports !== 'undefined') {
-        module.exports = aesjs
-
-    // RequireJS/AMD
-    // http://www.requirejs.org/docs/api.html
-    // https://github.com/amdjs/amdjs-api/wiki/AMD
-    } else if (typeof(define) === 'function' && define.amd) {
-        define([], function() { return aesjs; });
-
-    // Web Browsers
-    } else {
-
-        // If there was an existing library at "aesjs" make sure it's still available
-        if (root.aesjs) {
-            aesjs._aesjs = root.aesjs;
-        }
-
-        root.aesjs = aesjs;
-    }
-
-
-})(this);
-
-</script>
+<div id="sheet"></div>
+<div id="rest"><div id="restIn"></div></div>
 <script>
 (function () {
+  "use strict";
+  // ================= Settings =================
   // "light", "dark", or "auto": auto is light from sunrise to sunset
   var THEME = "auto";
-  // A rough point for the Washington, DC area, only for sunrise and sunset
-  var SUN_LAT = 38.9, SUN_LNG = -77.0;
+  // A rough point for the Washington, DC area: only for sunrise, sunset and weather
+  var LAT = 38.9, LNG = -77.0;
+  var IDLE_MINUTES = 3;          // drift back to Today after this long untouched
+  var REST_MINUTES = 5;          // then go to resting mode (dim clock) after this long
+  var FREE_AFTER_LATEST = 23 * 60; // show "Free from ..." only if work ends before 11 PM
 
   var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   function $(id) { return document.getElementById(id); }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
-  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function esc(s) { return String(s === undefined || s === null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function nowMs() { return new Date().getTime(); }
 
-  // New York time, whatever time zone the iPad is set to.
-  // Returns a Date whose UTC fields read as New York's local time.
-  function nthSunday(y, m, n) { var d = new Date(Date.UTC(y, m, 1)); var first = (7 - d.getUTCDay()) % 7 + 1; return first + (n - 1) * 7; }
-  function nyNow() {
-    var ms = new Date().getTime(), y = new Date(ms).getUTCFullYear();
-    var dstStart = Date.UTC(y, 2, nthSunday(y, 2, 2), 7);  // 2 AM EST = 7:00 UTC
-    var dstEnd = Date.UTC(y, 10, nthSunday(y, 10, 1), 6);  // 2 AM EDT = 6:00 UTC
-    var off = (ms >= dstStart && ms < dstEnd) ? -4 : -5;
-    return new Date(ms + off * 3600000);
+  // ================= New York time, whatever the iPad's time zone =================
+  // A "ny" Date has UTC fields that read as New York local time.
+  function nthSunday(y, m, n) { var d = new Date(Date.UTC(y, m, 1)); return (7 - d.getUTCDay()) % 7 + 1 + (n - 1) * 7; }
+  function nyOffset(ms) {
+    var y = new Date(ms).getUTCFullYear();
+    var a = Date.UTC(y, 2, nthSunday(y, 2, 2), 7), b = Date.UTC(y, 10, nthSunday(y, 10, 1), 6);
+    return (ms >= a && ms < b ? -4 : -5) * 3600000;
   }
+  function toNy(ms) { return new Date(ms + nyOffset(ms)); }
+  function nyNow() { return toNy(nowMs()); }
   function key(d) { return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()); }
+  function fromKey(k) { var p = k.split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
   function addDays(d, n) { return new Date(d.getTime() + n * 86400000); }
+  function addKey(k, n) { return key(addDays(fromKey(k), n)); }
   function clock(h, m, short) {
-    var ap = h >= 12 && h < 24 ? "PM" : "AM", hh = h % 12; if (hh === 0) hh = 12;
+    var ap = (h % 24) >= 12 ? "PM" : "AM", hh = h % 12; if (hh === 0) hh = 12;
     return hh + (m || !short ? ":" + pad(m) : "") + " " + ap;
   }
   function hm(t) { return clock(t[0], t[1], true); }
   function mins(t) { return t[0] * 60 + t[1]; }
   function span(s, e) { return hm(s) + " to " + hm(e); }
   function shortSpan(s, e) {
-    var a = hm(s), b = hm(e), pa = a.slice(-2), pb = b.slice(-2);
-    return (pa === pb && a.indexOf("12") !== 0 ? a.slice(0, -3) : a) + " to " + b;
+    var a = hm(s), b = hm(e);
+    return (a.slice(-2) === b.slice(-2) && a.indexOf("12") !== 0 ? a.slice(0, -3) : a) + " to " + b;
   }
-  function dur(m) { var h = Math.floor(m / 60), r = m % 60; return (h ? h + "h " : "") + (r || !h ? r + "m" : "").replace(/ $/, ""); }
+  function dur(m) { var h = Math.floor(m / 60), r = m % 60; return h ? h + "h" + (r ? " " + r + "m" : "") : r + "m"; }
+  function hmStr(x) { var a = String(x || "0:0").split(":"); return [Number(a[0]) || 0, Number(a[1]) || 0]; }
+  function longDate(k) { var d = fromKey(k); return DAYS[d.getUTCDay()] + ", " + MONTHS[d.getUTCMonth()] + " " + d.getUTCDate(); }
+  function shortDate(k) { var d = fromKey(k); return MONTHS[d.getUTCMonth()].slice(0, 3) + " " + d.getUTCDate(); }
+  function daysBetween(a, b) { return Math.round((fromKey(b).getTime() - fromKey(a).getTime()) / 86400000); }
 
-  // ---- Sample data, built around today so it always looks current ----
-  // Shifts and blocks by weekday (0 = Sunday), hours in 24h; 24 means midnight.
-  var SHIFTS = {1: [[8, 0], [16, 0]], 3: [[14, 0], [24, 0]], 4: [[12, 0], [22, 0]], 5: [[14, 0], [24, 0]], 6: [[12, 0], [22, 0]]};
-  var TOGETHER = {0: [[17, 0], [21, 0]], 2: [[18, 0], [22, 0]]};
-  var FREE = {2: [[10, 0], [12, 0]], 6: [[9, 30], [11, 0]]};
-  // days: the weekdays a repeating task shows on. No days = every day.
-  var TASKS = [
-    {id: "a", title: "Take out the trash", note: "Every Tuesday", days: [2], repeat: true},
-    {id: "b", title: "Pick up dog food", note: ""},
-    {id: "c", title: "Edit the next promo short", note: "Top 3"},
-    {id: "d", title: "Pick a wall screen", note: "Needs your input", need: true},
-    {id: "e", title: "30 minutes on the game", note: "Every day", repeat: true}
-  ];
+  // ================= Sunrise and sunset (NOAA's simple formula) =================
+  function sunTimes(k) {
+    var rad = Math.PI / 180, d = fromKey(k), y = d.getUTCFullYear();
+    var n = Math.floor((d.getTime() - Date.UTC(y, 0, 1)) / 86400000), g = 2 * Math.PI / 365 * n;
+    var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+    var dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+    var c = Math.cos(90.833 * rad) / (Math.cos(LAT * rad) * Math.cos(dec)) - Math.tan(LAT * rad) * Math.tan(dec);
+    var ha = Math.acos(Math.max(-1, Math.min(1, c))) / rad;
+    return {rise: d.getTime() + (720 - 4 * (LNG + ha) - eq) * 60000, set: d.getTime() + (720 - 4 * (LNG - ha) - eq) * 60000};
+  }
+  function nyClockMs(ms) { var d = toNy(ms); return clock(d.getUTCHours(), d.getUTCMinutes()); }
 
+  // ================= Storage =================
   var store = null, mem = {};
   try { localStorage.setItem("ipb_test", "1"); if (localStorage.getItem("ipb_test") === "1") store = localStorage; } catch (e) { store = null; }
-  function isDone(k, id) { return store ? store.getItem("ipb_" + k + "_" + id) === "1" : !!mem[k + id]; }
-  function setDone(k, id, v) {
-    if (!store) { mem[k + id] = v; return; }
-    if (v) store.setItem("ipb_" + k + "_" + id, "1"); else store.removeItem("ipb_" + k + "_" + id);
-  }
+  function sget(k) { return store ? store.getItem(k) : (mem.hasOwnProperty(k) ? mem[k] : null); }
+  function sset(k, v) { if (store) { try { store.setItem(k, v); } catch (e) {} } else mem[k] = v; }
+  function jget(k, dflt) { try { var v = JSON.parse(sget(k) || "null"); return v === null ? dflt : v; } catch (e) { return dflt; } }
 
-  // Trash, tied to each task's id. A one-off task goes for good (ipbt_<id>);
-  // a repeating task is skipped for that day only (ipbt_<date>_<id>).
-  function trashKey(k, t) { return t.repeat ? "ipbt_" + k + "_" + t.id : "ipbt_" + t.id; }
-  function isTrashed(k, t) { var x = trashKey(k, t); return store ? store.getItem(x) === "1" : !!mem[x]; }
-  function setTrashed(k, t, v) {
-    var x = trashKey(k, t);
-    if (!store) { mem[x] = v; return; }
-    if (v) store.setItem(x, "1"); else store.removeItem(x);
+  // ================= Records, in the phone planner's shape =================
+  // type: task {title,date,repeat,status,note,doneOn}, block {title,kind,date,start,end},
+  // countdown {title,date}, habit {name,beads}, win {text,date}.
+  // doneOn/beads/trash hold {slot: [1 or 0, time]}; _ft holds each field's last change time.
+  function isRepeat(t) { return t.type === "task" && !!t.repeat && t.repeat !== "none"; }
+  function put(map, slot, v, t) { var cur = map[slot]; if (!cur || cur[1] <= t) map[slot] = [v, t]; }
+  function applyOp(d, op, date, t, f) {
+    d.doneOn = d.doneOn || {}; d.trash = d.trash || {}; d._ft = d._ft || {};
+    if (op === "done" || op === "undone") {
+      if (d.type === "habit") { d.beads = d.beads || {}; put(d.beads, date, op === "done" ? 1 : 0, t); }
+      else put(d.doneOn, date, op === "done" ? 1 : 0, t);
+    } else if (op === "trash" || op === "restore") put(d.trash, isRepeat(d) ? date : "all", op === "trash" ? 1 : 0, t);
+    else if (op === "put") { for (var k in f) if (f.hasOwnProperty(k) && (!d._ft[k] || d._ft[k] <= t)) { d[k] = f[k]; d._ft[k] = t; } }
+    d.upd = Math.max(d.upd || 0, t);
   }
-  function isRepeat(t) { return t.repeat === true || (typeof t.repeat === "string" && t.repeat !== "none"); }
+  function on(map, slot) { var x = map && map[slot]; return !!(x && x[0] === 1); }
+  function trashed(r, k) { return on(r.trash, isRepeat(r) ? k : "all"); }
 
-  // ---- Sync with the phone planner (only when the link's # part has s= and k=) ----
-  // The # part never reaches GitHub. Saved in this app's own storage in case a
-  // Home Screen icon drops it.
+  // ================= Sample data (until real data is switched on) =================
+  var S_SHIFTS = {1: [[8, 0], [16, 0]], 3: [[14, 0], [24, 0]], 4: [[12, 0], [22, 0]], 5: [[14, 0], [24, 0]], 6: [[12, 0], [22, 0]]};
+  var S_TOGETHER = {0: [[17, 0], [21, 0]], 2: [[18, 0], [22, 0]]};
+  var S_FREE = {2: [[10, 0], [12, 0]], 6: [[9, 30], [11, 0]]};
+  function nyLocalToMs(k, m) { var base = fromKey(k).getTime() + m * 60000; return base - nyOffset(base + 5 * 3600000); }
+  function sampleShifts(today) {
+    var out = [];
+    for (var i = -40; i <= 70; i++) {
+      var k = addKey(today, i), sh = S_SHIFTS[fromKey(k).getUTCDay()];
+      if (sh) out.push({s: nyLocalToMs(k, mins(sh[0])), e: nyLocalToMs(k, mins(sh[1]))});
+    }
+    return out;
+  }
+  function sampleBlocks(today) {
+    var out = [];
+    for (var i = -40; i <= 70; i++) {
+      var k = addKey(today, i), wd = fromKey(k).getUTCDay();
+      if (S_TOGETHER[wd]) out.push({id: "g" + k, type: "block", kind: "together", title: "Time together", date: k, start: pad(S_TOGETHER[wd][0][0]) + ":" + pad(S_TOGETHER[wd][0][1]), end: pad(S_TOGETHER[wd][1][0]) + ":" + pad(S_TOGETHER[wd][1][1]), gen: true});
+      if (S_FREE[wd]) out.push({id: "f" + k, type: "block", kind: "free", title: "Free time", date: k, start: pad(S_FREE[wd][0][0]) + ":" + pad(S_FREE[wd][0][1]), end: pad(S_FREE[wd][1][0]) + ":" + pad(S_FREE[wd][1][1]), gen: true});
+    }
+    return out;
+  }
+  function sampleRecs(today) {
+    var tue = today; while (fromKey(tue).getUTCDay() !== 2) tue = addKey(tue, -1);
+    var r = [
+      {id: "a", type: "task", title: "Take out the trash", note: "Every Tuesday", date: tue, repeat: "weekly", status: "todo"},
+      {id: "b", type: "task", title: "Pick up dog food", note: "", date: "", repeat: "none", status: "todo"},
+      {id: "c", type: "task", title: "Edit the next promo short", note: "Top 3", date: "", repeat: "none", status: "todo"},
+      {id: "d", type: "task", title: "Pick a wall screen", note: "Needs your input", date: "", repeat: "none", status: "input"},
+      {id: "e", type: "task", title: "30 minutes on the game", note: "Every day", date: "", repeat: "daily", status: "todo"},
+      {id: "sc1", type: "countdown", title: "Sample trip", date: addKey(today, 18)},
+      {id: "sh1", type: "habit", name: "Drink water"}
+    ];
+    // Bring over ticks and trash made on the earlier test page
+    if (store) for (var i = 0; i < store.length; i++) {
+      var k = store.key(i), m;
+      if ((m = /^ipb_(\d{4}-\d\d-\d\d)_([a-e])$/.exec(k)) && store.getItem(k) === "1") findIn(r, m[2]).doneOn = obj(findIn(r, m[2]).doneOn, m[1], [1, 0]);
+      else if ((m = /^ipbt_([a-e])$/.exec(k))) findIn(r, m[1]).trash = obj(findIn(r, m[1]).trash, "all", [1, 0]);
+      else if ((m = /^ipbt_(\d{4}-\d\d-\d\d)_([a-e])$/.exec(k))) findIn(r, m[2]).trash = obj(findIn(r, m[2]).trash, m[1], [1, 0]);
+    }
+    return r;
+  }
+  function obj(o, k, v) { o = o || {}; o[k] = v; return o; }
+  function findIn(list, id) { for (var i = 0; list && i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+
+  // ================= Sync with the phone planner =================
+  // Only when the link's # part has s= (script) and k= (key). The # part never reaches GitHub.
   function readCfg() {
     var h = location.hash.replace(/^#/, ""), o = {}, parts = h.split("&");
     for (var i = 0; i < parts.length; i++) { var kv = parts[i].split("="); if (kv.length === 2) o[kv[0]] = decodeURIComponent(kv[1]); }
     if (o.s && o.k && /^[A-Za-z0-9_-]{10,120}$/.test(o.s) && /^[A-Za-z0-9]{20,80}$/.test(o.k)) {
-      if (store) store.setItem("ipb_cfg", JSON.stringify({s: o.s, k: o.k}));
-      return {s: o.s, k: o.k, from: "link"};
+      sset("ipb_cfg", JSON.stringify({s: o.s, k: o.k}));
+      return {s: o.s, k: o.k};
     }
-    try { var c = store && JSON.parse(store.getItem("ipb_cfg") || "null"); if (c && c.s && c.k) { c.from = "saved"; return c; } } catch (e) {}
-    return null;
+    var c = jget("ipb_cfg", null);
+    return c && c.s && c.k ? c : null;
   }
-  var CFG = null, DATA = null, QUEUE = [], lastSync = 0, syncErr = "", busy = false, cbn = 0;
-  function loadLocal() {
-    try { DATA = JSON.parse(store.getItem("ipb_data") || "null"); QUEUE = JSON.parse(store.getItem("ipb_q") || "[]"); } catch (e) { DATA = null; QUEUE = []; }
+  var CFG = null, RECS = [], SHIFTS = [], QUEUE = [], lastSync = 0, syncErr = "", busy = false, cbn = 0;
+  function loadData(today) {
+    if (CFG) { var d = jget("ipb_data", {}); RECS = d.recs || []; SHIFTS = d.shifts || []; QUEUE = jget("ipb_q", []); }
+    else { var s = jget("ipb_sample", null); RECS = s && s.v === 2 ? s.recs : sampleRecs(today); SHIFTS = sampleShifts(today); }
   }
-  function saveLocal() { if (!store) return; try { store.setItem("ipb_data", JSON.stringify(DATA)); store.setItem("ipb_q", JSON.stringify(QUEUE)); } catch (e) {} }
-  // Same merge rule as the script: each change has a time, newest wins, nothing is deleted.
-  function put(map, slot, v, t) { var cur = map[slot]; if (!cur || cur[1] <= t) map[slot] = [v, t]; }
-  function applyOp(d, op, date, t) {
-    d.doneOn = d.doneOn || {}; d.trash = d.trash || {};
-    if (op === "done" || op === "undone") put(d.doneOn, date, op === "done" ? 1 : 0, t);
-    else put(d.trash, isRepeat(d) ? date : "all", op === "trash" ? 1 : 0, t);
-    d.upd = Math.max(d.upd || 0, t);
+  function saveData() {
+    if (CFG) { sset("ipb_data", JSON.stringify({recs: RECS, shifts: SHIFTS})); sset("ipb_q", JSON.stringify(QUEUE)); }
+    else sset("ipb_sample", JSON.stringify({v: 2, recs: RECS}));
+  }
+  function newId() { return "i" + nowMs().toString(36) + Math.floor(Math.random() * 1296).toString(36); }
+  // Every change goes through here: applied at once, then sent (sync) or kept (sample).
+  function change(r, op, date, f) {
+    var c = {id: r.id, op: op, date: date || "", t: nowMs()};
+    if (op === "put") { c.type = r.type; c.f = f; }
+    if (!findIn(RECS, r.id)) RECS.push(r);
+    applyOp(r, op, c.date, c.t, f);
+    if (CFG) { QUEUE.push(c); saveData(); flush(); } else saveData();
   }
   function jsonp(params, done) {
-    var name = "ipbcb" + (++cbn) + "_" + new Date().getTime(), el = document.createElement("script"), fin = false;
+    var name = "ipbcb" + (++cbn) + "_" + nowMs(), el = document.createElement("script"), fin = false;
     function end(res) { if (fin) return; fin = true; try { delete window[name]; } catch (e) { window[name] = undefined; } if (el.parentNode) el.parentNode.removeChild(el); done(res); }
     window[name] = function (res) { end(res || {ok: false, error: "empty"}); };
-    var q = "cb=" + name + "&k=" + encodeURIComponent(CFG.k) + "&t0=" + new Date().getTime();
+    var q = "cb=" + name + "&k=" + encodeURIComponent(CFG.k) + "&t0=" + nowMs();
     for (var p in params) if (params.hasOwnProperty(p)) q += "&" + p + "=" + encodeURIComponent(params[p]);
     el.src = "https://script.google.com/macros/s/" + CFG.s + "/exec?" + q;
     el.onerror = function () { end({ok: false, error: "no connection"}); };
     setTimeout(function () { end({ok: false, error: "timed out"}); }, 20000);
     document.body.appendChild(el);
   }
-  function findIn(list, id) { for (var i = 0; list && i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+  function reapplyQueue() { for (var i = 0; i < QUEUE.length; i++) { var q = QUEUE[i], r = findIn(RECS, q.id); if (!r && q.op === "put") { r = {id: q.id, type: q.type, wb: 1}; RECS.push(r); } if (r) applyOp(r, q.op, q.date, q.t, q.f); } }
   function flush() {
     if (!CFG || busy || !QUEUE.length) { showSync(); return; }
     busy = true;
-    var op = QUEUE[0];
-    jsonp({a: "set", id: op.id, op: op.op, date: op.date, t: op.t}, function (res) {
+    var op = QUEUE[0], p = {a: "set", id: op.id, op: op.op, date: op.date, t: op.t};
+    if (op.op === "put") { p.type = op.type; p.f = JSON.stringify(op.f); }
+    jsonp(p, function (res) {
       busy = false;
       if (res.ok) {
-        QUEUE.shift(); syncErr = ""; lastSync = new Date().getTime();
-        var cur = DATA && findIn(DATA.tasks, op.id);
-        if (cur && res.task) { for (var k in res.task) if (res.task.hasOwnProperty(k)) cur[k] = res.task[k]; for (var i = 0; i < QUEUE.length; i++) if (QUEUE[i].id === op.id) applyOp(cur, QUEUE[i].op, QUEUE[i].date, QUEUE[i].t); }
-        saveLocal(); render(); flush();
+        QUEUE.shift(); syncErr = ""; lastSync = nowMs();
+        if (res.rec) { for (var i = 0; i < RECS.length; i++) if (RECS[i].id === res.rec.id) RECS[i] = res.rec; if (!findIn(RECS, res.rec.id)) RECS.push(res.rec); reapplyQueue(); }
+        saveData(); renderAll(); flush();
       } else {
-        if (res.error === "no such task") QUEUE.shift();   // removed on the phone: drop the change
-        syncErr = res.error || "failed"; saveLocal(); showSync();
+        if (res.error === "no such record") QUEUE.shift();
+        syncErr = res.error || "failed"; saveData(); showSync();
       }
     });
   }
   function pull() {
     if (!CFG || busy) return;
     busy = true;
-    jsonp({a: "list", days: 8}, function (res) {
+    jsonp({a: "list"}, function (res) {
       busy = false;
       if (res.ok) {
-        DATA = {tasks: res.tasks || [], blocks: res.blocks || [], shifts: res.shifts || []};
-        for (var i = 0; i < QUEUE.length; i++) { var t = findIn(DATA.tasks, QUEUE[i].id); if (t) applyOp(t, QUEUE[i].op, QUEUE[i].date, QUEUE[i].t); }
-        lastSync = new Date().getTime(); syncErr = ""; saveLocal(); render(); flush();
+        RECS = res.recs || []; SHIFTS = res.shifts || []; reapplyQueue();
+        lastSync = nowMs(); syncErr = ""; saveData(); renderAll(); flush();
       } else { syncErr = res.error || "failed"; showSync(); }
     });
   }
@@ -1138,241 +520,490 @@ h2 em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;mar
     if (!CFG) { el.className = ""; el.innerHTML = "off (sample data)"; return; }
     if (syncErr) { el.className = "bad"; el.innerHTML = esc(syncErr) + (QUEUE.length ? ", " + QUEUE.length + " waiting" : ""); return; }
     if (QUEUE.length) { el.className = ""; el.innerHTML = QUEUE.length + " waiting"; return; }
-    var o = new Date(lastSync + (nyNow().getTime() - new Date().getTime()));
-    el.className = lastSync ? "ok" : ""; el.innerHTML = lastSync ? "up to date " + clock(o.getUTCHours(), o.getUTCMinutes()) : "connecting";
+    el.className = lastSync ? "ok" : ""; el.innerHTML = lastSync ? "up to date " + nyClockMs(lastSync) : "connecting";
   }
 
-  // ---- What shows on a given day: sample data, or the synced data ----
-  function nyParts(ms) { var off = nyNow().getTime() - new Date().getTime(); return new Date(ms + off); }
-  function hmStr(x) { var a = String(x || "0:0").split(":"); return [Number(a[0]) || 0, Number(a[1]) || 0]; }
-  function shiftsOn(k, wd) {
-    if (!DATA) return SHIFTS[wd] ? [SHIFTS[wd]] : [];
+  // ================= What is on a given day =================
+  var TODAY = "";
+  function allRecs(type) {
+    var out = [], i;
+    for (i = 0; i < RECS.length; i++) if (RECS[i].type === type || (!RECS[i].type && type === "task")) out.push(RECS[i]);
+    if (type === "block" && !CFG) { var g = sampleBlocks(TODAY); for (i = 0; i < g.length; i++) if (!findIn(RECS, g[i].id)) out.push(g[i]); }
+    return out;
+  }
+  function shiftsOn(k) {
     var out = [];
-    for (var i = 0; i < DATA.shifts.length; i++) {
-      var sh = DATA.shifts[i], d = nyParts(sh.s);
+    for (var i = 0; i < SHIFTS.length; i++) {
+      var d = toNy(SHIFTS[i].s);
       if (key(d) !== k) continue;
-      var sm = d.getUTCHours() * 60 + d.getUTCMinutes(), em = sm + Math.round((sh.e - sh.s) / 60000);
+      var sm = d.getUTCHours() * 60 + d.getUTCMinutes(), em = sm + Math.round((SHIFTS[i].e - SHIFTS[i].s) / 60000);
       out.push([[Math.floor(sm / 60), sm % 60], [Math.floor(em / 60), em % 60]]);
     }
+    out.sort(function (a, b) { return mins(a[0]) - mins(b[0]); });
     return out;
   }
-  function blocksOn(k, wd, kind) {
-    if (!DATA) { var m = kind === "together" ? TOGETHER : FREE; return m[wd] ? [m[wd]] : []; }
-    var out = [];
-    for (var i = 0; i < DATA.blocks.length; i++) { var b = DATA.blocks[i]; if (b.date === k && b.kind === kind) out.push([hmStr(b.start), hmStr(b.end)]); }
+  function blocksOn(k, kind) {
+    var out = [], b = allRecs("block");
+    for (var i = 0; i < b.length; i++) if (b[i].date === k && b[i].kind === kind && !trashed(b[i], k)) out.push([hmStr(b[i].start), hmStr(b[i].end), b[i]]);
+    out.sort(function (a, c) { return mins(a[0]) - mins(c[0]); });
     return out;
   }
-  function tasksOn(k, wd) {
-    var out = [], i, t;
-    if (!DATA) { for (i = 0; i < TASKS.length; i++) { t = TASKS[i]; if (!t.days || t.days.indexOf(wd) >= 0) out.push(t); } return out; }
-    for (i = 0; i < DATA.tasks.length; i++) {
-      t = DATA.tasks[i];
-      var r = t.repeat || "none", tw = t.date ? new Date(t.date + "T12:00:00Z").getUTCDay() : -1;
-      if (r === "daily" || (r === "weekdays" && wd > 0 && wd < 6) || (r === "weekly" && tw === wd) || (r === "none" && (!t.date || t.date === k))) out.push(t);
+  function freeAfter(k) {
+    var sh = shiftsOn(k); if (!sh.length) return null;
+    var end = sh[sh.length - 1][1];
+    return mins(end) < FREE_AFTER_LATEST ? end : null;
+  }
+  function tasksOn(k) {
+    var out = [], t = allRecs("task"), wd = fromKey(k).getUTCDay();
+    for (var i = 0; i < t.length; i++) {
+      var r = t[i].repeat || "none", tw = t[i].date ? fromKey(t[i].date).getUTCDay() : -1;
+      var show = r === "daily" || (r === "weekdays" && wd > 0 && wd < 6) || (r === "weekly" && tw === wd && (!t[i].date || t[i].date <= k)) ||
+        (r === "none" && (t[i].date === k || (!t[i].date && k === TODAY)));
+      if (show) out.push(t[i]);
     }
     return out;
   }
-  function doneT(t, k) { if (!DATA) return isDone(k, t.id); var x = t.doneOn && t.doneOn[k]; return !!(x && x[0] === 1); }
-  function trashT(t, k) { if (!DATA) return isTrashed(k, t); var x = t.trash && t.trash[isRepeat(t) ? k : "all"]; return !!(x && x[0] === 1); }
-  function needT(t) { return DATA ? t.status === "input" : !!t.need; }
-  function change(t, k, op) {
-    if (!DATA) { if (op === "done" || op === "undone") setDone(k, t.id, op === "done"); else setTrashed(k, t, op === "trash"); return; }
-    var c = {id: t.id, op: op, date: k, t: new Date().getTime()};
-    applyOp(t, op, k, c.t); QUEUE.push(c); saveLocal(); flush();
+  function countdowns() {
+    var c = allRecs("countdown"), out = [];
+    for (var i = 0; i < c.length; i++) if (!trashed(c[i], "") && c[i].date >= TODAY) out.push(c[i]);
+    out.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    return out;
   }
-  var shown = [];
-  function findTask(id) { return findIn(shown, id); }
-  var confirmId = "", confirmTimer = 0, trashOpen = false;
+  function live(type) { var c = allRecs(type), out = []; for (var i = 0; i < c.length; i++) if (!trashed(c[i], "")) out.push(c[i]); return out; }
 
-  var today = "";
-
-  // Sunrise and sunset (NOAA's simple formula), as real UTC ms for the New York date of `ny`
-  function sunTimes(ny) {
-    var rad = Math.PI / 180, y = ny.getUTCFullYear();
-    var n = Math.floor((Date.UTC(y, ny.getUTCMonth(), ny.getUTCDate()) - Date.UTC(y, 0, 1)) / 86400000);
-    var g = 2 * Math.PI / 365 * n;
-    var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
-    var dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
-    var c = Math.cos(90.833 * rad) / (Math.cos(SUN_LAT * rad) * Math.cos(dec)) - Math.tan(SUN_LAT * rad) * Math.tan(dec);
-    var ha = Math.acos(Math.max(-1, Math.min(1, c))) / rad;
-    var day = Date.UTC(y, ny.getUTCMonth(), ny.getUTCDate());
-    return {rise: day + (720 - 4 * (SUN_LNG + ha) - eq) * 60000, set: day + (720 - 4 * (SUN_LNG - ha) - eq) * 60000};
+  // ================= Weather (Open-Meteo, free, no key; rough DC point) =================
+  var WX = jget("ipb_wx", null), wxErr = "";
+  var WMO = [[0, "\u2600\ufe0f", "Clear"], [2, "\u26c5\ufe0f", "Partly cloudy"], [3, "\u2601\ufe0f", "Cloudy"], [48, "\ud83c\udf01", "Fog"], [57, "\u2614\ufe0f", "Drizzle"],
+    [67, "\u2614\ufe0f", "Rain"], [77, "\u2744\ufe0f", "Snow"], [82, "\u2614\ufe0f", "Showers"], [86, "\u2744\ufe0f", "Snow showers"], [99, "\u26a1\ufe0f", "Storms"]];
+  function wmo(code) { for (var i = 0; i < WMO.length; i++) if (code <= WMO[i][0]) return WMO[i]; return WMO[WMO.length - 1]; }
+  function wxDay(k) {
+    if (!WX || !WX.daily) return null;
+    var t = WX.daily.time || [], i = t.indexOf(k);
+    if (i < 0) return null;
+    return {code: WX.daily.weather_code[i], hi: Math.round(WX.daily.temperature_2m_max[i]), lo: Math.round(WX.daily.temperature_2m_min[i]), rain: WX.daily.precipitation_probability_max ? WX.daily.precipitation_probability_max[i] : null};
   }
-  function nyClock(ms) { var d = new Date(ms + (nyNow().getTime() - new Date().getTime())); return clock(d.getUTCHours(), d.getUTCMinutes()); }
-  function applyTheme(now) {
+  function fetchWeather() {
+    if (WX && nowMs() - WX.at < 25 * 60000) { setWxCheck(true); return; }
+    try {
+      var x = new XMLHttpRequest();
+      x.open("GET", "https://api.open-meteo.com/v1/forecast?latitude=" + LAT + "&longitude=" + LNG +
+        "&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+        "&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=7", true);
+      x.timeout = 15000;
+      x.onreadystatechange = function () {
+        if (x.readyState !== 4) return;
+        var d = null;
+        try { if (x.status === 200) d = JSON.parse(x.responseText); } catch (e) { d = null; }
+        if (d && d.daily) { d.at = nowMs(); WX = d; sset("ipb_wx", JSON.stringify(d)); wxErr = ""; renderAll(); setWxCheck(true); }
+        else { wxErr = "no (" + x.status + ")"; setWxCheck(false); }
+      };
+      x.send();
+    } catch (e) { wxErr = "no"; setWxCheck(false); }
+  }
+  function setWxCheck(ok) { var el = $("tWx"); if (el) { el.className = ok ? "ok" : "bad"; el.innerHTML = ok ? "yes" : esc(wxErr || "no"); } }
+
+  // ================= Views =================
+  var VIEW = "today", FOCUS = "", BACK = null, confirmId = "", confirmTimer = 0, trashOpen = false, lastTouch = nowMs();
+
+  function applyTheme() {
     var dark = THEME === "dark";
-    if (THEME === "auto") { var st = sunTimes(now), t = new Date().getTime(); dark = t < st.rise || t >= st.set; }
-    document.body.className = dark ? "dark" : "light";
+    if (THEME === "auto") { var st = sunTimes(TODAY), t = nowMs(); dark = t < st.rise || t >= st.set; }
+    document.body.className = (dark ? "dark" : "light") + (VIEW === "today" ? " v-today" : " v-other");
   }
 
-  function renderHead(now) {
-    var h = now.getUTCHours(), m = now.getUTCMinutes(), hh = h % 12 || 12;
-    $("clock").innerHTML = "<b>" + hh + ":" + pad(m) + '</b><span id="ampm">' + (h >= 12 ? "PM" : "AM") + "</span>";
-    var st = sunTimes(now), t = new Date().getTime(), sun = t < st.set && t >= st.rise ? "Sunset " + nyClock(st.set) : (t < st.rise ? "Sunrise " + nyClock(st.rise) : "Sunrise " + nyClock(sunTimes(addDays(now, 1)).rise));
-    $("date").innerHTML = esc(DAYS[now.getUTCDay()]) + '<span class="soft">' + esc(MONTHS[now.getUTCMonth()] + " " + now.getUTCDate() + " \u00b7 " + sun) + "</span>";
-    var all = shiftsOn(today, now.getUTCDay()), cur = h * 60 + m, nx = $("next"), sh = all[0];
-    for (var si = 0; si < all.length; si++) if (cur < mins(all[si][1])) { sh = all[si]; break; }
-    if (!sh) { nx.className = "off"; nx.innerHTML = "<small>Today</small><strong>Day off</strong><span>No shift on the schedule</span>"; }
-    else if (cur < mins(sh[0])) { nx.className = ""; nx.innerHTML = "<small>Work starts in</small><strong>" + esc(dur(mins(sh[0]) - cur)) + "</strong><span>" + esc(span(sh[0], sh[1])) + "</span>"; }
-    else if (cur < mins(sh[1])) { nx.className = ""; nx.innerHTML = "<small>At work until</small><strong>" + esc(hm(sh[1])) + "</strong><span>" + esc(dur(mins(sh[1]) - cur)) + " to go</span>"; }
-    else { nx.className = "done"; nx.innerHTML = "<small>Work today</small><strong>Done</strong><span>" + esc(span(sh[0], sh[1])) + "</span>"; }
+  function renderHead() {
+    var now = nyNow(), h = now.getUTCHours(), m = now.getUTCMinutes();
+    $("clock").innerHTML = "<b>" + (h % 12 || 12) + ":" + pad(m) + '</b><span id="ampm">' + (h >= 12 ? "PM" : "AM") + "</span>";
+    var st = sunTimes(TODAY), t = nowMs();
+    var sun = t < st.rise ? "Sunrise " + nyClockMs(st.rise) : (t < st.set ? "Sunset " + nyClockMs(st.set) : "Sunrise " + nyClockMs(sunTimes(addKey(TODAY, 1)).rise));
+    var wx = "";
+    if (WX && WX.current && nowMs() - WX.at < 6 * 3600000) { var w = wmo(WX.current.weather_code), dd = wxDay(TODAY); wx = '<span class="wxnow">' + w[1] + " " + Math.round(WX.current.temperature_2m) + "\u00b0 " + esc(w[2]) + (dd ? '<em class="soft"> High ' + dd.hi + "\u00b0, low " + dd.lo + "\u00b0</em>" : "") + "</span>"; }
+    $("date").innerHTML = esc(DAYS[now.getUTCDay()]) + '<span class="soft">' + esc(MONTHS[now.getUTCMonth()] + " " + now.getUTCDate() + " \u00b7 " + sun) + "</span>" + wx;
+    var all = shiftsOn(TODAY), cur = h * 60 + m, nx = $("next"), sh = null, i;
+    for (i = 0; i < all.length; i++) if (cur < mins(all[i][1])) { sh = all[i]; break; }
+    if (!all.length || !sh) {
+      // Off now: point at the next shift
+      var nk = "", ns = null;
+      for (i = 1; i <= 14 && !ns; i++) { var l = shiftsOn(addKey(TODAY, i)); if (l.length) { nk = addKey(TODAY, i); ns = l[0]; } }
+      var fa = all.length ? all[all.length - 1][1] : null;
+      nx.className = all.length ? "done" : "off";
+      nx.innerHTML = "<small>" + (all.length ? "Done with work" : "Day off") + "</small><strong>" + (ns ? "Next: " + esc(i === 2 ? "Tomorrow" : DAYS[fromKey(nk).getUTCDay()].slice(0, 3)) : "No shifts ahead") + "</strong><span>" + (ns ? esc(span(ns[0], ns[1])) : "") + (fa && all.length ? "" : "") + "</span>";
+    } else if (cur < mins(sh[0])) { nx.className = ""; nx.innerHTML = "<small>Work starts in</small><strong>" + esc(dur(mins(sh[0]) - cur)) + "</strong><span>" + esc(span(sh[0], sh[1])) + "</span>"; }
+    else { nx.className = ""; nx.innerHTML = "<small>At work until</small><strong>" + esc(hm(sh[1])) + "</strong><span>" + esc(dur(mins(sh[1]) - cur)) + " to go</span>"; }
   }
 
-  // Hour bar from 6 AM to 2 AM
+  // Today's hour bar, 6 AM to 2 AM
   var B0 = 6 * 60, B1 = 26 * 60;
   function pct(m) { return Math.max(0, Math.min(100, (m - B0) / (B1 - B0) * 100)); }
-  function renderBar(now) {
-    var wd = now.getUTCDay(), h = "";
-    function blk(t, cls, label) { if (!t) return; var a = pct(mins(t[0])), b = pct(mins(t[1])); h += '<div class="blk ' + cls + '" style="left:' + a + "%;width:" + (b - a) + '%">' + esc(b - a >= 22 ? label + " " + span(t[0], t[1]) : label) + "</div>"; }
-    var i, L = shiftsOn(today, wd); for (i = 0; i < L.length; i++) blk(L[i], "b-work", "Work");
-    L = blocksOn(today, wd, "together"); for (i = 0; i < L.length; i++) blk(L[i], "b-together", "Together");
-    L = blocksOn(today, wd, "free"); for (i = 0; i < L.length; i++) blk(L[i], "b-free", "Free");
-    var cur = now.getUTCHours() * 60 + now.getUTCMinutes(); if (cur < B0) cur += 1440;
+  function renderBar() {
+    var h = "", i, L;
+    function blk(t, cls, label) { var a = pct(mins(t[0])), b = pct(mins(t[1])); if (b <= a) return; h += '<div class="blk ' + cls + '" style="left:' + a + "%;width:" + (b - a) + '%">' + esc(b - a >= 22 ? label + " " + span(t[0], t[1]) : label) + "</div>"; }
+    var fa = freeAfter(TODAY); if (fa) blk([fa, [26, 0]], "b-open", "Free from " + hm(fa));
+    L = shiftsOn(TODAY); for (i = 0; i < L.length; i++) blk(L[i], "b-work", "Work");
+    L = blocksOn(TODAY, "together"); for (i = 0; i < L.length; i++) blk(L[i], "b-together", "Together");
+    L = blocksOn(TODAY, "free"); for (i = 0; i < L.length; i++) blk(L[i], "b-free", "Free");
+    L = blocksOn(TODAY, "plan"); for (i = 0; i < L.length; i++) blk(L[i], "b-plan", L[i][2].title || "Plan");
+    var now = nyNow(), cur = now.getUTCHours() * 60 + now.getUTCMinutes(); if (cur < B0) cur += 1440;
     if (cur >= B0 && cur <= B1) h += '<div id="nowline" style="left:' + pct(cur) + '%"></div>';
     $("track").innerHTML = h;
-    var l = "";
-    for (var m = B0 + 120; m < B1; m += 240) l += '<span class="hourlab" style="left:' + pct(m) + '%">' + clock(Math.floor(m / 60) % 24, 0, true).replace(" ", "&nbsp;") + "</span>";
+    var l = ""; for (var m = B0 + 120; m < B1; m += 240) l += '<span class="hourlab" style="left:' + pct(m) + '%">' + clock(Math.floor(m / 60) % 24, 0, true).replace(" ", "&nbsp;") + "</span>";
     $("hours").innerHTML = l;
   }
 
-  function renderTasks(now) {
-    var wd = now.getUTCDay(), need = [], todo = [], done = [], bin = [], i, t;
-    shown = tasksOn(today, wd);
-    for (i = 0; i < shown.length; i++) {
-      t = shown[i];
-      if (trashT(t, today)) bin.push(t);
-      else if (doneT(t, today)) done.push(t); else if (needT(t)) need.push(t); else todo.push(t);
-    }
-    var left = need.length + todo.length, h = "";
-    $("taskCount").innerHTML = left ? left + " to go" : "all done";
-    function row(x, cls) {
-      var id = esc(x.id);
-      if (confirmId === x.id) {
-        return '<div class="row line confirm" data-id="' + id + '"><div class="t">' + esc(x.title) +
-          '<small class="soft">' + (isRepeat(x) ? "Skip it for today only? It comes back next time." : "Move it to the trash? You can bring it back.") + "</small></div>" +
-          '<a class="btn keep" data-act="keep">Keep</a><a class="btn del" data-act="trash">' + (isRepeat(x) ? "Skip today" : "Trash") + "</a></div>";
-      }
-      return '<div class="row line ' + cls + '" data-id="' + id + '"><div class="tick">' + (cls === "done" ? "&#10003;" : "") + '</div><div class="t">' + esc(x.title) +
-        (x.note ? '<small class="soft">' + esc(x.note) + "</small>" : "") + '</div><a class="bin soft" data-act="ask" aria-label="Trash">&#215;</a></div>';
-    }
-    function group(name, list, cls) {
-      if (!list.length) return;
-      h += '<div class="group ' + cls + (cls === "need" ? "" : " soft") + '">' + name + "</div>";
-      for (var j = 0; j < list.length; j++) h += row(list[j], cls);
-    }
-    group("Needs you", need, "need");
-    group("To do", todo, "");
-    group("Done", done, "done");
-    if (!left) h = '<div class="alldone">Everything for today is done.</div>' + h;
-    if (bin.length) {
-      h += '<a class="trashbar soft" data-act="bin">' + (trashOpen ? "Hide trash" : "Trash (" + bin.length + ")") + "</a>";
-      if (trashOpen) for (i = 0; i < bin.length; i++) {
-        h += '<div class="row line binrow" data-id="' + esc(bin[i].id) + '"><div class="t">' + esc(bin[i].title) +
-          '<small class="soft">' + (isRepeat(bin[i]) ? "Skipped today" : "In the trash") + '</small></div><a class="btn keep" data-act="back">Bring back</a></div>';
-      }
-    }
-    $("tasks").innerHTML = h;
+  // Chips for one day: work, day off, free after work, time together, free time, plans
+  function dayChips(k, compact) {
+    var c = "", L, j, sh = shiftsOn(k);
+    for (j = 0; j < sh.length; j++) c += '<span class="chip c-work">' + (compact ? "" : "Work ") + esc(shortSpan(sh[j][0], sh[j][1])) + "</span>";
+    if (!sh.length) c += '<span class="chip c-off">Day off</span>';
+    var fa = freeAfter(k); if (fa) c += '<span class="chip c-open">Free from ' + esc(hm(fa)) + "</span>";
+    L = blocksOn(k, "together"); for (j = 0; j < L.length; j++) c += '<span class="chip c-together">' + (compact ? "Us " : "Together ") + esc(shortSpan(L[j][0], L[j][1])) + "</span>";
+    L = blocksOn(k, "free"); for (j = 0; j < L.length; j++) c += '<span class="chip c-free">Free ' + esc(shortSpan(L[j][0], L[j][1])) + "</span>";
+    L = blocksOn(k, "plan"); for (j = 0; j < L.length; j++) c += '<span class="chip c-plan">' + esc(L[j][2].title || "Plan") + " " + esc(shortSpan(L[j][0], L[j][1])) + "</span>";
+    return c;
   }
 
-  function renderWeek(now) {
+  // Task list for a day, with tick, trash and bring back
+  function taskPanel(k) {
+    var list = tasksOn(k), need = [], todo = [], done = [], bin = [], i, t, h = "";
+    for (i = 0; i < list.length; i++) {
+      t = list[i];
+      if (trashed(t, k)) bin.push(t); else if (on(t.doneOn, k)) done.push(t); else if (t.status === "input") need.push(t); else todo.push(t);
+    }
+    function row(x, cls) {
+      var id = esc(x.id);
+      if (confirmId === x.id) return '<div class="row line confirm" data-id="' + id + '" data-day="' + k + '"><div class="t">' + esc(x.title) + '<small class="soft">' +
+        (isRepeat(x) ? "Skip it for this day only? It comes back next time." : "Move it to the trash? You can bring it back.") + '</small></div><a class="btn keep" data-act="keep">Keep</a><a class="btn del" data-act="trash">' + (isRepeat(x) ? "Skip day" : "Trash") + "</a></div>";
+      return '<div class="row line ' + cls + '" data-id="' + id + '" data-day="' + k + '"><div class="tick">' + (cls === "done" ? "&#10003;" : "") + '</div><div class="t">' + esc(x.title) +
+        (x.note ? '<small class="soft">' + esc(x.note) + "</small>" : "") + '</div><a class="bin soft" data-act="ask" aria-label="Trash">&#215;</a></div>';
+    }
+    function group(name, l, cls) { if (!l.length) return; h += '<div class="group ' + cls + (cls === "need" ? "" : " soft") + '">' + name + "</div>"; for (var j = 0; j < l.length; j++) h += row(l[j], cls); }
+    group("Needs you", need, "need"); group("To do", todo, ""); group("Done", done, "done");
+    if (!need.length && !todo.length) h = '<div class="alldone">' + (done.length ? "Everything is done." : "Nothing to do" + (k === TODAY ? " today." : " this day.")) + "</div>" + h;
+    if (bin.length) {
+      h += '<a class="trashbar soft" data-act="bin">' + (trashOpen ? "Hide trash" : "Trash (" + bin.length + ")") + "</a>";
+      if (trashOpen) for (i = 0; i < bin.length; i++) h += '<div class="row line binrow" data-id="' + esc(bin[i].id) + '" data-day="' + k + '"><div class="t">' + esc(bin[i].title) + '<small class="soft">' + (isRepeat(bin[i]) ? "Skipped this day" : "In the trash") + '</small></div><a class="btn keep" data-act="back">Bring back</a></div>';
+    }
+    return {html: h, left: need.length + todo.length};
+  }
+
+  // Countdowns and habits: shown only when there is at least one
+  function extrasHtml() {
+    var h = "", c = countdowns(), hb = live("habit"), i;
+    if (c.length) {
+      h += '<div class="extras"><h2>Countdowns</h2><div class="chiprow">';
+      for (i = 0; i < Math.min(c.length, 4); i++) { var n = daysBetween(TODAY, c[i].date); h += '<span class="cd"><b>' + (n === 0 ? "Today" : n) + "</b>" + (n === 0 ? "" : " day" + (n === 1 ? "" : "s")) + " \u00b7 " + esc(c[i].title) + "</span>"; }
+      h += "</div></div>";
+    }
+    if (hb.length) {
+      h += '<div class="extras"><h2>Habits today</h2><div class="chiprow">';
+      for (i = 0; i < hb.length; i++) { var d = on(hb[i].beads, TODAY); h += '<a class="habit' + (d ? " on" : "") + '" data-habit="' + esc(hb[i].id) + '">' + (d ? "&#10003; " : "") + esc(hb[i].name) + "</a>"; }
+      h += "</div></div>";
+    }
+    return h;
+  }
+
+  function renderToday() {
+    var p = taskPanel(TODAY);
+    $("taskCount").innerHTML = p.left ? p.left + " to go" : "all done";
+    $("tasks").innerHTML = p.html;
+    $("extras").innerHTML = extrasHtml();
     var w = "";
     for (var i = 0; i < 7; i++) {
-      var d = addDays(now, i), dw = d.getUTCDay(), c = "";
-      var dk = key(d), L, j;
-      L = shiftsOn(dk, dw); for (j = 0; j < L.length; j++) c += '<span class="chip c-work">Work ' + esc(shortSpan(L[j][0], L[j][1])) + "</span>";
-      L = blocksOn(dk, dw, "together"); for (j = 0; j < L.length; j++) c += '<span class="chip c-together">Together ' + esc(shortSpan(L[j][0], L[j][1])) + "</span>";
-      L = blocksOn(dk, dw, "free"); for (j = 0; j < L.length; j++) c += '<span class="chip c-free">Free ' + esc(shortSpan(L[j][0], L[j][1])) + "</span>";
-      if (!c) c = '<span class="chip c-open soft">Open day</span>';
-      w += '<div class="day line' + (i === 0 ? " today" : "") + '"><div class="dname"><b>' + (i === 0 ? "Today" : DAYS[dw].slice(0, 3)) + '</b><span class="soft">' + MONTHS[d.getUTCMonth()].slice(0, 3) + " " + d.getUTCDate() + '</span></div><div class="chips">' + c + "</div></div>";
+      var k = addKey(TODAY, i), d = fromKey(k), wx = wxDay(k), wxs = wx ? '<span class="wx soft">' + wmo(wx.code)[1] + " " + wx.hi + "\u00b0</span>" : "";
+      w += '<div class="day line' + (i === 0 ? " today" : "") + '" data-go="day" data-k="' + k + '"><div class="dname"><b>' + (i === 0 ? "Today" : DAYS[d.getUTCDay()].slice(0, 3)) + '</b><span class="soft">' + shortDate(k) + '</span></div><div class="chips">' + dayChips(k) + "</div>" + wxs + "</div>";
     }
     $("week").innerHTML = w;
   }
 
-  function render() {
-    var now = nyNow();
-    today = key(now);
-    applyTheme(now); renderHead(now); renderBar(now); renderTasks(now); renderWeek(now);
+  function weekStart(k) { var d = fromKey(k); return addKey(k, -d.getUTCDay()); }
+  function monthStart(k) { return k.slice(0, 8) + "01"; }
+  function addMonths(k, n) { var d = fromKey(k), y = d.getUTCFullYear(), m = d.getUTCMonth() + n; return key(new Date(Date.UTC(y + Math.floor(m / 12), ((m % 12) + 12) % 12, 1))); }
+
+  function renderOther() {
+    var v = $("view"), h = "", i, k, d;
+    var title = "", back = BACK ? '<a class="navbtn" data-go="back">&#8592; ' + esc(BACK.label) + "</a>" : "";
+    var arrows = VIEW !== "goals" ? '<a class="navbtn arrow" data-go="prev">&#8249;</a><a class="navbtn arrow" data-go="next">&#8250;</a>' : "";
+    if (VIEW === "day") {
+      title = longDate(FOCUS) + (FOCUS === TODAY ? " (today)" : "");
+      var wx = wxDay(FOCUS), p = taskPanel(FOCUS), cds = "";
+      var c = countdowns(); for (i = 0; i < c.length; i++) if (c[i].date === FOCUS) cds += '<span class="chip c-cd">' + esc(c[i].title) + "</span>";
+      h = '<div class="daycols"><div class="dcol"><h2>Schedule</h2><div class="panel"><div class="chips big">' + dayChips(FOCUS) + cds + "</div>" +
+        (wx ? '<div class="wxday soft">' + wmo(wx.code)[1] + " " + esc(wmo(wx.code)[2]) + ", high " + wx.hi + "\u00b0, low " + wx.lo + "\u00b0" + (wx.rain !== null ? ", " + wx.rain + "% rain" : "") + "</div>" : "") +
+        '<a class="btn keep wide" data-add="' + FOCUS + '">+ Add to this day</a></div></div><div class="dcol"><h2>Tasks</h2><div class="panel tasks">' + p.html + "</div></div></div>";
+    } else if (VIEW === "week") {
+      var ws = weekStart(FOCUS); title = "Week of " + shortDate(ws);
+      h = '<div class="weekgrid">';
+      for (i = 0; i < 7; i++) {
+        k = addKey(ws, i); d = fromKey(k);
+        var tl = tasksOn(k), tt = "";
+        for (var j = 0; j < tl.length && j < 5; j++) if (!trashed(tl[j], k)) tt += '<div class="wtask' + (on(tl[j].doneOn, k) ? " done" : "") + '">' + (on(tl[j].doneOn, k) ? "&#10003; " : "") + esc(tl[j].title) + "</div>";
+        var wxw = wxDay(k);
+        h += '<div class="wcol panel' + (k === TODAY ? " today" : "") + '" data-go="day" data-k="' + k + '"><div class="whead"><b>' + DAYS[d.getUTCDay()].slice(0, 3) + "</b> " + d.getUTCDate() + (wxw ? ' <span class="soft">' + wmo(wxw.code)[1] + wxw.hi + "\u00b0</span>" : "") + '</div><div class="chips">' + dayChips(k, true) + "</div>" + tt + "</div>";
+      }
+      h += "</div>";
+    } else if (VIEW === "month") {
+      var ms = monthStart(FOCUS), md = fromKey(ms); title = MONTHS[md.getUTCMonth()] + " " + md.getUTCFullYear();
+      var gs = weekStart(ms), cdm = {}, cl = countdowns(); for (i = 0; i < cl.length; i++) cdm[cl[i].date] = 1;
+      h = '<div class="month"><div class="mrow mhead"><span class="wk"></span>';
+      for (i = 0; i < 7; i++) h += "<span>" + DAYS[i].slice(0, 3) + "</span>";
+      h += "</div>";
+      for (var r = 0; r < 6; r++) {
+        var rk = addKey(gs, r * 7); if (r > 3 && rk.slice(0, 7) !== ms.slice(0, 7)) break;
+        h += '<div class="mrow"><a class="wk soft" data-go="week" data-k="' + rk + '">Week</a>';
+        for (i = 0; i < 7; i++) {
+          k = addKey(rk, i); d = fromKey(k);
+          var sh = shiftsOn(k), tg = blocksOn(k, "together").length, tk = tasksOn(k).length;
+          h += '<a class="mday line' + (k.slice(0, 7) !== ms.slice(0, 7) ? " out" : "") + (k === TODAY ? " today" : "") + '" data-go="day" data-k="' + k + '"><b>' + d.getUTCDate() + "</b>" +
+            (sh.length ? '<i class="mb c-work">' + esc(hm(sh[0][0]).replace(":00", "")) + "</i>" : "") + (tg ? '<i class="mb c-together">Us</i>' : "") + (cdm[k] ? '<i class="mb c-cd">&#9733;</i>' : "") +
+            (tk && k >= TODAY ? '<em class="soft">' + tk + " task" + (tk > 1 ? "s" : "") + "</em>" : "") + "</a>";
+        }
+        h += "</div>";
+      }
+      h += "</div>";
+    } else if (VIEW === "year") {
+      var y = +FOCUS.slice(0, 4); title = String(y);
+      var cdy = {}, cy = countdowns(); for (i = 0; i < cy.length; i++) cdy[cy[i].date] = 1;
+      h = '<div class="year">';
+      for (var mo = 0; mo < 12; mo++) {
+        var first = key(new Date(Date.UTC(y, mo, 1))), g0 = weekStart(first);
+        h += '<a class="ymonth panel" data-go="month" data-k="' + first + '"><b>' + MONTHS[mo] + '</b><span class="ygrid">';
+        for (i = 0; i < 42; i++) {
+          k = addKey(g0, i); if (i >= 35 && k.slice(5, 7) !== first.slice(5, 7)) break;
+          var inm = k.slice(5, 7) === first.slice(5, 7);
+          h += '<i class="' + (inm ? "" : "o ") + (k === TODAY ? "t " : "") + (cdy[k] ? "c " : "") + (inm && shiftsOn(k).length ? "w" : "") + '">' + (inm ? fromKey(k).getUTCDate() : "") + "</i>";
+        }
+        h += "</span></a>";
+      }
+      h += "</div>";
+    } else if (VIEW === "goals") {
+      title = "Goals";
+      var c2 = countdowns(), hb = live("habit"), wn = live("win"), any = false;
+      h = '<div class="goals">';
+      if (c2.length) {
+        any = true; h += '<div class="gcol"><h2>Countdowns</h2><div class="panel">';
+        for (i = 0; i < c2.length; i++) { var n = daysBetween(TODAY, c2[i].date); h += '<div class="grow line"><b class="big">' + (n === 0 ? "0" : n) + '</b><span class="t">' + esc(c2[i].title) + '<small class="soft">' + (n === 0 ? "Today" : (n === 1 ? "1 day to go" : n + " days to go")) + ", " + longDate(c2[i].date) + '</small></span><a class="bin soft" data-rec="' + esc(c2[i].id) + '" data-act="gtrash">&#215;</a></div>'; }
+        h += "</div></div>";
+      }
+      if (hb.length) {
+        any = true; h += '<div class="gcol"><h2>Habits</h2><div class="panel">';
+        for (i = 0; i < hb.length; i++) {
+          var beads = "", cnt = 0, bk;
+          for (var b = 6; b >= 0; b--) { bk = addKey(TODAY, -b); var onb = on(hb[i].beads, bk); beads += '<a class="bead' + (onb ? " on" : "") + '" data-habit="' + esc(hb[i].id) + '" data-k="' + bk + '">' + DAYS[fromKey(bk).getUTCDay()].slice(0, 1) + "</a>"; }
+          for (var bx in hb[i].beads) if (hb[i].beads.hasOwnProperty(bx) && bx.slice(0, 7) === TODAY.slice(0, 7) && on(hb[i].beads, bx)) cnt++;
+          h += '<div class="grow line"><span class="t">' + esc(hb[i].name) + '<small class="soft">' + cnt + " this month</small></span>" + beads + '<a class="bin soft" data-rec="' + esc(hb[i].id) + '" data-act="gtrash">&#215;</a></div>';
+        }
+        h += "</div></div>";
+      }
+      if (wn.length) {
+        any = true; wn.sort(function (a, c) { return a.date < c.date ? 1 : -1; });
+        h += '<div class="gcol"><h2>Wins jar <em class="soft">' + wn.length + '</em></h2><div class="panel">';
+        for (i = 0; i < Math.min(wn.length, 6); i++) h += '<div class="grow line"><span class="t">' + esc(wn[i].text) + '<small class="soft">' + shortDate(wn[i].date || TODAY) + '</small></span><a class="bin soft" data-rec="' + esc(wn[i].id) + '" data-act="gtrash">&#215;</a></div>';
+        h += "</div></div>";
+      }
+      h += '<div class="gcol"><h2>Focus timer</h2><div class="panel focus"><div id="ftime">25:00</div><div><a class="btn keep" data-act="fstart" id="fbtn">Start</a><a class="btn soft2" data-act="freset">Reset</a></div></div></div>';
+      if (!any) h += '<div class="gcol"><div class="panel soft">Add a countdown, a habit or a win with the Add button, and it shows up here.</div></div>';
+      h += "</div>";
+    }
+    $("viewTitle").innerHTML = back + '<span class="vt">' + esc(title) + "</span>" + arrows;
+    v.innerHTML = h;
+    if (VIEW === "goals") focusTick();
   }
 
-  var lastMin = -1;
-  function tick() {
-    var now = nyNow();
-    if (key(now) !== today) { render(); return; }
-    if (now.getUTCMinutes() !== lastMin) { lastMin = now.getUTCMinutes(); applyTheme(now); renderHead(now); renderBar(now); }
+  function renderTabs() {
+    var tabs = ["today", "day", "week", "month", "year", "goals"], names = ["Today", "Day", "Week", "Month", "Year", "Goals"], h = "";
+    for (var i = 0; i < tabs.length; i++) h += '<a class="tab' + (VIEW === tabs[i] ? " on" : "") + '" data-go="' + tabs[i] + '">' + names[i] + "</a>";
+    $("tabs").innerHTML = h;
   }
 
-  $("tasks").addEventListener("click", function (ev) {
-    var el = ev.target, act = "";
-    while (el && el !== this) {
-      if (!act && el.getAttribute && el.getAttribute("data-act")) act = el.getAttribute("data-act");
-      if (el.getAttribute && el.getAttribute("data-id")) break;
+  function renderAll() {
+    TODAY = key(nyNow());
+    applyTheme(); renderHead(); renderTabs();
+    if (VIEW === "today") { renderBar(); renderToday(); } else renderOther();
+    showSync();
+  }
+
+  function go(view, k, back) {
+    if (view === "back") { if (BACK) { var b = BACK; BACK = null; VIEW = b.view; FOCUS = b.k; } renderAll(); return; }
+    if (view === "prev" || view === "next") {
+      var s = view === "prev" ? -1 : 1;
+      FOCUS = VIEW === "day" ? addKey(FOCUS, s) : VIEW === "week" ? addKey(FOCUS, 7 * s) : VIEW === "month" ? addMonths(FOCUS, s) : addMonths(FOCUS, 12 * s);
+      renderAll(); return;
+    }
+    BACK = back || null;
+    VIEW = view; FOCUS = k || (view === "today" ? TODAY : (FOCUS && VIEW !== "today" ? FOCUS : TODAY));
+    confirmId = ""; trashOpen = false;
+    renderAll();
+    window.scrollTo(0, 0);
+  }
+
+  // ================= Resting mode =================
+  var resting = false;
+  function showRest() {
+    if (!resting) { resting = true; $("rest").style.display = "block"; }
+    var now = nyNow(), h = now.getUTCHours(), m = now.getUTCMinutes(), sh = shiftsOn(TODAY), cur = h * 60 + m, line = "", i;
+    for (i = 0; i < sh.length; i++) if (cur < mins(sh[i][1])) { line = (cur < mins(sh[i][0]) ? "Work at " + hm(sh[i][0]) : "Work until " + hm(sh[i][1])); break; }
+    if (!line) for (i = 1; i <= 7 && !line; i++) { var l = shiftsOn(addKey(TODAY, i)); if (l.length) line = "Next work " + (i === 1 ? "tomorrow" : DAYS[fromKey(addKey(TODAY, i)).getUTCDay()]) + " " + hm(l[0][0]); }
+    var el = $("restIn");
+    el.innerHTML = "<b>" + (h % 12 || 12) + ":" + pad(m) + "</b><span>" + esc(line) + "</span>";
+    // Drift to a new spot each minute so nothing sits in one place
+    var W = window.innerWidth || 768, H = window.innerHeight || 1004;
+    el.style.left = Math.round(40 + Math.random() * Math.max(0, W - 340)) + "px";
+    el.style.top = Math.round(40 + Math.random() * Math.max(0, H - 200)) + "px";
+  }
+  function wake() { resting = false; $("rest").style.display = "none"; lastTouch = nowMs(); renderAll(); }
+
+  // ================= Taps =================
+  function attr(el, a) { return el && el.getAttribute ? el.getAttribute(a) : null; }
+  function handle(ev) {
+    if (resting) { ev.preventDefault(); wake(); return; }
+    lastTouch = nowMs();
+    var el = ev.target, act = null, id = null, day = null, goto = null, gk = null, habit = null, addk = null, rec = null;
+    while (el && el !== document.body) {
+      if (!act && attr(el, "data-act")) act = attr(el, "data-act");
+      if (!goto && attr(el, "data-go")) { goto = attr(el, "data-go"); gk = attr(el, "data-k"); }
+      if (!habit && attr(el, "data-habit")) { habit = attr(el, "data-habit"); gk = attr(el, "data-k") || gk; }
+      if (addk === null && attr(el, "data-add") !== null) addk = attr(el, "data-add");
+      if (!rec && attr(el, "data-rec")) rec = attr(el, "data-rec");
+      if (!id && attr(el, "data-id")) { id = attr(el, "data-id"); day = attr(el, "data-day"); }
       el = el.parentNode;
     }
-    if (act === "bin") { trashOpen = !trashOpen; renderTasks(nyNow()); return; }
-    if (!el || el === this) return;
-    var id = el.getAttribute("data-id"), t = findTask(id);
-    if (!t) return;
-    clearTimeout(confirmTimer);
-    if (act === "ask") {
-      confirmId = id;
-      confirmTimer = setTimeout(function () { confirmId = ""; renderTasks(nyNow()); }, 6000);
-    } else if (act === "trash") { change(t, today, "trash"); confirmId = ""; }
-    else if (act === "back") { change(t, today, "restore"); }
-    else if (act === "keep" || confirmId === id) { confirmId = ""; }
-    else if (el.className.indexOf("binrow") < 0) { confirmId = ""; change(t, today, doneT(t, today) ? "undone" : "done"); }
-    renderTasks(nyNow());
-  }, false);
+    if (act || goto || habit || addk !== null || id || rec) ev.preventDefault();
+    if (act === "refresh") { reloadFresh(); return; }
+    if (act === "add" || addk !== null) { openSheet(addk || (VIEW === "today" ? TODAY : FOCUS)); return; }
+    if (act && act.indexOf("s-") === 0) { sheetAct(act); return; }
+    if (act === "fstart") { focusToggle(); return; }
+    if (act === "freset") { focusReset(); return; }
+    if (act === "gtrash" && rec) { var gr = findIn(RECS, rec); if (gr) { change(gr, "trash", ""); renderAll(); } return; }
+    if (act === "bin") { trashOpen = !trashOpen; renderAll(); return; }
+    if (habit) { var h = findIn(RECS, habit); if (h) { var hk = gk || TODAY; change(h, on(h.beads, hk) ? "undone" : "done", hk); renderAll(); } return; }
+    if (id) {
+      var t = findIn(RECS, id); if (!t) return;
+      clearTimeout(confirmTimer);
+      if (act === "ask") { confirmId = id; confirmTimer = setTimeout(function () { confirmId = ""; renderAll(); }, 6000); }
+      else if (act === "trash") { change(t, "trash", day); confirmId = ""; }
+      else if (act === "back") change(t, "restore", day);
+      else if (act === "keep" || confirmId === id) confirmId = "";
+      else if (attr(ev.target, "class") !== "t" || true) { if (ev.target && (" " + (ev.target.parentNode && ev.target.parentNode.className) + " " + ev.target.className).indexOf("binrow") < 0) { confirmId = ""; change(t, on(t.doneOn, day) ? "undone" : "done", day); } }
+      renderAll(); return;
+    }
+    if (goto) {
+      if (goto === "day" && gk) go("day", gk, VIEW === "month" || VIEW === "week" ? {view: VIEW, k: FOCUS, label: VIEW === "month" ? "Month" : "Week"} : null);
+      else if (goto === "week" && gk) go("week", gk, VIEW === "month" ? {view: "month", k: FOCUS, label: "Month"} : null);
+      else if (goto === "month" && gk) go("month", gk, VIEW === "year" ? {view: "year", k: FOCUS, label: "Year"} : null);
+      else go(goto, goto === "today" ? TODAY : (VIEW === "today" ? TODAY : FOCUS));
+    }
+  }
+  document.addEventListener("click", handle, false);
 
+  // ================= Add sheet =================
+  var KINDS = [["task", "Task"], ["free", "Free time"], ["together", "Time together"], ["countdown", "Countdown"], ["habit", "Habit"], ["win", "Win"]];
+  var sheetKind = "task", sheetDay = "";
+  function openSheet(k) { sheetDay = k || TODAY; sheetKind = "task"; drawSheet(); $("sheet").style.display = "block"; }
+  function closeSheet() { $("sheet").style.display = "none"; $("sheet").innerHTML = ""; }
+  function sheetTyped() { var i = $("sTitle"); return $("sheet").style.display === "block" && i && i.value.length > 0; }
+  function drawSheet() {
+    var h = '<div class="sbox panel"><div class="shead"><b>Add</b><span class="soft">' + esc(longDate(sheetDay)) + '</span><a class="btn soft2" data-act="s-cancel">Cancel</a></div><div class="kinds">';
+    for (var i = 0; i < KINDS.length; i++) h += '<a class="kind' + (sheetKind === KINDS[i][0] ? " on" : "") + '" data-act="s-k-' + KINDS[i][0] + '">' + KINDS[i][1] + "</a>";
+    h += "</div>";
+    var label = sheetKind === "habit" ? "Habit" : sheetKind === "win" ? "What went well" : sheetKind === "countdown" ? "Counting down to" : sheetKind === "task" ? "Task" : "Note (optional)";
+    h += '<label>' + label + '<input id="sTitle" type="text" maxlength="120" autocomplete="off"></label>';
+    if (sheetKind !== "habit") h += '<label>Day<input id="sDate" type="date" value="' + sheetDay + '"></label>';
+    if (sheetKind === "task") h += '<label>Repeats<select id="sRepeat"><option value="none">Just this day</option><option value="">No set day</option><option value="daily">Every day</option><option value="weekdays">Weekdays</option><option value="weekly">Every week on this day</option></select></label>';
+    if (sheetKind === "free" || sheetKind === "together") h += '<div class="two"><label>From<input id="sStart" type="time" value="' + (sheetKind === "together" ? "18:00" : "10:00") + '"></label><label>To<input id="sEnd" type="time" value="' + (sheetKind === "together" ? "21:00" : "12:00") + '"></label></div>';
+    h += '<div id="sErr" class="bad"></div><a class="btn keep wide" data-act="s-save">Save</a></div>';
+    var keep = $("sTitle") ? $("sTitle").value : "";
+    $("sheet").innerHTML = h;
+    if (keep) $("sTitle").value = keep;
+  }
+  function sheetAct(act) {
+    if (act === "s-cancel") { closeSheet(); return; }
+    if (act.indexOf("s-k-") === 0) { sheetKind = act.slice(4); drawSheet(); return; }
+    if (act !== "s-save") return;
+    var title = ($("sTitle").value || "").replace(/^\s+|\s+$/g, "").slice(0, 120), date = $("sDate") ? $("sDate").value : "";
+    if (date && !/^\d{4}-\d\d-\d\d$/.test(date)) date = sheetDay;
+    var f = null, type = sheetKind, id = newId(), c = nowMs();
+    if ((type === "task" || type === "countdown" || type === "habit" || type === "win") && !title) { $("sErr").innerHTML = "Type a name first."; return; }
+    if (type === "task") { var rp = $("sRepeat").value; f = {title: title, date: rp === "" ? "" : date, repeat: rp || "none", status: "todo", note: rp === "daily" ? "Every day" : rp === "weekdays" ? "Weekdays" : rp === "weekly" ? "Every " + DAYS[fromKey(date).getUTCDay()] : "", created: c, by: "ipad"}; }
+    else if (type === "countdown") { if (!date) { $("sErr").innerHTML = "Pick the day."; return; } f = {title: title, date: date, created: c}; }
+    else if (type === "habit") f = {name: title, created: c};
+    else if (type === "win") f = {text: title, date: date || TODAY, created: c};
+    else {
+      var st = $("sStart").value, en = $("sEnd").value;
+      if (!/^\d\d:\d\d$/.test(st) || !/^\d\d:\d\d$/.test(en)) { $("sErr").innerHTML = "Pick both times."; return; }
+      f = {title: title || (type === "together" ? "Time together" : "Free time"), kind: type, date: date || sheetDay, start: st, end: en, created: c}; type = "block";
+    }
+    change({id: id, type: type, wb: 1}, "put", "", f);
+    closeSheet(); renderAll();
+  }
+
+  // ================= Focus timer =================
+  var FOCUS_MIN = 25, ftimer = 0;
+  function fstate() { return jget("ipb_focus", {left: FOCUS_MIN * 60000, end: 0}); }
+  function focusTick() {
+    var s = fstate(), left = s.end ? Math.max(0, s.end - nowMs()) : s.left, el = $("ftime"), b = $("fbtn");
+    if (!el) return;
+    var secs = Math.ceil(left / 1000);
+    el.innerHTML = Math.floor(secs / 60) + ":" + pad(secs % 60) + (left === 0 ? '<small class="soft"> Done. Nice work.</small>' : "");
+    if (b) b.innerHTML = s.end && left > 0 ? "Pause" : (left === 0 ? "Again" : "Start");
+    if (s.end && left === 0) sset("ipb_focus", JSON.stringify({left: 0, end: 0}));
+  }
+  function focusToggle() {
+    var s = fstate();
+    if (s.end) s = {left: Math.max(0, s.end - nowMs()), end: 0};
+    else { if (s.left <= 0) s.left = FOCUS_MIN * 60000; s.end = nowMs() + s.left; }
+    sset("ipb_focus", JSON.stringify(s)); focusTick();
+  }
+  function focusReset() { sset("ipb_focus", JSON.stringify({left: FOCUS_MIN * 60000, end: 0})); focusTick(); }
+
+  // ================= Start =================
+  function reloadFresh() { location.replace(location.pathname + "?t=" + nowMs() + location.hash); }
+  TODAY = key(nyNow());
   CFG = readCfg();
-  if (CFG) { loadLocal(); }
-  render(); tick(); showSync();
+  loadData(TODAY);
+  renderAll();
+  fetchWeather();
   if (CFG) { pull(); setInterval(pull, 3 * 60 * 1000); }
-  setInterval(tick, 10000);
 
-  // ---- Checks ----
+  var lastMin = -1;
+  setInterval(function () {
+    var n = nyNow();
+    if (key(n) !== TODAY) { if (!CFG) SHIFTS = sampleShifts(key(n)); renderAll(); return; }
+    if (n.getUTCMinutes() !== lastMin) { lastMin = n.getUTCMinutes(); applyTheme(); renderHead(); if (VIEW === "today") renderBar(); if (resting) showRest(); }
+    if (!resting && VIEW === "today" && $("sheet").style.display !== "block" && nowMs() - lastTouch > REST_MINUTES * 60000) showRest();
+    if (VIEW === "goals") focusTick();
+    // Drift back to Today when nobody has touched it for a while, unless something is being typed
+    if ((VIEW !== "today" || $("sheet").style.display === "block") && nowMs() - lastTouch > IDLE_MINUTES * 60000 && !sheetTyped()) { closeSheet(); BACK = null; go("today"); }
+  }, 1000);
+  document.addEventListener("touchstart", function (ev) { if (resting) { ev.preventDefault(); wake(); return; } lastTouch = nowMs(); }, false);
+  document.addEventListener("keydown", function () { lastTouch = nowMs(); }, false);
+  setTimeout(reloadSoon, 30 * 60 * 1000);
+  function reloadSoon() { if (sheetTyped()) { setTimeout(reloadSoon, 60000); return; } reloadFresh(); }
+
+  // ================= Checks (test stage) =================
   $("tJs").className = "ok"; $("tJs").innerHTML = "running";
-  $("tStore").className = store ? "ok" : "bad";
-  $("tStore").innerHTML = store ? "yes" : "no (Private Browsing may be on)";
+  $("tStore").className = store ? "ok" : "bad"; $("tStore").innerHTML = store ? "yes" : "no (Private Browsing?)";
+  $("tMode").className = "ok"; $("tMode").innerHTML = window.navigator.standalone ? "Home Screen app" : "Safari";
+  $("tHash").innerHTML = location.hash.length > 1 ? "kept" : "none";
   try {
     var x = new XMLHttpRequest();
-    x.open("GET", "ping.json?t=" + new Date().getTime(), true);
+    x.open("GET", "ping.json?t=" + nowMs(), true);
     x.onreadystatechange = function () {
       if (x.readyState !== 4) return;
-      var ok = false;
-      try { ok = x.status === 200 && JSON.parse(x.responseText).ok === true; } catch (e) {}
+      var ok = false; try { ok = x.status === 200 && JSON.parse(x.responseText).ok === true; } catch (e) {}
       $("tXhr").className = ok ? "ok" : "bad"; $("tXhr").innerHTML = ok ? "yes" : "no (" + x.status + ")";
     };
     x.send();
   } catch (e) { $("tXhr").className = "bad"; $("tXhr").innerHTML = "no"; }
-  try {
-    var hex = function (s) { var a = new Uint8Array(s.length / 2); for (var i = 0; i < a.length; i++) a[i] = parseInt(s.substr(i * 2, 2), 16); return a; };
-    var ctr = new aesjs.ModeOfOperation.ctr(hex("000102030405060708090a0b0c0d0e0f"), new aesjs.Counter(hex("07070707070707070707070707070707")));
-    var out = aesjs.utils.utf8.fromBytes(ctr.decrypt(hex("ace182df7a3ff55804fb682f9fbf093d3583fd47ebd9")));
-    var good = out === "Unscramble test passed";
-    $("tAes").className = good ? "ok" : "bad"; $("tAes").innerHTML = good ? "yes" : "no";
-  } catch (e) { $("tAes").className = "bad"; $("tAes").innerHTML = "no"; }
-
-  var o = nyNow();
-  $("tWhen").innerHTML = "Opened " + clock(o.getUTCHours(), o.getUTCMinutes()) + ".";
-  // Fresh copy: a new ?t= skips the cache; keep the # part (it will carry the private key)
-  function reloadFresh() { location.replace(location.pathname + "?t=" + new Date().getTime() + location.hash); }
-  $("refresh").addEventListener("click", function (ev) {
-    ev.preventDefault();
-    this.className = "busy"; this.innerHTML = "Refreshing";
-    reloadFresh();
-  }, false);
-  setTimeout(reloadFresh, 30 * 60 * 1000);
-  $("tMode").className = "ok"; $("tMode").innerHTML = window.navigator.standalone ? "Home Screen app" : "Safari";
-  $("tHash").innerHTML = location.hash.length > 1 ? "kept" : "none";
-  // Can this iPad reach Google over https? (needed for the sync script)
   (function () {
     var img = new Image(), fin = false;
     function set(ok) { if (fin) return; fin = true; $("tGoog").className = ok ? "ok" : "bad"; $("tGoog").innerHTML = ok ? "yes" : "no"; }
     img.onload = function () { set(true); }; img.onerror = function () { set(false); };
     setTimeout(function () { set(false); }, 15000);
-    img.src = "https://script.google.com/favicon.ico?t=" + new Date().getTime();
+    img.src = "https://script.google.com/favicon.ico?t=" + nowMs();
   })();
+  $("tWhen").innerHTML = "Opened " + nyClockMs(nowMs()) + ".";
 })();
+
 </script>
 </body>
 </html>
